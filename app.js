@@ -328,7 +328,7 @@
   function papersInScope(scopeType = state.scopeType, scopeId = state.scopeId) {
     if (scopeType === "all") return state.papers;
     if (scopeType === "today") {
-      const cutoff = daysAgoIso(7);
+      const cutoff = daysAgoIso(30);
       return state.papers.filter((p) => (p.pubDate || "") >= cutoff);
     }
     if (scopeType === "topic") return state.papers.filter((p) => p.topics.includes(scopeId));
@@ -558,7 +558,7 @@
         <span class="nav-count">${allCount.toLocaleString()}</span>
       </button>`,
       `<button class="nav-today-btn ${todayActive ? "active" : ""}" data-scope="today" data-id="today" type="button">
-        <span>今日速递（近7天）</span>
+        <span>前沿速递（最新发表）</span>
         <span class="nav-count">${todayCount.toLocaleString()}</span>
       </button>`,
     ];
@@ -637,8 +637,8 @@
           : papersInScope();
     if (state.scopeType === "today") {
       els.breadcrumb.textContent = "最新前沿追踪";
-      els.summaryTitle.textContent = "今日速递（近 7 天新发成果）";
-      els.summaryDesc.textContent = "按发布日期倒序汇总近 7 天全球新上线大豆论文与预印本，第一时间掌握研究动态";
+      els.summaryTitle.textContent = "前沿速递 · 最新发表";
+      els.summaryDesc.textContent = "严格按发布日期倒序汇总近 30 天全球最新发表的大豆论文与预印本，实时追踪学科前沿";
     } else if (state.scopeType === "topic") {
       const t = state.topicMap[state.scopeId];
       const d = t ? state.domainMap[t.domain] : null;
@@ -1042,6 +1042,10 @@
     if (!btn) return;
     state.scopeType = btn.dataset.scope;
     state.scopeId = btn.dataset.id;
+    if (state.scopeType === "today") {
+      state.sortBy = "date";
+      els.sortSelect.value = "date";
+    }
     state.visibleCount = PAGE_SIZE;
     els.sidebar.classList.remove("open");
     refreshCurrentView(true);
