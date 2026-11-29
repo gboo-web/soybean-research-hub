@@ -1,5 +1,8 @@
 (() => {
   const DATA = window.SOYBEAN_DATA || { updatedAt: "-", domains: [], topics: [], papers: [] };
+  const CLOUD = window.SOYBEAN_CLOUD || {};
+  const CLOUD_API = (CLOUD.apiBase || "").replace(/\/+$/, "");
+  const HAS_CLOUD = Boolean(CLOUD_API);
   const STORAGE_KEY = "soybean_hub_saved_ids_v1";
   const PAGE_SIZE = 20;
 
@@ -119,7 +122,7 @@
   }
 
   const state = {
-    mode: "curated", // "curated" | "global"
+    mode: HAS_CLOUD ? "cloud" : "curated", // "cloud" | "curated" | "global"
     papers: DATA.papers.slice(),
     paperMap: new Map(DATA.papers.map((p) => [p.id, p])),
     domains: DATA.domains || [],
@@ -135,6 +138,13 @@
     visibleCount: PAGE_SIZE,
     updatedAt: DATA.updatedAt,
     savedIds: loadSaved(),
+    // Supabase 45,000+ cloud DB state
+    cloudStats: null,
+    cloudPapers: [],
+    cloudTotal: 0,
+    cloudOffset: 0,
+    cloudHasMore: false,
+    cloudLoading: false,
     // Global 45,152+ live Europe PMC search state
     globalPapers: [],
     globalTotal: 45152,
@@ -377,6 +387,65 @@
     return parts.join(" AND ");
   }
 
+  async function loadCloudStats() {
+    if (!HAS_CLOUD) return;
+    try {
+      const resp = await fetch(`${CLOUD_API}/api/stats`);
+      if (!resp.ok) return;
+      state.cloudStats = await resp.json();
+      if (state.cloudStats.updatedAt) state.updatedAt = state.cloudStats.updatedAt;
+      renderAll();
+    } catch {
+      // Fallback silently to local stats
+    }
+  }
+
+  async function runCloudQuery(reset = true) {
+    if (!HAS_CLOUD || state.cloudLoading) return;
+    state.cloudLoading = true;
+    if (reset) {
+      state.cloudPapers = [];
+      state.cloudOffset = 0;
+      state.cloudHasMore = false;
+    }
+    renderPapers();
+
+    const params = new URLSearchParams({
+      scopeType: state.scopeType,
+      scopeId: state.scopeId,
+      view: state.activeView === "saved" ? "all" : state.activeView,
+      year: state.yearFilter,
+      q: state.search.trim(),
+      sort: state.sortBy,
+      limit: String(PAGE_SIZE),
+      offset: String(state.cloudOffset),
+    });
+
+    try {
+      const resp = await fetch(`${CLOUD_API}/api/papers?${params.toString()}`);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const json = await resp.json();
+      state.cloudTotal = Number(json.total || 0);
+      const items = json.items || [];
+      const seen = new Set(state.cloudPapers.map((p) => p.id));
+      for (const p of items) {
+        if (!seen.has(p.id)) {
+          seen.add(p.id);
+          state.cloudPapers.push(p);
+        }
+      }
+      state.cloudOffset += items.length;
+      state.cloudHasMore = Boolean(json.hasMore);
+      els.liveBanner.classList.add("hidden");
+    } catch (err) {
+      showBanner(`Cloudflare D1 云库连接失败（${err.message}），已切回本地精选库。`, true);
+      state.mode = "curated";
+    } finally {
+      state.cloudLoading = false;
+      renderAll();
+    }
+  }
+
   async function runGlobalSearch(reset = true) {
     if (state.globalLoading) return;
     state.globalLoading = true;
@@ -429,31 +498,37 @@
   }
 
   function renderSidebar() {
+    const useCloudCounts = state.mode === "cloud" && state.cloudStats && state.cloudStats.topics;
+    const allCount = useCloudCounts ? state.cloudStats.total : state.papers.length;
     const allActive = state.scopeType === "all";
     const parts = [
       `<button class="nav-all-btn ${allActive ? "active" : ""}" data-scope="all" data-id="all" type="button">
         <span>全部 14 个板块</span>
-        <span class="nav-count">${state.papers.length}</span>
+        <span class="nav-count">${allCount.toLocaleString()}</span>
       </button>`,
     ];
 
     for (const d of state.domains) {
-      const domPapers = papersInScope("domain", d.id).length;
-      const domActive = state.scopeType === "domain" && state.scopeId === d.id;
       const subTopics = state.topics.filter((t) => t.domain === d.id);
+      const domPapers = useCloudCounts
+        ? subTopics.reduce((s, t) => s + Number(state.cloudStats.topics[t.id] || 0), 0)
+        : papersInScope("domain", d.id).length;
+      const domActive = state.scopeType === "domain" && state.scopeId === d.id;
 
       parts.push(`<div class="domain-group">
         <button class="domain-header ${domActive ? "active" : ""}" data-scope="domain" data-id="${esc(d.id)}" type="button">
           <span>${esc(d.name)}</span>
-          <span class="nav-count">${domPapers}</span>
+          <span class="nav-count">${domPapers.toLocaleString()}</span>
         </button>
         ${subTopics
           .map((t) => {
-            const cnt = papersInScope("topic", t.id).length;
+            const cnt = useCloudCounts
+              ? Number(state.cloudStats.topics[t.id] || 0)
+              : papersInScope("topic", t.id).length;
             const active = state.scopeType === "topic" && state.scopeId === t.id;
             return `<button class="nav-item ${active ? "active" : ""}" data-scope="topic" data-id="${esc(t.id)}" type="button">
               <span>${esc(t.name)}</span>
-              <span class="nav-count">${cnt}</span>
+              <span class="nav-count">${cnt.toLocaleString()}</span>
             </button>`;
           })
           .join("")}
@@ -464,7 +539,12 @@
   }
 
   function renderSummary() {
-    const scope = state.mode === "global" && state.globalPapers.length ? state.globalPapers : papersInScope();
+    const scope =
+      state.mode === "cloud" && state.cloudPapers.length
+        ? state.cloudPapers
+        : state.mode === "global" && state.globalPapers.length
+          ? state.globalPapers
+          : papersInScope();
     if (state.scopeType === "topic") {
       const t = state.topicMap[state.scopeId];
       const d = t ? state.domainMap[t.domain] : null;
@@ -492,7 +572,15 @@
     const aiCount = scope.filter((p) => p.summarySource === "ai").length;
     const maxCitations = scope.reduce((m, p) => Math.max(m, p.citations || 0), 0);
 
-    if (state.mode === "global") {
+    if (state.mode === "cloud") {
+      const st = state.cloudStats;
+      els.kpiRow.innerHTML = `
+        <div class="kpi"><div class="kpi-value">${(st ? st.total : state.cloudTotal).toLocaleString()}</div><div class="kpi-label">D1 云库总收录</div></div>
+        <div class="kpi"><div class="kpi-value">${(st ? st.aiCount : aiCount).toLocaleString()}</div><div class="kpi-label">已完成 AI 解读</div></div>
+        <div class="kpi"><div class="kpi-value">${(st ? st.recentCount : recentCount).toLocaleString()}</div><div class="kpi-label">近两年新成果</div></div>
+        <div class="kpi"><div class="kpi-value">${(st ? st.maxCitations : maxCitations).toLocaleString()}</div><div class="kpi-label">最高被引</div></div>
+      `;
+    } else if (state.mode === "global") {
       els.kpiRow.innerHTML = `
         <div class="kpi"><div class="kpi-value">${state.globalTotal.toLocaleString()}</div><div class="kpi-label">全球命中总数</div></div>
         <div class="kpi"><div class="kpi-value">${state.globalPapers.length}</div><div class="kpi-label">已加载篇数</div></div>
@@ -615,6 +703,28 @@
   function renderPapers() {
     els.savedCount.textContent = String(state.savedIds.size);
 
+    if (state.mode === "cloud") {
+      if (state.cloudLoading && !state.cloudPapers.length) {
+        els.resultCount.textContent = "正在查询 Cloudflare D1 云数据库...";
+        els.paperList.innerHTML = `<div class="empty-state">正在从 Cloudflare D1 读取大豆文献，请稍候...</div>`;
+        els.loadMoreWrap.classList.add("hidden");
+        return;
+      }
+      const list = state.activeView === "saved"
+        ? state.cloudPapers.filter((p) => state.savedIds.has(p.id))
+        : state.cloudPapers;
+      els.resultCount.textContent = `Cloudflare D1 云库命中 ${state.cloudTotal.toLocaleString()} 篇（当前已加载 ${list.length} 篇）`;
+      els.loadMoreWrap.classList.toggle("hidden", !state.cloudHasMore);
+      els.loadMoreBtn.textContent = state.cloudLoading ? "正在加载下一页..." : "加载更多云库文献（+20 篇）";
+      els.loadMoreBtn.disabled = state.cloudLoading;
+      if (!list.length) {
+        els.paperList.innerHTML = `<div class="empty-state">云库当前筛选无命中结果，可尝试更换关键词或年份。</div>`;
+        return;
+      }
+      els.paperList.innerHTML = list.map((p, idx) => renderCard(p, idx)).join("");
+      return;
+    }
+
     if (state.mode === "global") {
       if (state.globalLoading && !state.globalPapers.length) {
         els.resultCount.textContent = "正在联网检索全球大豆文献全库...";
@@ -653,18 +763,32 @@
   }
 
   function renderModeUi() {
-    els.curatedCountBadge.textContent = `${state.papers.length} 篇`;
+    const primaryBtn = els.modeTabs.querySelector('[data-mode="curated"], [data-mode="cloud"]');
+    if (HAS_CLOUD && primaryBtn) {
+      primaryBtn.dataset.mode = "cloud";
+      const total = state.cloudStats ? state.cloudStats.total.toLocaleString() : state.papers.length;
+      primaryBtn.innerHTML = `Cloudflare D1 全库 <span class="mode-badge" id="curatedCountBadge">${total} 篇</span>`;
+    } else {
+      els.curatedCountBadge.textContent = `${state.papers.length} 篇`;
+    }
     for (const btn of els.modeTabs.querySelectorAll(".mode-tab")) {
       btn.classList.toggle("active", btn.dataset.mode === state.mode);
     }
-    const isGlobal = state.mode === "global";
-    els.globalSearchBtn.classList.toggle("hidden", !isGlobal);
-    els.searchInput.placeholder = isGlobal
-      ? "输入英文关键词、基因名（如 GmFT2a / drought / CRISPR）回车检索全球 4.5 万篇全库..."
-      : "搜索中英文标题、基因名（如 GmFT2a / E1 / GmNIN）、深度解读关键词...";
-    els.modeHint.textContent = isGlobal
-      ? "当前为全球实时检索模式：直查 Europe PMC 全部大豆论文（命中精选库的论文自动显示 AI 中文解读）。"
-      : "精选库含全中文标题与结构化深度 AI 解读；切换“全球全库”可直查 Europe PMC 全部大豆论文。";
+    const isRemote = state.mode === "global" || state.mode === "cloud";
+    els.globalSearchBtn.classList.toggle("hidden", !isRemote);
+    els.globalSearchBtn.textContent = state.mode === "cloud" ? "检索云库" : "检索全库";
+    els.searchInput.placeholder =
+      state.mode === "cloud"
+        ? "输入中英文关键词、基因名（如 GmFT2a / 干旱 / CRISPR）回车检索 D1 云库..."
+        : state.mode === "global"
+          ? "输入英文关键词、基因名（如 GmFT2a / drought / CRISPR）回车检索全球 4.5 万篇全库..."
+          : "搜索中英文标题、基因名（如 GmFT2a / E1 / GmNIN）、深度解读关键词...";
+    els.modeHint.textContent =
+      state.mode === "cloud"
+        ? "当前已连接 Cloudflare D1 云数据库：毫秒级检索全量大豆论文，并优先展示 Codex AI 深度中文解读。"
+        : state.mode === "global"
+          ? "当前为全球实时检索模式：直查 Europe PMC 全部大豆论文（命中精选库的论文自动显示 AI 中文解读）。"
+          : "精选库含全中文标题与结构化深度 AI 解读；切换“全球全库”可直查 Europe PMC 全部大豆论文。";
   }
 
   function renderAll() {
@@ -683,7 +807,12 @@
   }
 
   function exportCsv() {
-    const rows = state.mode === "global" ? state.globalPapers : getFilteredCurated();
+    const rows =
+      state.mode === "cloud"
+        ? state.cloudPapers
+        : state.mode === "global"
+          ? state.globalPapers
+          : getFilteredCurated();
     if (!rows.length) {
       showBanner("当前筛选结果为空，无法导出。", true);
       return;
@@ -768,17 +897,19 @@
     }
   }
 
+  function refreshCurrentView(reset = true) {
+    if (state.mode === "cloud") runCloudQuery(reset);
+    else if (state.mode === "global") runGlobalSearch(reset);
+    else renderAll();
+  }
+
   // Event wiring
   els.modeTabs.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-mode]");
     if (!btn || btn.dataset.mode === state.mode) return;
     state.mode = btn.dataset.mode;
     state.visibleCount = PAGE_SIZE;
-    if (state.mode === "global") {
-      runGlobalSearch(true);
-    } else {
-      renderAll();
-    }
+    refreshCurrentView(true);
   });
 
   els.sidebarNav.addEventListener("click", (e) => {
@@ -788,11 +919,7 @@
     state.scopeId = btn.dataset.id;
     state.visibleCount = PAGE_SIZE;
     els.sidebar.classList.remove("open");
-    if (state.mode === "global") {
-      runGlobalSearch(true);
-    } else {
-      renderAll();
-    }
+    refreshCurrentView(true);
   });
 
   els.mobileMenuBtn.addEventListener("click", () => els.sidebar.classList.add("open"));
@@ -806,8 +933,8 @@
     for (const b of els.viewSwitch.querySelectorAll(".seg-btn")) {
       b.classList.toggle("active", b === btn);
     }
-    if (state.mode === "global" && state.activeView !== "saved") {
-      runGlobalSearch(true);
+    if ((state.mode === "cloud" || state.mode === "global") && state.activeView !== "saved") {
+      refreshCurrentView(true);
     } else {
       renderPapers();
     }
@@ -821,39 +948,37 @@
   });
 
   els.searchInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && state.mode === "global") {
-      runGlobalSearch(true);
+    if (e.key === "Enter" && (state.mode === "global" || state.mode === "cloud")) {
+      refreshCurrentView(true);
     }
   });
 
-  els.globalSearchBtn.addEventListener("click", () => runGlobalSearch(true));
+  els.globalSearchBtn.addEventListener("click", () => refreshCurrentView(true));
 
   els.clearSearchBtn.addEventListener("click", () => {
     state.search = "";
     els.searchInput.value = "";
     state.visibleCount = PAGE_SIZE;
-    if (state.mode === "global") {
-      runGlobalSearch(true);
-    } else {
-      renderAll();
-    }
+    refreshCurrentView(true);
   });
 
   els.yearSelect.addEventListener("change", () => {
     state.yearFilter = els.yearSelect.value;
     state.visibleCount = PAGE_SIZE;
-    if (state.mode === "global") runGlobalSearch(true);
+    if (state.mode === "cloud" || state.mode === "global") refreshCurrentView(true);
     else renderPapers();
   });
 
   els.sortSelect.addEventListener("change", () => {
     state.sortBy = els.sortSelect.value;
-    if (state.mode === "global") runGlobalSearch(true);
+    if (state.mode === "cloud" || state.mode === "global") refreshCurrentView(true);
     else renderPapers();
   });
 
   els.loadMoreBtn.addEventListener("click", () => {
-    if (state.mode === "global") {
+    if (state.mode === "cloud") {
+      runCloudQuery(false);
+    } else if (state.mode === "global") {
       runGlobalSearch(false);
     } else {
       state.visibleCount += PAGE_SIZE;
@@ -870,8 +995,7 @@
       state.search = geneBtn.dataset.gene;
       els.searchInput.value = state.search;
       state.visibleCount = PAGE_SIZE;
-      if (state.mode === "global") runGlobalSearch(true);
-      else renderAll();
+      refreshCurrentView(true);
       els.searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -904,5 +1028,10 @@
     }
   });
 
-  renderAll();
+  if (HAS_CLOUD) {
+    loadCloudStats();
+    runCloudQuery(true);
+  } else {
+    renderAll();
+  }
 })();
