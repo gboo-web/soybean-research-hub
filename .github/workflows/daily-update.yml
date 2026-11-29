@@ -49,7 +49,7 @@ jobs:
       - name: Prepare static site files
         run: |
           mkdir -p _site
-          cp index.html style.css app.js data.js _site/
+          cp index.html style.css app.js data.js config.js _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
