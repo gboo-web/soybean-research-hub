@@ -161,10 +161,6 @@
     sidebar: document.getElementById("sidebar"),
     sidebarCloseBtn: document.getElementById("sidebarCloseBtn"),
     sidebarNav: document.getElementById("sidebarNav"),
-    modeTabs: document.getElementById("modeTabs"),
-    curatedCountBadge: document.getElementById("curatedCountBadge"),
-    globalCountBadge: document.getElementById("globalCountBadge"),
-    modeHint: document.getElementById("modeHint"),
     lastUpdatedPill: document.getElementById("lastUpdatedPill"),
     exportCsvBtn: document.getElementById("exportCsvBtn"),
     liveCheckBtn: document.getElementById("liveCheckBtn"),
@@ -534,7 +530,6 @@
       state.globalHasMore = Boolean(nextMark && nextMark !== state.globalCursor && rows.length === PAGE_SIZE);
       if (nextMark) state.globalCursor = nextMark;
 
-      els.globalCountBadge.textContent = `${state.globalTotal.toLocaleString()} 篇`;
       els.liveBanner.classList.add("hidden");
     } catch (err) {
       showBanner(`全球全库检索请求失败（${err.message}）。可先切回“AI 中文精读库”离线浏览。`, true);
@@ -562,41 +557,6 @@
         <span class="nav-count">${todayCount.toLocaleString()}</span>
       </button>`,
     ];
-
-    // Sidebar journal partition quick filters (JCR & CAS 2025)
-    const jcrMap = (state.cloudStats && state.cloudStats.jcrCounts) || {};
-    const casMap = (state.cloudStats && state.cloudStats.casCounts) || {};
-    parts.push(`<div class="domain-group">
-      <div class="domain-header" style="cursor:default"><span>按 JCR 分区</span></div>
-      ${["Q1", "Q2", "Q3", "Q4"]
-        .map((q) => {
-          const cnt = useCloudCounts
-            ? Number(jcrMap[q] || 0)
-            : state.papers.filter((p) => p.jcrQuartile === q).length;
-          const active = state.jcrFilter === q;
-          return `<button class="nav-item ${active ? "active" : ""}" data-jcr="${q}" type="button">
-            <span>JCR ${q}</span>
-            <span class="nav-count">${cnt.toLocaleString()}</span>
-          </button>`;
-        })
-        .join("")}
-    </div>`);
-
-    parts.push(`<div class="domain-group">
-      <div class="domain-header" style="cursor:default"><span>按中科院 2025 分区</span></div>
-      ${["1区", "2区", "3区", "4区"]
-        .map((c) => {
-          const cnt = useCloudCounts
-            ? Number(casMap[c] || 0)
-            : state.papers.filter((p) => p.casTier === c).length;
-          const active = state.casFilter === c;
-          return `<button class="nav-item ${active ? "active" : ""}" data-cas="${c}" type="button">
-            <span>中科院 2025 · ${c}</span>
-            <span class="nav-count">${cnt.toLocaleString()}</span>
-          </button>`;
-        })
-        .join("")}
-    </div>`);
 
     for (const d of state.domains) {
       const subTopics = state.topics.filter((t) => t.domain === d.id);
@@ -669,8 +629,8 @@
     if (state.mode === "cloud") {
       const st = state.cloudStats;
       els.kpiRow.innerHTML = `
-        <div class="kpi"><div class="kpi-value">${(st ? st.total : state.cloudTotal).toLocaleString()}</div><div class="kpi-label">D1 云库总收录</div></div>
-        <div class="kpi"><div class="kpi-value">${(st ? st.aiCount : aiCount).toLocaleString()}</div><div class="kpi-label">已完成 AI 解读</div></div>
+        <div class="kpi"><div class="kpi-value">${(st ? st.total : state.cloudTotal).toLocaleString()}</div><div class="kpi-label">收录文献</div></div>
+        <div class="kpi"><div class="kpi-value">${(st ? st.aiCount : aiCount).toLocaleString()}</div><div class="kpi-label">AI 中文解读</div></div>
         <div class="kpi"><div class="kpi-value">${(st ? st.recentCount : recentCount).toLocaleString()}</div><div class="kpi-label">近两年新成果</div></div>
         <div class="kpi"><div class="kpi-value">${(st ? st.maxCitations : maxCitations).toLocaleString()}</div><div class="kpi-label">最高被引</div></div>
       `;
@@ -820,9 +780,9 @@
       const list = state.activeView === "saved"
         ? state.cloudPapers.filter((p) => state.savedIds.has(p.id))
         : state.cloudPapers;
-      els.resultCount.textContent = `Cloudflare D1 云库命中 ${state.cloudTotal.toLocaleString()} 篇（当前已加载 ${list.length} 篇）`;
+      els.resultCount.textContent = `当前筛选命中 ${state.cloudTotal.toLocaleString()} 篇（已加载 ${list.length} 篇）`;
       els.loadMoreWrap.classList.toggle("hidden", !state.cloudHasMore);
-      els.loadMoreBtn.textContent = state.cloudLoading ? "正在加载下一页..." : "加载更多云库文献（+20 篇）";
+      els.loadMoreBtn.textContent = state.cloudLoading ? "正在加载下一页..." : "加载更多文献（+20 篇）";
       els.loadMoreBtn.disabled = state.cloudLoading;
       if (!list.length) {
         els.paperList.innerHTML = `<div class="empty-state">云库当前筛选无命中结果，可尝试更换关键词或年份。</div>`;
@@ -870,32 +830,11 @@
   }
 
   function renderModeUi() {
-    const primaryBtn = els.modeTabs.querySelector('[data-mode="curated"], [data-mode="cloud"]');
-    if (HAS_CLOUD && primaryBtn) {
-      primaryBtn.dataset.mode = "cloud";
-      const total = state.cloudStats ? state.cloudStats.total.toLocaleString() : state.papers.length;
-      primaryBtn.innerHTML = `Cloudflare D1 全库 <span class="mode-badge" id="curatedCountBadge">${total} 篇</span>`;
-    } else {
-      els.curatedCountBadge.textContent = `${state.papers.length} 篇`;
-    }
-    for (const btn of els.modeTabs.querySelectorAll(".mode-tab")) {
-      btn.classList.toggle("active", btn.dataset.mode === state.mode);
-    }
     const isRemote = state.mode === "global" || state.mode === "cloud";
     els.globalSearchBtn.classList.toggle("hidden", !isRemote);
-    els.globalSearchBtn.textContent = state.mode === "cloud" ? "检索云库" : "检索全库";
+    els.globalSearchBtn.textContent = "检索";
     els.searchInput.placeholder =
-      state.mode === "cloud"
-        ? "输入中英文关键词、基因名（如 GmFT2a / 干旱 / CRISPR）回车检索 D1 云库..."
-        : state.mode === "global"
-          ? "输入英文关键词、基因名（如 GmFT2a / drought / CRISPR）回车检索全球 4.5 万篇全库..."
-          : "搜索中英文标题、基因名（如 GmFT2a / E1 / GmNIN）、深度解读关键词...";
-    els.modeHint.textContent =
-      state.mode === "cloud"
-        ? "当前已连接 Cloudflare D1 云数据库：毫秒级检索全量大豆论文，并优先展示 Codex AI 深度中文解读。"
-        : state.mode === "global"
-          ? "当前为全球实时检索模式：直查 Europe PMC 全部大豆论文（命中精选库的论文自动显示 AI 中文解读）。"
-          : "精选库含全中文标题与结构化深度 AI 解读；切换“全球全库”可直查 Europe PMC 全部大豆论文。";
+      "搜索中英文标题、基因名（如 GmFT2a / E1 / GmNIN）、期刊或关键词，回车检索...";
   }
 
   function renderAll() {
@@ -1011,33 +950,7 @@
   }
 
   // Event wiring
-  els.modeTabs.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-mode]");
-    if (!btn || btn.dataset.mode === state.mode) return;
-    state.mode = btn.dataset.mode;
-    state.visibleCount = PAGE_SIZE;
-    refreshCurrentView(true);
-  });
-
   els.sidebarNav.addEventListener("click", (e) => {
-    const jcrBtn = e.target.closest("[data-jcr]");
-    if (jcrBtn) {
-      state.jcrFilter = state.jcrFilter === jcrBtn.dataset.jcr ? "all" : jcrBtn.dataset.jcr;
-      els.jcrSelect.value = state.jcrFilter;
-      state.visibleCount = PAGE_SIZE;
-      els.sidebar.classList.remove("open");
-      refreshCurrentView(true);
-      return;
-    }
-    const casBtn = e.target.closest("[data-cas]");
-    if (casBtn) {
-      state.casFilter = state.casFilter === casBtn.dataset.cas ? "all" : casBtn.dataset.cas;
-      els.casSelect.value = state.casFilter;
-      state.visibleCount = PAGE_SIZE;
-      els.sidebar.classList.remove("open");
-      refreshCurrentView(true);
-      return;
-    }
     const btn = e.target.closest("[data-scope]");
     if (!btn) return;
     state.scopeType = btn.dataset.scope;
