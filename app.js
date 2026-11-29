@@ -3,6 +3,23 @@
   const STORAGE_KEY = "soybean_hub_saved_ids_v1";
   const PAGE_SIZE = 20;
 
+  const TOPIC_QUERIES = {
+    flowering: 'TITLE_ABS:(flowering OR photoperiod OR maturity OR "FT2a" OR "FT5a" OR circadian OR "long-juvenile")',
+    architecture: 'TITLE_ABS:("plant height" OR branching OR canopy OR photosynthesis OR lodging OR "leaf shape" OR "plant architecture")',
+    root: 'TITLE_ABS:("root system" OR "root architecture" OR "lateral root" OR "root hair" OR rhizosphere OR mycorrhiza OR "root development")',
+    seed_dev: 'TITLE_ABS:(germination OR "seed development" OR "pod shattering" OR "seed filling" OR "seed dormancy" OR "seed vigor" OR senescence)',
+    abiotic_stress: 'TITLE_ABS:(drought OR salinity OR "salt stress" OR "cold stress" OR "heat stress" OR flooding OR waterlogging OR shade OR cadmium OR aluminum)',
+    biotic_stress: 'TITLE_ABS:(phytophthora OR "cyst nematode" OR "soybean rust" OR "mosaic virus" OR aphid OR pest OR pathogen OR fungal OR herbicide OR weed)',
+    nitrogen: 'TITLE_ABS:(nodulation OR nodule OR "nitrogen fixation" OR rhizobium OR bradyrhizobium OR symbiosis)',
+    mineral: 'TITLE_ABS:(phosphorus OR phosphate OR "iron deficiency" OR "iron chlorosis" OR potassium OR "nitrogen uptake" OR "nutrient use efficiency")',
+    yield: 'TITLE_ABS:("seed weight" OR "seed size" OR "grain yield" OR "seed yield" OR "pod number" OR "yield component" OR "harvest index")',
+    seed_quality: 'TITLE_ABS:("oil content" OR "protein content" OR isoflavone OR "fatty acid" OR oleic OR saponin OR "trypsin inhibitor" OR "storage protein")',
+    food_feed: 'TITLE_ABS:("soy protein" OR tofu OR fermentation OR "soybean meal" OR digestibility OR "human health" OR "functional food" OR aquaculture OR feed)',
+    genomics: 'TITLE_ABS:("pan-genome" OR "genome sequence" OR domestication OR "Glycine soja" OR transcriptome OR epigenetic OR multi-omics OR germplasm)',
+    breeding: 'TITLE_ABS:(CRISPR OR "gene editing" OR GWAS OR "genome-wide association" OR QTL OR "genomic selection" OR transformation OR "marker-assisted")',
+    agronomy: 'TITLE_ABS:(intercropping OR tillage OR irrigation OR "planting density" OR "remote sensing" OR UAV OR phenotyping OR "machine learning" OR "crop rotation")',
+  };
+
   const TOPIC_RULES = {
     flowering: [
       /\bflower/i, /\bphotoperiod/i, /\bmaturity\b/i, /\bcircadian\b/i,
@@ -102,12 +119,14 @@
   }
 
   const state = {
+    mode: "curated", // "curated" | "global"
     papers: DATA.papers.slice(),
+    paperMap: new Map(DATA.papers.map((p) => [p.id, p])),
     domains: DATA.domains || [],
     topics: DATA.topics || [],
     domainMap: Object.fromEntries((DATA.domains || []).map((d) => [d.id, d])),
     topicMap: Object.fromEntries((DATA.topics || []).map((t) => [t.id, t])),
-    scopeType: "all", // "all" | "domain" | "topic"
+    scopeType: "all",
     scopeId: "all",
     activeView: "all",
     yearFilter: "all",
@@ -116,6 +135,13 @@
     visibleCount: PAGE_SIZE,
     updatedAt: DATA.updatedAt,
     savedIds: loadSaved(),
+    // Global 45,152+ live Europe PMC search state
+    globalPapers: [],
+    globalTotal: 45152,
+    globalCursor: "*",
+    globalHasMore: false,
+    globalLoading: false,
+    globalLoadedOnce: false,
   };
 
   const els = {
@@ -123,6 +149,10 @@
     sidebar: document.getElementById("sidebar"),
     sidebarCloseBtn: document.getElementById("sidebarCloseBtn"),
     sidebarNav: document.getElementById("sidebarNav"),
+    modeTabs: document.getElementById("modeTabs"),
+    curatedCountBadge: document.getElementById("curatedCountBadge"),
+    globalCountBadge: document.getElementById("globalCountBadge"),
+    modeHint: document.getElementById("modeHint"),
     lastUpdatedPill: document.getElementById("lastUpdatedPill"),
     exportCsvBtn: document.getElementById("exportCsvBtn"),
     liveCheckBtn: document.getElementById("liveCheckBtn"),
@@ -138,6 +168,7 @@
     viewSwitch: document.getElementById("viewSwitch"),
     savedCount: document.getElementById("savedCount"),
     searchInput: document.getElementById("searchInput"),
+    globalSearchBtn: document.getElementById("globalSearchBtn"),
     clearSearchBtn: document.getElementById("clearSearchBtn"),
     yearSelect: document.getElementById("yearSelect"),
     sortSelect: document.getElementById("sortSelect"),
@@ -200,6 +231,54 @@
     return parts.join(" ");
   }
 
+  function normalizeEpmcRow(raw, isFresh = false) {
+    const title = stripHtml(raw.title || "").replace(/\.$/, "");
+    if (!title) return null;
+    const doi = (raw.doi || "").trim();
+    const pmid = (raw.pmid || "").trim();
+    const id = doi || (pmid ? `PMID:${pmid}` : raw.id || title.slice(0, 48));
+
+    // Enrich automatically if this paper is already in our AI Chinese curated library
+    const cached = state.paperMap.get(id);
+    if (cached && !isFresh) return cached;
+
+    const today = new Date().toISOString().slice(0, 10);
+    let pubDate = raw.firstPublicationDate || `${raw.pubYear || new Date().getFullYear()}-01-01`;
+    if (pubDate > today) pubDate = today;
+
+    const abstract = stripHtml(raw.abstractText || "");
+    const topics = classifyTopics(title, abstract);
+    const genes = extractGenes(title, abstract);
+
+    return {
+      id,
+      title,
+      cnTitle: cached?.cnTitle || "",
+      authors: (raw.authorString || "未知作者").slice(0, 120),
+      journal: raw.journalTitle || (raw.source === "PPR" ? "bioRxiv / 预印本" : "学术期刊"),
+      pubDate,
+      year: Number(pubDate.slice(0, 4)) || 0,
+      citations: Number(raw.citedByCount || 0),
+      isOpenAccess: raw.isOpenAccess === "Y",
+      isPreprint: raw.source === "PPR",
+      doi,
+      pmid,
+      url: doi
+        ? `https://doi.org/${doi}`
+        : pmid
+          ? `https://europepmc.org/article/MED/${pmid}`
+          : `https://europepmc.org/search?query=${encodeURIComponent(title)}`,
+      topics,
+      genes,
+      category: Number(raw.citedByCount || 0) >= 50 ? "classic" : "latest",
+      isFresh,
+      abstract: abstract ? abstract.slice(0, 1400) : "暂无公开摘要，可点击原文链接查看详情。",
+      cnSummary: cached?.cnSummary || makeCnDigest(abstract, topics, genes),
+      deepRead: cached?.deepRead || null,
+      summarySource: cached?.summarySource || "rule",
+    };
+  }
+
   function topicIdsInDomain(domainId) {
     return new Set(state.topics.filter((t) => t.domain === domainId).map((t) => t.id));
   }
@@ -211,7 +290,7 @@
     return state.papers.filter((p) => p.topics.some((tid) => tset.has(tid)));
   }
 
-  function getFilteredPapers() {
+  function getFilteredCurated() {
     let list = papersInScope();
 
     if (state.activeView === "latest") {
@@ -238,7 +317,10 @@
     const q = state.search.trim().toLowerCase();
     if (q) {
       list = list.filter((p) => {
-        const hay = [p.title, p.cnTitle, p.authors, p.journal, p.cnSummary, p.abstract, ...(p.genes || [])]
+        const deepTxt = p.deepRead
+          ? `${p.deepRead.background || ""} ${p.deepRead.findings || ""} ${p.deepRead.significance || ""}`
+          : "";
+        const hay = [p.title, p.cnTitle, p.authors, p.journal, p.cnSummary, deepTxt, p.abstract, ...(p.genes || [])]
           .join(" ")
           .toLowerCase();
         return hay.includes(q);
@@ -257,6 +339,93 @@
       );
     }
     return sorted;
+  }
+
+  function buildGlobalEpmcQuery() {
+    const parts = ['TITLE:(soybean OR "Glycine max" OR "Glycine soja")'];
+
+    if (state.scopeType === "topic" && TOPIC_QUERIES[state.scopeId]) {
+      parts.push(TOPIC_QUERIES[state.scopeId]);
+    } else if (state.scopeType === "domain") {
+      const subQs = state.topics
+        .filter((t) => t.domain === state.scopeId && TOPIC_QUERIES[t.id])
+        .map((t) => `(${TOPIC_QUERIES[t.id]})`);
+      if (subQs.length) parts.push(`(${subQs.join(" OR ")})`);
+    }
+
+    if (state.activeView === "oa") {
+      parts.push("OPEN_ACCESS:y");
+    } else if (state.activeView === "latest") {
+      const today = new Date().toISOString().slice(0, 10);
+      parts.push(`FIRST_PDATE:[${new Date().getFullYear() - 1}-01-01 TO ${today}]`);
+    }
+
+    if (state.yearFilter === "2020-2023") {
+      parts.push("PUB_YEAR:[2020 TO 2023]");
+    } else if (state.yearFilter === "legacy") {
+      parts.push("PUB_YEAR:[1900 TO 2019]");
+    } else if (/^\d{4}$/.test(state.yearFilter)) {
+      parts.push(`PUB_YEAR:${state.yearFilter}`);
+    }
+
+    const q = state.search.trim();
+    if (q) {
+      const safe = q.replace(/"/g, "");
+      parts.push(`("${safe}" OR ${safe})`);
+    }
+
+    return parts.join(" AND ");
+  }
+
+  async function runGlobalSearch(reset = true) {
+    if (state.globalLoading) return;
+    state.globalLoading = true;
+    if (reset) {
+      state.globalPapers = [];
+      state.globalCursor = "*";
+      state.globalHasMore = false;
+    }
+    renderPapers();
+
+    const query = buildGlobalEpmcQuery();
+    const sort =
+      state.activeView === "classic" || state.sortBy === "citations"
+        ? "CITED desc"
+        : "FIRST_PDATE_D desc";
+    const url =
+      `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(query)}` +
+      `&resultType=core&pageSize=${PAGE_SIZE}&cursorMark=${encodeURIComponent(state.globalCursor)}` +
+      `&sort=${encodeURIComponent(sort)}&format=json`;
+
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const json = await resp.json();
+      state.globalTotal = Number(json.hitCount || 0);
+      state.globalLoadedOnce = true;
+
+      const rows = (json.resultList && json.resultList.result) || [];
+      const seen = new Set(state.globalPapers.map((p) => p.id));
+      for (const raw of rows) {
+        const rec = normalizeEpmcRow(raw, false);
+        if (rec && !seen.has(rec.id)) {
+          seen.add(rec.id);
+          state.globalPapers.push(rec);
+        }
+      }
+
+      const nextMark = json.nextCursorMark;
+      state.globalHasMore = Boolean(nextMark && nextMark !== state.globalCursor && rows.length === PAGE_SIZE);
+      if (nextMark) state.globalCursor = nextMark;
+
+      els.globalCountBadge.textContent = `${state.globalTotal.toLocaleString()} 篇`;
+      els.liveBanner.classList.add("hidden");
+    } catch (err) {
+      showBanner(`全球全库检索请求失败（${err.message}）。可先切回“AI 中文精读库”离线浏览。`, true);
+    } finally {
+      state.globalLoading = false;
+      renderAll();
+    }
   }
 
   function renderSidebar() {
@@ -295,36 +464,49 @@
   }
 
   function renderSummary() {
-    const scope = papersInScope();
+    const scope = state.mode === "global" && state.globalPapers.length ? state.globalPapers : papersInScope();
     if (state.scopeType === "topic") {
       const t = state.topicMap[state.scopeId];
       const d = t ? state.domainMap[t.domain] : null;
       els.breadcrumb.textContent = d ? `${d.name} / ${t.name}` : t?.name || "";
-      els.summaryTitle.textContent = `${t?.name || ""} · 成果汇总`;
+      els.summaryTitle.textContent = `${t?.name || ""} · ${state.mode === "global" ? "全球全库检索" : "AI 精读汇总"}`;
       els.summaryDesc.textContent = t ? `${t.en} — ${t.desc}` : "";
     } else if (state.scopeType === "domain") {
       const d = state.domainMap[state.scopeId];
       const subs = state.topics.filter((t) => t.domain === state.scopeId).map((t) => t.name);
       els.breadcrumb.textContent = "五大研究领域";
-      els.summaryTitle.textContent = `${d?.name || ""} · 领域总览`;
+      els.summaryTitle.textContent = `${d?.name || ""} · ${state.mode === "global" ? "全球全库检索" : "领域总览"}`;
       els.summaryDesc.textContent = `包含板块：${subs.join("、")}`;
     } else {
-      els.breadcrumb.textContent = "全站总览";
-      els.summaryTitle.textContent = "全部 14 个大豆研究板块";
-      els.summaryDesc.textContent = "自动覆盖生长发育、逆境植保、养分固氮、产量品质与基因组育种全部研究方向";
+      els.breadcrumb.textContent = state.mode === "global" ? "全球大豆文献全库（Europe PMC）" : "全站总览";
+      els.summaryTitle.textContent =
+        state.mode === "global" ? "全部大豆论文实时全库检索" : "全部 14 个大豆研究板块";
+      els.summaryDesc.textContent =
+        state.mode === "global"
+          ? "直连 Europe PMC 检索全部大豆相关英文论文，支持按板块、年份、基因、关键词无限翻页"
+          : "覆盖生长发育、逆境植保、养分固氮、产量品质与基因组育种，每篇均配中文标题与深度 AI 解读";
     }
 
     const currentYear = new Date().getFullYear();
     const recentCount = scope.filter((p) => p.year >= currentYear - 1).length;
-    const classicCount = scope.filter((p) => p.citations >= 50 || p.category === "classic").length;
+    const aiCount = scope.filter((p) => p.summarySource === "ai").length;
     const maxCitations = scope.reduce((m, p) => Math.max(m, p.citations || 0), 0);
 
-    els.kpiRow.innerHTML = `
-      <div class="kpi"><div class="kpi-value">${scope.length}</div><div class="kpi-label">收录文献</div></div>
-      <div class="kpi"><div class="kpi-value">${recentCount}</div><div class="kpi-label">近两年新成果</div></div>
-      <div class="kpi"><div class="kpi-value">${classicCount}</div><div class="kpi-label">高引经典</div></div>
-      <div class="kpi"><div class="kpi-value">${maxCitations}</div><div class="kpi-label">最高被引</div></div>
-    `;
+    if (state.mode === "global") {
+      els.kpiRow.innerHTML = `
+        <div class="kpi"><div class="kpi-value">${state.globalTotal.toLocaleString()}</div><div class="kpi-label">全球命中总数</div></div>
+        <div class="kpi"><div class="kpi-value">${state.globalPapers.length}</div><div class="kpi-label">已加载篇数</div></div>
+        <div class="kpi"><div class="kpi-value">${aiCount}</div><div class="kpi-label">含 AI 深度解读</div></div>
+        <div class="kpi"><div class="kpi-value">${maxCitations}</div><div class="kpi-label">当前最高被引</div></div>
+      `;
+    } else {
+      els.kpiRow.innerHTML = `
+        <div class="kpi"><div class="kpi-value">${scope.length}</div><div class="kpi-label">精读文献</div></div>
+        <div class="kpi"><div class="kpi-value">${aiCount}</div><div class="kpi-label">深度 AI 解读</div></div>
+        <div class="kpi"><div class="kpi-value">${recentCount}</div><div class="kpi-label">近两年新成果</div></div>
+        <div class="kpi"><div class="kpi-value">${maxCitations}</div><div class="kpi-label">最高被引</div></div>
+      `;
+    }
 
     const geneFreq = new Map();
     const journalFreq = new Map();
@@ -345,7 +527,6 @@
       .map(([j, n]) => `<span class="chip">${esc(j)} (${n})</span>`)
       .join("");
 
-    // Simple 5-bucket publication trend bar chart
     const buckets = [
       { label: "≤21", count: scope.filter((p) => p.year > 0 && p.year <= 2021).length },
       { label: "22-23", count: scope.filter((p) => p.year === 2022 || p.year === 2023).length },
@@ -366,76 +547,130 @@
       .join("");
   }
 
+  function renderCard(p, idx) {
+    const isSaved = state.savedIds.has(p.id);
+    const topicBadges = p.topics
+      .map((tid) => `<span class="badge badge-topic">${esc(state.topicMap[tid]?.name || tid)}</span>`)
+      .join("");
+    const freshBadge = p.isFresh ? `<span class="badge badge-fresh">实时新发现</span>` : "";
+    const aiBadge = p.summarySource === "ai" ? `<span class="badge badge-ai">深度 AI 解读</span>` : "";
+    const classicBadge = p.citations >= 50 ? `<span class="badge badge-classic">高引 ${p.citations}</span>` : "";
+    const oaBadge = p.isOpenAccess ? `<span class="badge badge-oa">开放获取</span>` : "";
+    const genesHtml = (p.genes || []).length
+      ? `<div class="gene-row">${p.genes
+          .map((g) => `<button class="gene-tag" data-gene="${esc(g)}" type="button">${esc(g)}</button>`)
+          .join("")}</div>`
+      : "";
+
+    const digestLabel = p.summarySource === "ai" ? "AI 核心导读" : "自动中文导读";
+    const titleBlock = p.cnTitle
+      ? `<h3 class="paper-cn-title"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.cnTitle)}</a></h3>
+         <div class="paper-title"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></div>`
+      : `<h3 class="paper-title primary-en"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></h3>`;
+
+    const deepReadHtml = p.deepRead
+      ? `<div class="deep-read-box" id="deep-${idx}">
+          <div class="deep-item"><span class="deep-label">研究背景</span><span>${esc(p.deepRead.background)}</span></div>
+          <div class="deep-item"><span class="deep-label">核心发现</span><span>${esc(p.deepRead.findings)}</span></div>
+          <div class="deep-item"><span class="deep-label">应用价值</span><span>${esc(p.deepRead.significance)}</span></div>
+        </div>`
+      : "";
+
+    return `
+      <article class="paper-card ${p.isFresh ? "is-fresh" : ""}">
+        <div class="card-top">
+          <div class="card-badges">${freshBadge}${aiBadge}${topicBadges}${classicBadge}${oaBadge}</div>
+          <button class="save-btn ${isSaved ? "saved" : ""}" data-save="${esc(p.id)}" type="button">
+            ${isSaved ? "已收藏" : "收藏"}
+          </button>
+        </div>
+        ${titleBlock}
+        <div class="paper-meta">
+          <span>发布：${esc(p.pubDate)}</span>
+          <span>期刊：${esc(p.journal)}</span>
+          <span>被引：${p.citations}</span>
+          <span>作者：${esc(p.authors)}</span>
+        </div>
+        <div class="cn-digest">
+          <span class="digest-tag">${digestLabel}</span>${esc(p.cnSummary)}
+        </div>
+        ${deepReadHtml}
+        ${genesHtml}
+        <div class="card-footer">
+          <div class="footer-left-actions">
+            ${p.deepRead ? `<button class="toggle-deep" data-idx="${idx}" type="button">收起深度解读</button>` : ""}
+            <button class="toggle-abstract" data-idx="${idx}" type="button">展开英文摘要</button>
+          </div>
+          <div class="card-links">
+            <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">查看原文</a>
+            ${p.pmid ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" target="_blank" rel="noopener noreferrer">PubMed</a>` : ""}
+            ${p.genes && p.genes[0] ? `<a href="https://www.soybase.org/search/index.php?searchterm=${encodeURIComponent(p.genes[0])}" target="_blank" rel="noopener noreferrer">SoyBase 查 ${esc(p.genes[0])}</a>` : ""}
+          </div>
+        </div>
+        <div class="abstract-box hidden" id="abs-${idx}">${esc(p.abstract)}</div>
+      </article>
+    `;
+  }
+
   function renderPapers() {
-    const fullList = getFilteredPapers();
-    const list = fullList.slice(0, state.visibleCount);
-
     els.savedCount.textContent = String(state.savedIds.size);
-    els.resultCount.textContent = `当前筛选命中 ${fullList.length} 篇（已显示 ${list.length} 篇）`;
-    els.loadMoreWrap.classList.toggle("hidden", list.length >= fullList.length);
 
-    if (!list.length) {
-      els.paperList.innerHTML = `<div class="empty-state">暂无匹配文献。可尝试清空搜索词、切换年份或回到“全部 14 个板块”。</div>`;
+    if (state.mode === "global") {
+      if (state.globalLoading && !state.globalPapers.length) {
+        els.resultCount.textContent = "正在联网检索全球大豆文献全库...";
+        els.paperList.innerHTML = `<div class="empty-state">正在连接 Europe PMC 检索全球 45,152+ 篇大豆论文，请稍候...</div>`;
+        els.loadMoreWrap.classList.add("hidden");
+        return;
+      }
+      const list = state.activeView === "saved"
+        ? state.globalPapers.filter((p) => state.savedIds.has(p.id))
+        : state.globalPapers;
+      els.resultCount.textContent = `全球全库命中 ${state.globalTotal.toLocaleString()} 篇（当前已加载 ${list.length} 篇）`;
+      els.loadMoreWrap.classList.toggle("hidden", !state.globalHasMore);
+      els.loadMoreBtn.textContent = state.globalLoading ? "正在加载下一页..." : "加载更多全库结果（+20 篇）";
+      els.loadMoreBtn.disabled = state.globalLoading;
+
+      if (!list.length) {
+        els.paperList.innerHTML = `<div class="empty-state">未在全库中命中结果，请尝试换英文关键词（如 drought / GmFT2a / nodulation）或切换板块。</div>`;
+        return;
+      }
+      els.paperList.innerHTML = list.map((p, idx) => renderCard(p, idx)).join("");
       return;
     }
 
-    els.paperList.innerHTML = list
-      .map((p, idx) => {
-        const isSaved = state.savedIds.has(p.id);
-        const topicBadges = p.topics
-          .map((tid) => `<span class="badge badge-topic">${esc(state.topicMap[tid]?.name || tid)}</span>`)
-          .join("");
-        const freshBadge = p.isFresh ? `<span class="badge badge-fresh">实时新发现</span>` : "";
-        const classicBadge = p.citations >= 50 ? `<span class="badge badge-classic">高引 ${p.citations}</span>` : "";
-        const oaBadge = p.isOpenAccess ? `<span class="badge badge-oa">开放获取</span>` : "";
-        const genesHtml = (p.genes || []).length
-          ? `<div class="gene-row">${p.genes
-              .map((g) => `<button class="gene-tag" data-gene="${esc(g)}" type="button">${esc(g)}</button>`)
-              .join("")}</div>`
-          : "";
-        const digestLabel = p.summarySource === "ai" ? "AI 中文解读" : "自动中文导读";
-        const cnTitleHtml = p.cnTitle ? `<div class="paper-cn-title">${esc(p.cnTitle)}</div>` : "";
+    const fullList = getFilteredCurated();
+    const list = fullList.slice(0, state.visibleCount);
+    els.resultCount.textContent = `AI 精读库命中 ${fullList.length} 篇（已显示 ${list.length} 篇）`;
+    els.loadMoreWrap.classList.toggle("hidden", list.length >= fullList.length);
+    els.loadMoreBtn.textContent = "加载更多文献";
+    els.loadMoreBtn.disabled = false;
 
-        return `
-          <article class="paper-card ${p.isFresh ? "is-fresh" : ""}">
-            <div class="card-top">
-              <div class="card-badges">${freshBadge}${topicBadges}${classicBadge}${oaBadge}</div>
-              <button class="save-btn ${isSaved ? "saved" : ""}" data-save="${esc(p.id)}" type="button">
-                ${isSaved ? "已收藏" : "收藏"}
-              </button>
-            </div>
-            ${cnTitleHtml}
-            <h3 class="paper-title">
-              <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>
-            </h3>
-            <div class="paper-meta">
-              <span>发布：${esc(p.pubDate)}</span>
-              <span>期刊：${esc(p.journal)}</span>
-              <span>被引：${p.citations}</span>
-              <span>作者：${esc(p.authors)}</span>
-            </div>
-            <div class="cn-digest">
-              <span class="digest-tag">${digestLabel}</span>${esc(p.cnSummary)}
-            </div>
-            ${genesHtml}
-            <div class="card-footer">
-              <button class="toggle-abstract" data-idx="${idx}" type="button">展开英文摘要</button>
-              <div class="card-links">
-                <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">查看原文</a>
-                ${p.pmid ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" target="_blank" rel="noopener noreferrer">PubMed</a>` : ""}
-                ${p.genes && p.genes[0] ? `<a href="https://www.soybase.org/search/index.php?searchterm=${encodeURIComponent(p.genes[0])}" target="_blank" rel="noopener noreferrer">SoyBase 查 ${esc(p.genes[0])}</a>` : ""}
-              </div>
-            </div>
-            <div class="abstract-box hidden" id="abs-${idx}">${esc(p.abstract)}</div>
-          </article>
-        `;
-      })
-      .join("");
+    if (!list.length) {
+      els.paperList.innerHTML = `<div class="empty-state">当前精读库无匹配结果。可点上方“全球全库实时检索”在 45,152+ 篇大豆论文中搜索。</div>`;
+      return;
+    }
+    els.paperList.innerHTML = list.map((p, idx) => renderCard(p, idx)).join("");
+  }
+
+  function renderModeUi() {
+    els.curatedCountBadge.textContent = `${state.papers.length} 篇`;
+    for (const btn of els.modeTabs.querySelectorAll(".mode-tab")) {
+      btn.classList.toggle("active", btn.dataset.mode === state.mode);
+    }
+    const isGlobal = state.mode === "global";
+    els.globalSearchBtn.classList.toggle("hidden", !isGlobal);
+    els.searchInput.placeholder = isGlobal
+      ? "输入英文关键词、基因名（如 GmFT2a / drought / CRISPR）回车检索全球 4.5 万篇全库..."
+      : "搜索中英文标题、基因名（如 GmFT2a / E1 / GmNIN）、深度解读关键词...";
+    els.modeHint.textContent = isGlobal
+      ? "当前为全球实时检索模式：直查 Europe PMC 全部大豆论文（命中精选库的论文自动显示 AI 中文解读）。"
+      : "精选库含全中文标题与结构化深度 AI 解读；切换“全球全库”可直查 Europe PMC 全部大豆论文。";
   }
 
   function renderAll() {
     els.lastUpdatedPill.textContent = `数据更新：${state.updatedAt}`;
     els.clearSearchBtn.classList.toggle("hidden", !state.search.trim());
+    renderModeUi();
     renderSidebar();
     renderSummary();
     renderPapers();
@@ -448,12 +683,12 @@
   }
 
   function exportCsv() {
-    const rows = getFilteredPapers();
+    const rows = state.mode === "global" ? state.globalPapers : getFilteredCurated();
     if (!rows.length) {
       showBanner("当前筛选结果为空，无法导出。", true);
       return;
     }
-    const headers = ["发布日期", "板块", "中文标题", "英文标题", "期刊", "被引次数", "关键基因", "作者", "原文链接"];
+    const headers = ["发布日期", "板块", "中文标题", "英文标题", "AI核心导读", "期刊", "被引次数", "关键基因", "作者", "原文链接"];
     const csvEscape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const lines = [
       headers.join(","),
@@ -463,6 +698,7 @@
           p.topics.map((tid) => state.topicMap[tid]?.name || tid).join(" / "),
           p.cnTitle || "",
           p.title,
+          p.cnSummary || "",
           p.journal,
           p.citations,
           (p.genes || []).join(" "),
@@ -476,7 +712,7 @@
     const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `soybean-papers-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `soybean-papers-${state.mode}-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(a.href);
   }
@@ -503,48 +739,12 @@
       const topicHits = new Map();
 
       for (const raw of rows) {
-        const title = stripHtml(raw.title || "").replace(/\.$/, "");
-        if (!title) continue;
-        const doi = (raw.doi || "").trim();
-        const pmid = (raw.pmid || "").trim();
-        const id = doi || (pmid ? `PMID:${pmid}` : raw.id || title.slice(0, 48));
-        if (existingIds.has(id)) continue;
-
-        const abstract = stripHtml(raw.abstractText || "");
-        const topics = classifyTopics(title, abstract);
-        const genes = extractGenes(title, abstract);
-        let pubDate = raw.firstPublicationDate || `${raw.pubYear || new Date().getFullYear()}-01-01`;
-        if (pubDate > today) pubDate = today;
-
-        const rec = {
-          id,
-          title,
-          cnTitle: "",
-          authors: (raw.authorString || "未知作者").slice(0, 120),
-          journal: raw.journalTitle || (raw.source === "PPR" ? "bioRxiv / 预印本" : "学术期刊"),
-          pubDate,
-          year: Number(pubDate.slice(0, 4)) || 0,
-          citations: Number(raw.citedByCount || 0),
-          isOpenAccess: raw.isOpenAccess === "Y",
-          isPreprint: raw.source === "PPR",
-          doi,
-          pmid,
-          url: doi
-            ? `https://doi.org/${doi}`
-            : pmid
-              ? `https://europepmc.org/article/MED/${pmid}`
-              : `https://europepmc.org/search?query=${encodeURIComponent(title)}`,
-          topics,
-          genes,
-          category: "latest",
-          isFresh: true,
-          abstract: abstract ? abstract.slice(0, 1400) : "暂无公开摘要，可点击原文链接查看详情。",
-          cnSummary: makeCnDigest(abstract, topics, genes),
-          summarySource: "rule",
-        };
-        existingIds.add(id);
+        const rec = normalizeEpmcRow(raw, true);
+        if (!rec || existingIds.has(rec.id)) continue;
+        existingIds.add(rec.id);
+        state.paperMap.set(rec.id, rec);
         added.push(rec);
-        for (const tid of topics) topicHits.set(tid, (topicHits.get(tid) || 0) + 1);
+        for (const tid of rec.topics) topicHits.set(tid, (topicHits.get(tid) || 0) + 1);
       }
 
       const now = new Date();
@@ -557,11 +757,11 @@
         );
         showBanner(`实时检测完成：新增 ${added.length} 篇大豆最新论文（${summaryParts.join("，")}），已自动归类置顶。`);
       } else {
-        showBanner(`实时检测完成：已核对线上最新 ${rows.length} 篇大豆论文，当前本地库已是最新。`);
+        showBanner(`实时检测完成：已核对线上最新 ${rows.length} 篇大豆论文，当前精读库已是最新。`);
       }
       renderAll();
     } catch (err) {
-      showBanner(`实时检测连接失败（${err.message}）。可继续浏览本地文献库，或双击“更新数据.bat”离线同步。`, true);
+      showBanner(`实时检测连接失败（${err.message}）。可继续浏览本地精读文献库。`, true);
     } finally {
       els.liveCheckBtn.disabled = false;
       els.liveCheckText.textContent = "实时检测最新成果";
@@ -569,6 +769,18 @@
   }
 
   // Event wiring
+  els.modeTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-mode]");
+    if (!btn || btn.dataset.mode === state.mode) return;
+    state.mode = btn.dataset.mode;
+    state.visibleCount = PAGE_SIZE;
+    if (state.mode === "global") {
+      runGlobalSearch(true);
+    } else {
+      renderAll();
+    }
+  });
+
   els.sidebarNav.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-scope]");
     if (!btn) return;
@@ -576,7 +788,11 @@
     state.scopeId = btn.dataset.id;
     state.visibleCount = PAGE_SIZE;
     els.sidebar.classList.remove("open");
-    renderAll();
+    if (state.mode === "global") {
+      runGlobalSearch(true);
+    } else {
+      renderAll();
+    }
   });
 
   els.mobileMenuBtn.addEventListener("click", () => els.sidebar.classList.add("open"));
@@ -590,37 +806,59 @@
     for (const b of els.viewSwitch.querySelectorAll(".seg-btn")) {
       b.classList.toggle("active", b === btn);
     }
-    renderPapers();
+    if (state.mode === "global" && state.activeView !== "saved") {
+      runGlobalSearch(true);
+    } else {
+      renderPapers();
+    }
   });
 
   els.searchInput.addEventListener("input", () => {
     state.search = els.searchInput.value;
     state.visibleCount = PAGE_SIZE;
     els.clearSearchBtn.classList.toggle("hidden", !state.search.trim());
-    renderPapers();
+    if (state.mode === "curated") renderPapers();
   });
+
+  els.searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && state.mode === "global") {
+      runGlobalSearch(true);
+    }
+  });
+
+  els.globalSearchBtn.addEventListener("click", () => runGlobalSearch(true));
 
   els.clearSearchBtn.addEventListener("click", () => {
     state.search = "";
     els.searchInput.value = "";
     state.visibleCount = PAGE_SIZE;
-    renderAll();
+    if (state.mode === "global") {
+      runGlobalSearch(true);
+    } else {
+      renderAll();
+    }
   });
 
   els.yearSelect.addEventListener("change", () => {
     state.yearFilter = els.yearSelect.value;
     state.visibleCount = PAGE_SIZE;
-    renderPapers();
+    if (state.mode === "global") runGlobalSearch(true);
+    else renderPapers();
   });
 
   els.sortSelect.addEventListener("change", () => {
     state.sortBy = els.sortSelect.value;
-    renderPapers();
+    if (state.mode === "global") runGlobalSearch(true);
+    else renderPapers();
   });
 
   els.loadMoreBtn.addEventListener("click", () => {
-    state.visibleCount += PAGE_SIZE;
-    renderPapers();
+    if (state.mode === "global") {
+      runGlobalSearch(false);
+    } else {
+      state.visibleCount += PAGE_SIZE;
+      renderPapers();
+    }
   });
 
   els.exportCsvBtn.addEventListener("click", exportCsv);
@@ -632,7 +870,8 @@
       state.search = geneBtn.dataset.gene;
       els.searchInput.value = state.search;
       state.visibleCount = PAGE_SIZE;
-      renderAll();
+      if (state.mode === "global") runGlobalSearch(true);
+      else renderAll();
       els.searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -644,6 +883,15 @@
       else state.savedIds.add(id);
       persistSaved(state.savedIds);
       renderPapers();
+      return;
+    }
+
+    const deepBtn = e.target.closest(".toggle-deep");
+    if (deepBtn) {
+      const box = document.getElementById(`deep-${deepBtn.dataset.idx}`);
+      if (!box) return;
+      const isHidden = box.classList.toggle("hidden");
+      deepBtn.textContent = isHidden ? "展开深度解读" : "收起深度解读";
       return;
     }
 

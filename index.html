@@ -14,7 +14,7 @@
         <div class="brand-mark" aria-hidden="true">豆</div>
         <div>
           <h1>大豆研究情报站</h1>
-          <p class="subtitle">Glycine max &amp; Glycine soja · 5 大领域 14 板块实时文献汇总</p>
+          <p class="subtitle">Glycine max &amp; Glycine soja · 5 大领域 14 板块 · AI 精读 + 4.5 万篇全库检索</p>
         </div>
       </div>
 
@@ -41,6 +41,19 @@
 
     <!-- 主内容区 -->
     <main class="main-col">
+      <!-- 模式切换：精选 AI 精读库 vs 全球 45,152+ 篇全库实时检索 -->
+      <section class="mode-bar" aria-label="检索模式切换">
+        <div class="mode-tabs" id="modeTabs">
+          <button class="mode-tab active" data-mode="curated" type="button">
+            AI 中文精读库 <span class="mode-badge" id="curatedCountBadge">125 篇</span>
+          </button>
+          <button class="mode-tab" data-mode="global" type="button">
+            全球全库实时检索 <span class="mode-badge mode-badge-global" id="globalCountBadge">45,152+ 篇</span>
+          </button>
+        </div>
+        <div class="mode-hint" id="modeHint">精选库含全中文标题与结构化深度 AI 解读；切换“全球全库”可直查 Europe PMC 全部大豆论文。</div>
+      </section>
+
       <!-- 实时检测结果横幅 -->
       <div class="live-banner hidden" id="liveBanner" role="status"></div>
 
@@ -92,6 +105,7 @@
               placeholder="搜索中英文标题、基因名（如 GmFT2a / E1 / GmNIN）、作者、期刊..."
               autocomplete="off"
             />
+            <button class="btn-primary btn-search-global hidden" id="globalSearchBtn" type="button">检索全库</button>
             <button class="btn-ghost hidden" id="clearSearchBtn" type="button">清除</button>
           </div>
 
@@ -128,7 +142,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p>大豆研究情报站 · 公开科研资讯汇总（所有论文原文与版权归原期刊及作者所有）</p>
-      <p class="muted">支持每日 GitHub Actions 自动同步与 DeepSeek AI 中文摘要扩展</p>
+      <p class="muted">支持每日 08:00 自动云端同步、AI 中文精读与全球 4.5 万篇大豆全库实时检索</p>
     </div>
   </footer>
 
