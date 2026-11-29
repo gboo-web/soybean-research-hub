@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>大豆研究情报站 · 全球大豆全领域文献实时追踪</title>
+  <title>Soybean Research · 全球大豆全领域文献实时追踪</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,10 +11,10 @@
     <div class="container topbar-inner">
       <div class="brand">
         <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="展开板块导航">板块</button>
-        <div class="brand-mark" aria-hidden="true">豆</div>
+        <div class="brand-mark" aria-hidden="true">SR</div>
         <div>
-          <h1>大豆研究情报站</h1>
-          <p class="subtitle">Glycine max &amp; Glycine soja · 5 大领域 14 板块 · AI 精读 + 4.5 万篇全库检索</p>
+          <h1>Soybean Research</h1>
+          <p class="subtitle">Glycine max &amp; Glycine soja · 全领域大豆文献实时追踪与 AI 精读</p>
         </div>
       </div>
 
@@ -61,8 +61,8 @@
       <section class="summary-panel" aria-label="当前板块成果汇总">
         <div class="summary-head">
           <div>
-            <div class="breadcrumb" id="breadcrumb">全站总览</div>
-            <h2 id="summaryTitle">全部 14 个大豆研究板块</h2>
+            <div class="breadcrumb" id="breadcrumb">总览</div>
+            <h2 id="summaryTitle">总览</h2>
             <p id="summaryDesc" class="muted">覆盖发育农艺、逆境植保、养分固氮、产量品质与基因组育种全部方向</p>
           </div>
           <div class="kpi-row" id="kpiRow"></div>
@@ -109,6 +109,22 @@
             <button class="btn-ghost hidden" id="clearSearchBtn" type="button">清除</button>
           </div>
 
+          <select id="jcrSelect" aria-label="按 JCR 分区筛选">
+            <option value="all">全部 JCR 分区</option>
+            <option value="Q1">JCR Q1</option>
+            <option value="Q2">JCR Q2</option>
+            <option value="Q3">JCR Q3</option>
+            <option value="Q4">JCR Q4</option>
+          </select>
+
+          <select id="casSelect" aria-label="按中科院 2025 分区筛选">
+            <option value="all">全部中科院 2025 分区</option>
+            <option value="1区">中科院 2025 · 1区</option>
+            <option value="2区">中科院 2025 · 2区</option>
+            <option value="3区">中科院 2025 · 3区</option>
+            <option value="4区">中科院 2025 · 4区</option>
+          </select>
+
           <select id="yearSelect" aria-label="按年份筛选">
             <option value="all">全部年份</option>
             <option value="2026">2026 年</option>
@@ -120,6 +136,7 @@
 
           <select id="sortSelect" aria-label="排序方式">
             <option value="date">最新发表优先</option>
+            <option value="if">影响因子 IF 优先</option>
             <option value="citations">被引次数优先</option>
           </select>
         </div>
@@ -141,8 +158,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>大豆研究情报站 · 公开科研资讯汇总（所有论文原文与版权归原期刊及作者所有）</p>
-      <p class="muted">支持每日 08:00 自动云端同步、AI 中文精读与全球 4.5 万篇大豆全库实时检索</p>
+      <p>Soybean Research · 公开科研资讯汇总（所有论文原文与版权归原期刊及作者所有）</p>
+      <p class="muted">支持每日 08:00 自动同步、AI 中文精读与 JCR / 中科院 2025 期刊分区筛选</p>
     </div>
   </footer>
 

@@ -153,14 +153,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆胞囊线虫（SCN）是全球危害最严重的大豆病害，现有栽培品种抗性因线虫群体演化而逐渐减弱，亟需从野生大豆中发掘新抗源与抗性机制。",
         "findings": "作者对高抗（S54）和感病（S67）野生大豆在侵染早晚期的样本开展转录组、代谢组及蛋白质组整合分析，揭示两基因型存在显著不同的组成型分子谱及基因型特异性响应，其中S54在早期展现出更强烈的防御信号与胁迫响应转录激活。",
         "significance": "研究深化了对野生大豆抗SCN分子网络的认识，为拓宽栽培大豆抗线虫遗传基础与抗病育种提供了重要候选资源。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1002/ps.71459",
       "title": "Seasonal population dynamics of major soybean pests in the tropical region of Hainan, China, and green control strategies based on biopesticides",
       "cnTitle": "中国热带地区海南主要大豆害虫季节性种群动态及基于生物农药的绿色防控策略",
       "authors": "Dong W, Sun X, Jin H, Liu T, Wu S, Li F, Wang R.",
-      "journal": "学术期刊",
+      "journal": "Pest Manag Sci",
       "pubDate": "2026-11-27",
       "year": 2026,
       "citations": 0,
@@ -183,14 +186,17 @@ window.SOYBEAN_DATA = {
         "background": "鲜食大豆是海南热带地区重要的反季节作物，但害虫危害严重制约其产量与品质，亟待明确热带条件下害虫发生规律并建立绿色替代防控技术。",
         "findings": "田间调查表明夏、冬季优势害虫群落截然不同：夏季以甜菜夜蛾为主并在分枝和结荚期达峰，伴生叶蝉和点蜂缘蝽；冬季则以斜纹夜蛾呈单峰发生为主。与常规化学防治及空白对照相比，植物源与微生物源生物农药绿色防控方案防效更优，单产分别提高110和250 g/m²（增产5.02%和12.20%）。",
         "significance": "该成果明确了热带鲜食大豆主要害虫季节演替特征，验证了生物农药绿色防控对化学农药的替代潜力。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 3.8
     },
     {
       "id": "10.1016/j.ijbiomac.2026.155428",
       "title": "Soybean-insect protein blends as future foods: dynamic gastrointestinal digestion shapes gut microbiota and metabolism",
       "cnTitle": "大豆-昆虫复配蛋白作为未来食品：动态胃肠消化过程重塑肠道菌群与代谢特征",
       "authors": "Wang Y, Shen T, Xi J, Jiang J, Lv X, Yin Y, Yan W, Chang Z, Li Z, Gao M.",
-      "journal": "学术期刊",
+      "journal": "Int J Biol Macromol",
       "pubDate": "2026-11-26",
       "year": 2026,
       "citations": 0,
@@ -212,7 +218,10 @@ window.SOYBEAN_DATA = {
         "background": "随着全球对可持续功能性替代蛋白需求的增长，阐明植物蛋白与昆虫蛋白复配体系在胃肠道及结肠中的消化吸收与微生态效应成为食品科学重要课题。",
         "findings": "借助BGR-7七室仿生胃肠反应器模拟消化，1:1复配的SPI-IPI体系小肠末段蛋白残留（0.15±0.023%）显著低于单一SPI（0.58%）和IPI（0.75%），腐败气体产生显著减少。16S rRNA测序与代谢组学表明SPI-IPI基质显著提升了有益菌丰度并重塑代谢谱。",
         "significance": "这些体外消化发酵数据证实了豆-虫蛋白复配的营养与肠道调节优势，为可持续植物基与混合替代蛋白产品开发提供参考。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 7.7
     },
     {
       "id": "10.21203/rs.3.rs-11661337/v1",
@@ -242,7 +251,10 @@ window.SOYBEAN_DATA = {
         "background": "构建兼顾产量增长与资源利用效率的可持续农业评估体系，需将微观植物代谢能量消耗与宏观农田碳氮减排指标建立定量关联。",
         "findings": "研究提出显式跨尺度升尺度方法学框架，串联细胞水平固氮酶ATP成本、小区生物固氮节肥量、系统隐含能耗及田间GHG减排系数，并结合15年田间间作株型优化数据剖析植物体内ATP消耗与系统节能之间的权衡，揭示出净正GHG减排。",
         "significance": "该框架及筛选出的埃及不同生态区适配间作品种组合，为玉米-大豆间作体系生态效益量化及绿色集约化推广提供方法支撑。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.21203/rs.3.rs-11788508/v1",
@@ -270,14 +282,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆分离蛋白（SPI）在食品加工中应用广泛，但其在界面吸附与泡沫稳定性方面仍存在局限，常需借助多糖或多酚协同改性以提升加工性能。",
         "findings": "研究人员通过构建MC、DG与SPI的二元及三元复合体系并测定泡沫演化形态与界面扩张流变特性，发现相比单一SPI，三元复合物在30 s至1800 s演化过程中泡沫尺寸分布更加均匀，其中SPI-MC-DG复合物结构最规整、起泡性能最优，且各复合物在25°C下存在显著差异。",
         "significance": "成果从油水/气液界面流变学层面阐明了多酚-多糖协同改善大豆蛋白泡沫特性的机制，为高端植物蛋白发泡配料研发提供思路。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1094/pdis-03-26-0636-re",
-      "title": "Development of Assays to Differentiate and Quantify Three &lt;i&gt;Cercospora&lt;/i&gt; Species Causing Cercospora Leaf Blight on Soybean",
+      "title": "Development of Assays to Differentiate and Quantify Three Cercospora Species Causing Cercospora Leaf Blight on Soybean",
       "cnTitle": "区分并定量引起大豆尾孢叶枯病三种尾孢菌的分子检测方法开发",
       "authors": "Galagedara NN, Dalha AI, Searight J, da Silva ET, Richards JK, Thomas-Sharma S, Doyle VP.",
-      "journal": "学术期刊",
+      "journal": "Plant Dis",
       "pubDate": "2026-11-26",
       "year": 2026,
       "citations": 0,
@@ -298,14 +313,17 @@ window.SOYBEAN_DATA = {
         "background": "尾孢叶枯病（CLB）严重威胁美国墨西哥湾南部大豆生产，但此前针对C. kikuchii开发的qPCR引物缺乏种特异性，且北美实际优势病原为C. cf. flagellaris与C. cf. sigesbeckiae，制约了流行病学研究。",
         "findings": "研究团队验证了旧有TaqMan qPCR方法会交叉检出C. kikuchii与C. cf. flagellaris，随后依托比较基因组学筛选特异性靶标，分别建立了针对C. cf. flagellaris、C. cf. sigesbeckiae和C. kikuchii的高特异性TaqMan qPCR定量检测方法。",
         "significance": "该特异性定量检测工具可精准追踪CLB复合病原的时空种群动态与初侵染源，为制定大豆叶部病害精准防控方案奠定基础。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.4
     },
     {
       "id": "10.1111/jpn.70131",
       "title": "Physical and Chemical Characteristics of Fat From Different Tissues Obtained by Pigs Fed Diets With a Partial to Total Replacement of Soybean Meal With Spirulina Powder",
       "cnTitle": "日粮中螺旋藻粉部分至完全替代豆粕对重型猪不同组织脂肪理化特性的影响",
       "authors": "Don G, Toscano A, Giannuzzi D, Cecchinato A, Schiavon S, Gallo L.",
-      "journal": "学术期刊",
+      "journal": "J Anim Physiol Anim Nutr (Berl)",
       "pubDate": "2026-11-25",
       "year": 2026,
       "citations": 0,
@@ -327,14 +345,17 @@ window.SOYBEAN_DATA = {
         "background": "开发非粮替代蛋白源以减少养殖业对豆粕（SBM）的依赖具有重要意义，但螺旋藻粉（SP）梯度替代豆粕对猪只不同脂肪组织理化性状及脂肪酸谱的影响尚待系统评估。",
         "findings": "以88头52–175 kg重型猪为对象开展等能等氨基酸饲喂试验，GC-FID分析显示SP替代未改变火腿皮下脂肪的水分、脂肪含量及碘值，但提高了猪油和火腿皮下脂肪的红度、黄度与彩度；完全替代SBM主要影响肝脏脂质代谢，使饱和脂肪酸（C16:0、C18:0）升高而n-3/n-6多不饱和脂肪酸下降。",
         "significance": "研究明确了螺旋藻粉替代豆粕在畜禽脂肪沉积与脂肪酸调控上的组织特异性效应及替代阈值，为饲料配方优化提供参考。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1093/plphys/kiag869",
       "title": "Two GmHAL3 members interact to enhance salt tolerance in soybean by modulating coenzyme A biosynthesis",
       "cnTitle": "两个GmHAL3成员互作调控辅酶A生物合成以增强大豆耐盐性",
       "authors": "Gou H, Gan J, Liu Q, Liu J, Deng S, Gan L, Li L, Fang X, Huang Y, Xuan H, Guo N, Xing H, Zhao J.",
-      "journal": "学术期刊",
+      "journal": "Plant Physiol",
       "pubDate": "2026-11-25",
       "year": 2026,
       "citations": 0,
@@ -362,7 +383,10 @@ window.SOYBEAN_DATA = {
         "background": "盐胁迫严重制约大豆生长、产量和品质，虽然耐盐蛋白HAL3在酵母中发挥耐盐功能，但大豆中GmHAL3家族成员的调控机制及功能分工仍不清楚。",
         "findings": "过表达GmHAL3b或GmHAL3a可提高大豆耐盐性（维持较低Na+/K+比与叶绿素含量），而CRISPR-Cas9敲除单/双突变体均表现盐敏感；毛状根遗传互补证实二者互作且功能非冗余。机制上，GmMYB68直接激活GmHAL3b转录，过表达株系乙酰辅酶A水平升高，外源施加辅酶A前体泛酸可恢复突变体耐盐表型。",
         "significance": "研究解析了GmMYB68–GmHAL3a/b–辅酶A生物合成模块调控大豆耐盐的新机制，为耐盐大豆分子设计与基因编辑育种提供精准靶点。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 6.5
     },
     {
       "id": "10.21203/rs.3.rs-11625787/v1",
@@ -392,14 +416,17 @@ window.SOYBEAN_DATA = {
         "background": "在非洲热带贫氮土壤条件下，大豆产量普遍偏低，利用慢生根瘤菌接种结合适宜群体密度的农艺调控措施是实现低投入高产的可持续路径。",
         "findings": "田间随机区组试验设接种Biofix菌剂（Bradyrhizobium japonicum IRAT-F3，1×10^9 CFU/g）与不接种对照，并匹配250,000、107,143和71,429株/公顷三种种植密度；结果表明接种根瘤菌显著促进了大豆株高生长及营养体发育。",
         "significance": "该研究为热带缺氮地区筛选优化大豆根瘤菌接种配套合理密植栽培技术提供了本地化田间依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1094/pdis-04-26-0811-re",
-      "title": "Complex Interactions Shape Red Crown Rot of Soybean (Caused by &lt;i&gt;Calonectria ilicicola&lt;/i&gt;) Development Under Controlled Conditions",
+      "title": "Complex Interactions Shape Red Crown Rot of Soybean (Caused by Calonectria ilicicola ) Development Under Controlled Conditions",
       "cnTitle": "控制条件下多重互作因素塑造大豆红冠腐病（由Calonectria ilicicola引起）的发病进程",
       "authors": "Paredes JA, Ruiz AF, Shrestha S, Pugliese BD, Brugo Carivali MF, Alessio F, Pandey KR, Karki HS, Herman TK et al.",
-      "journal": "学术期刊",
+      "journal": "Plant Dis",
       "pubDate": "2026-11-24",
       "year": 2026,
       "citations": 1,
@@ -422,14 +449,17 @@ window.SOYBEAN_DATA = {
         "background": "由Calonectria ilicicola引起的大豆红冠腐病（RCR）近年在伊利诺伊州发生加重，但可控环境下病原致病力、接种量与栽培基质如何互作影响病害表型尚缺乏量化认识。",
         "findings": "作者对比CC1和MAD两个伊利诺伊州代表菌株，发现生长箱内致病力随菌株及接种浓度变化，基于图像解析的根系面积指标能精准捕捉传统生物量和根长难以分辨的差异，坏死率与发病率指示稳定。温室试验表明基质效应显著：砂土混合基质加剧叶片症状并降低单株粒重和荚数，而通用基质产量较高但叶片症状多变。",
         "significance": "研究建立了受控环境下精准评价红冠腐病抗性与致病力的表型体系，为抗病种质高通量筛选提供方法参考。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.4
     },
     {
       "id": "10.1002/jpen.70166",
       "title": "Association between a mixed oil emulsion and cholestasis relative to soybean oil-based lipid emulsions in premature infants: A retrospective cohort study",
       "cnTitle": "早产儿使用混合油乳剂与纯大豆油脂肪乳剂相关胆汁淤积症的关联：一项回顾性队列研究",
       "authors": "Roberts AG, Corbett K, Benjamin DK, Lee J, Pattanaik M, Porter K, Sauer B, Singh A, Wayar T, Tolia V, Benjamin DK et al.",
-      "journal": "学术期刊",
+      "journal": "JPEN J Parenter Enteral Nutr",
       "pubDate": "2026-11-24",
       "year": 2026,
       "citations": 0,
@@ -451,14 +481,17 @@ window.SOYBEAN_DATA = {
         "background": "静脉脂肪乳剂是早产儿肠外营养的核心组分，但长期应用易诱发肠外营养相关性胆汁淤积（PNAC）；含鱼油等的混合脂肪乳是否较传统大豆油乳剂更具优势尚存争议。",
         "findings": "研究基于Pediatrix临床数据仓库纳入2017–2020年间1725例早产儿（混合油乳剂组273例，大豆油乳剂组1452例），两组中位连续用药天数分别为17天和18天（P=0.20）。随访至35天时，两组PNAC发生率均为8%（23/273 vs 111/1452，P=0.66），未见显著统计学差异。",
         "significance": "研究为临床评价早产儿肠外营养中大豆油基与多油混合脂肪乳剂的肝胆安全性提供了大样本真实世界循证依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1094/pdis-07-26-1333-sr",
-      "title": "Pathogenic Characteristics and Chemical Control of Soybean Leaf Anthracnose Caused by &lt;i&gt;Colletotrichum sojae&lt;/i&gt; Newly Found in Northeast China",
+      "title": "Pathogenic Characteristics and Chemical Control of Soybean Leaf Anthracnose Caused by Colletotrichum sojae Newly Found in Northeast China",
       "cnTitle": "中国东北新发现由Colletotrichum sojae引起的大豆叶炭疽病致病特征与化学防治研究",
       "authors": "Niu J, Yao L, Liu J, Zhang X, Yang X, Zhang Q, Sun L, Li Y, Ding J.",
-      "journal": "学术期刊",
+      "journal": "Plant Dis",
       "pubDate": "2026-11-24",
       "year": 2026,
       "citations": 0,
@@ -479,14 +512,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆叶炭疽病严重威胁全球大豆生产，但中国东北大豆主产区是否存在Colletotrichum sojae及其致病特性、寄主范围和有效药剂此前尚不明确。",
         "findings": "2025年从东北感病大豆叶片分离出15株C. sojae（系该病原在东北致大豆叶炭疽病的首次报道），其中中等毒力菌株占53.3%；寄主测定表明其可侵染扁豆、番茄、豇豆、花生、玉米等作物但不侵染红小豆。药敏及喷雾试验显示戊唑醇与苯醚甲环唑抑菌活性最强，叶面喷施可将发病率降低约76%。",
         "significance": "研究明确了东北大豆新发病原的寄主范围与高效化学药剂，提出寄主/非寄主轮作间作结合精准施药的综合治理策略。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.4
     },
     {
       "id": "10.1016/j.micres.2026.128853",
       "title": "Soil-dependent patterns of rhizosphere microbiome assembly and phosphorus-related associations in soybean",
       "cnTitle": "大豆根际微生物组组装及磷相关关联的土壤依赖性模式",
       "authors": "Wang S, Zhang J, Li J, Feng J, Li H, Zhang W, Fan M, Wei G, Shi P.",
-      "journal": "学术期刊",
+      "journal": "Microbiol Res",
       "pubDate": "2026-11-23",
       "year": 2026,
       "citations": 0,
@@ -509,7 +545,10 @@ window.SOYBEAN_DATA = {
         "background": "植物根际可招募特定微生物组辅助养分获取，但不同土壤背景下大豆根际微生物群落组装过程如何与土壤磷组分转化关联仍缺乏系统解析。",
         "findings": "跨红壤（RS）、黑土（BS）和潮土（FS）的分析表明，大豆通过确定性组装（同质选择HoS占41.0%）从非根际向根际梯度富集Sphingomonas与Bradyrhizobium等核心PST类群；但磷组分关联呈现显著土壤特异性：红壤中富集菌群关联较高酸性磷酸酶活性及Al/Fe结合态磷变化，而黑土中随机性过程更突出，土壤理化性质强负向影响微生物多样性（路径系数-0.898）。",
         "significance": "研究揭示了大豆根际微生态“核心菌群保守富集+磷转化功能土壤依赖”的双重模式，为因土施策调控根际磷高效利用提供理论依据。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 6.1
     },
     {
       "id": "10.64898/2026.11.20.768164",
@@ -541,7 +580,10 @@ window.SOYBEAN_DATA = {
         "background": "现代大豆冠层常存在叶片冗余遮阴问题，产量的进一步突破依赖于提升冠层光能利用效率（LUE）；已知GmJAG1窄叶近等基因系在叶面积较小的情况下仍能保持高产，但其物理光生物学机制尚待拆解。",
         "findings": "利用Helios三维光线追踪模型模拟两地530个宽、窄叶近等基因系小区并与一维模型和田间数据对比，发现两种叶型截获光比例相近，但窄叶冠层使各层叶片受光更均匀，从而将光能利用效率提高4%–7%（一维模型无法重现该增益）。田间窄叶系在叶面积少12%的条件下实现同等产量，单位叶面积产量（+13.7%）与叶型共同定位于GmJAG1。",
         "significance": "研究证明单基因控制的窄叶性状可独立于叶片生化改良优化冠层光分布，为理想株型高光效大豆育种提供了精准靶基因。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.21203/rs.3.rs-11613823/v1",
@@ -569,14 +611,17 @@ window.SOYBEAN_DATA = {
         "background": "利用虫生真菌内生定殖植物并间接干扰刺吸式害虫取食是一种极具潜力的绿色防控策略，但不同真菌-作物-害虫组合间的生态效应差异尚不明晰。",
         "findings": "叶面喷施球孢白僵菌（Beauveria bassiana）与爪哇虫草菌（Cordyceps javanica）制剂72 h后进行直流EPG监测：在大豆中仅B. bassiana成功实现内生定殖，但未显著改变B型烟粉虱的刺探行为；而在玉米中两种真菌均成功定殖并显著减少玉米叶蝉（Dalbulus maidis）在韧皮部的取食活动。",
         "significance": "研究揭示了内生虫生真菌控害效应高度依赖于“真菌-寄主植物-靶标害虫”三元互作，提示在大豆烟粉虱防控应用中需进一步筛选适配菌株或优化定殖方式。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1016/j.foodchem.2026.152328",
       "title": "Effects of infrared pretreatment on the flavor, structure, and stability of soybean oil bodies",
       "cnTitle": "红外预处理对大豆油体风味、结构及稳定性的影响",
       "authors": "Wang W, Xue H, Xu W, Wang T, Du X, Yu D, Wang L.",
-      "journal": "学术期刊",
+      "journal": "Food Chem",
       "pubDate": "2026-11-21",
       "year": 2026,
       "citations": 0,
@@ -597,14 +642,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆油体（OBs）作为天然水包油乳液体系极具食品应用价值，但提取过程中的豆腥味异味及界面蛋白热变性易影响其风味与乳液稳定性。",
         "findings": "对经60、90、120°C红外预处理30 min提取的大豆油体进行挥发性风味物、界面蛋白构象与物理稳定性评价，发现红外处理可有效削减豆腥味成分并引起温度依赖性蛋白展开与聚集。60°C促使蛋白适度展开；90°C诱导储藏蛋白部分聚集限制其向油体界面过度迁移，反而改善界面重组与稳定性；120°C则因过度聚集导致粒径增大、稳定性受损。",
         "significance": "成果明确了90°C红外预处理作为大豆油体脱腥稳态调控工艺的最佳参数窗口，有助于高品质大豆天然乳液配料的工业化制备。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 8.5
     },
     {
       "id": "10.3390/foods15224181",
-      "title": "&lt;i&gt;Lactiplantibacillus plantarum&lt;/i&gt; Fermentation of Black Soybean Sourdough: Modifications in Sourdough Characteristics and Gluten-Free Bread Quality",
+      "title": "Lactiplantibacillus plantarum Fermentation of Black Soybean Sourdough: Modifications in Sourdough Characteristics and Gluten-Free Bread Quality",
       "cnTitle": "植物乳杆菌发酵黑豆酸面团：酸面团特性改良与无麸质面包品质提升",
       "authors": "Fu L, Guo Y, Pan X, Zhang S, Jiang M, Zhang R, Li X.",
-      "journal": "学术期刊",
+      "journal": "Foods",
       "pubDate": "2026-11-20",
       "year": 2026,
       "citations": 0,
@@ -626,14 +674,17 @@ window.SOYBEAN_DATA = {
         "background": "黑豆是优质的植物蛋白来源，但抗营养因子（单宁、植酸）与豆腥异味限制了其在无麸质烘焙食品中的推广应用。",
         "findings": "经Lactiplantibacillus plantarum动态发酵监测，黑豆酸面团的总酚、总黄酮及抗氧化活性显著提高，缩合单宁和植酸大幅降解；游离氨基酸及游离脂肪酸在16 h趋于峰值或稳定（必需氨基酸比例由8.00%翻倍至19.57%），确立16 h为防过度酸化最佳发酵时间。添加该酸面团的无麸质面包面团稳定性及感官提升，贮藏期间硬度增长、水分迁移和淀粉结晶均受抑制。",
         "significance": "该研究为利用微生物发酵技术实现黑豆全谷物/高值化利用及开发优质抗老化无麸质面包提供了可行工艺。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.7
     },
     {
       "id": "10.1590/1678-4685-gmb-2025-0184",
       "title": "Soybean remorin (GmREM1) overexpression reduces Meloidogyne incognita colonization and development in transgenic tobacco plants and soybean hairy roots",
       "cnTitle": "过表达大豆重塑蛋白基因GmREM1减少南方根结线虫在转基因烟草和大豆毛状根中的定殖与发育",
       "authors": "Freitas-Alves NS, Moreira-Pinto CE, Costa LSL, Pinheiro DH, Lisei-de-Sá ME, Abreu RA, Arraes FBM, Moreira VJV et al.",
-      "journal": "学术期刊",
+      "journal": "Genet Mol Biol",
       "pubDate": "2026-11-20",
       "year": 2026,
       "citations": 0,
@@ -658,14 +709,17 @@ window.SOYBEAN_DATA = {
         "background": "南方根结线虫（Meloidogyne incognita）是危害大豆等作物生产的重大根部病害，前期组学在耐病大豆中鉴定到质膜相关重塑蛋白基因GmREM1差异表达，但其在抗线虫中的功能尚待验证。",
         "findings": "研究人员构建GmREM1过表达转基因烟草及大豆毛状根开展接种生物测定，结果显示转基因烟草中线虫定殖和繁殖量降低40.0%–69.5%，大豆转基因毛状根根结数量减少约24.4%。组织学切片观察进一步表明，过表达GmREM1明显延缓了根结形成、线虫发育进程、卵块产卵量及线虫取食位点面积扩展。",
         "significance": "研究功能验证了GmREM1在抑制南方根结线虫侵染发育中的正调控作用，为培育抗根结线虫大豆提供了新基因靶标。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1016/j.ibmb.2026.104696",
       "title": "Takeout proteins in peripheral chemoreception: RpedTO41 and responses to soybean-associated volatiles in the bean bug Riptortus pedestris",
       "cnTitle": "外周化学感受中的Takeout蛋白：点蜂缘蝽RpedTO41及其对大豆相关挥发物的响应",
       "authors": "Sun XY, Yin MZ, Li JB, Kuang MM, Guedes RNC, Fan XY, Shao R, Guan CY, Li ZQ, Xu H, Zhong YZ, Fang LP, Zhu XY et al.",
-      "journal": "学术期刊",
+      "journal": "Insect Biochem Mol Biol",
       "pubDate": "2026-11-20",
       "year": 2026,
       "citations": 0,
@@ -686,7 +740,10 @@ window.SOYBEAN_DATA = {
         "background": "植食性半翅目害虫点蜂缘蝽依赖嗅觉系统识别大豆寄主挥发物，但除经典气味结合蛋白外，Takeout超家族蛋白是否参与外周化学感受尚缺乏直接功能证据。",
         "findings": "在点蜂缘蝽49个Takeout基因中筛选出8个触角表达基因并成功表达5个重组蛋白；荧光结合实验表明RpedTO41能结合顺-3-己烯基-2-甲基丁酸酯、1-辛烯-3-醇及苯甲酸甲酯3种大豆相关挥发物。注射dsRNA下调RpedTO41表达后，虫体对上述配体的触角电位响应及Y型管嗅觉行为反应在特定性别和剂量下均呈下降趋势。",
         "significance": "该工作拓展了昆虫Takeout蛋白在寄主植物挥发物外周感受中的认知，为研发干扰点蜂缘蝽寄主定位的新型绿色行为调控靶标提供依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.21203/rs.3.rs-11495445/v1",
@@ -716,14 +773,17 @@ window.SOYBEAN_DATA = {
         "background": "卢旺达农业面临土壤肥力衰退与施肥不足导致的大豆及玉米低产难题，亟需探索有机肥（蚯蚓粪）与矿质氮磷肥配施对轮作体系培肥增产的协同效应。",
         "findings": "在低海拔Nyagatare和中海拔Tonga两地设蚯蚓粪（0、3.5、7 t/ha）、氮肥和磷肥（0、46、69 kg P2O5/ha）三因素随机区组试验（首季大豆、次季玉米）。高量蚯蚓粪配施氮磷肥使两地土壤有机碳分别提升33.2%和54.8%，交换性钾分别增加54.8%和38.2%，pH值亦提高，并显著促进大豆和玉米籽粒产量及钾吸收。",
         "significance": "研究证实了有机无机配施在改善非洲低投入农田土壤酸化与养分贫瘠、保障大豆-玉米轮作稳产增收方面的实践价值。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.3390/plants15223625",
       "title": "Differential Rhizosphere Bacterial Communities Are Associated with Saline-Alkali Tolerance in Soybean Genotypes",
       "cnTitle": "不同耐盐碱大豆基因型关联的差异化根际细菌群落特征",
       "authors": "Xue H, Guo J, Zhai Y, Liu S, Zhang W, Li W, Fu X.",
-      "journal": "学术期刊",
+      "journal": "Plants (Basel)",
       "pubDate": "2026-11-19",
       "year": 2026,
       "citations": 0,
@@ -746,14 +806,17 @@ window.SOYBEAN_DATA = {
         "background": "盐碱胁迫严重限制我国东北松嫩平原大豆生产，但耐盐碱与盐碱敏感大豆基因型在胁迫下根际微生物群落组装及网络拓扑结构上的分异特征尚不明确。",
         "findings": "对芽期筛选32份及盆栽复筛14份中的前3位高耐和后3位高敏基因型进行根际细菌测序，发现敏感基因型地上部生物量降幅更大。虽两组整体多样性有重叠且均受同质选择主导，但耐盐碱组显著富集Bacillus和Rhizobium等有益菌；尤为关键的是，耐盐碱组共现网络更紧凑且模块化程度更高，而敏感组网络大而复杂但抗干扰稳健性较差。",
         "significance": "研究提出了耐盐碱大豆通过构建高模块化根际微生态网络抵御胁迫传导的新视角，为利用根际微生物组协同选育耐盐碱大豆提供参考。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "3区",
+      "impactFactor": 4.0
     },
     {
       "id": "10.3390/ijms272210357",
       "title": "Integrative Small RNA and Degradome Sequencing Reveals Salt-Responsive microRNA-Target Interactions in Soybean Roots",
       "cnTitle": "整合小RNA与降解组测序揭示大豆根系盐响应microRNA-靶基因互作网络",
       "authors": "Zhuang Y, Wang C, Han Y, Chen B, Zhang J, Zhang D, Li X.",
-      "journal": "学术期刊",
+      "journal": "Int J Mol Sci",
       "pubDate": "2026-11-18",
       "year": 2026,
       "citations": 0,
@@ -778,14 +841,17 @@ window.SOYBEAN_DATA = {
         "background": "土壤盐渍化限制大豆种植与产量，然而作为盐胁迫首当其冲器官的大豆根系，其盐响应microRNA（miRNA）及剪切异构体（isomiR）介导的转录后调控网络尚待系统解析。",
         "findings": "整合耐盐品种QH34与敏感品种DN50盐处理0、2、4、8 h的24个小RNA文库、2个降解组文库及转录组数据，共注释117个高置信miRNA位点（含27个新miRNA）及56个差异成熟miRNA，并获441对降解组支持的靶标关系。保守miRNA多下调而新miRNA在QH34中多上调；盐胁迫还触发24个位点的149个isomiR转换以拓展靶向谱，gma-miR319p与gma-miR160e位点在172份材料中具单倍型关联，研究还验证了gma-miR2109靶基因Glyma.08G301200的功能。",
         "significance": "成果系统绘制了大豆根系盐胁迫早期miRNA与isomiR调控图谱，提供了可应用于耐盐分子育种的单倍型标记与候选靶基因。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "3区",
+      "impactFactor": 4.9
     },
     {
       "id": "10.3390/ani16223649",
       "title": "Effects of Fermented Peanut Meal as a Partial Substitute for Soybean Meal on Growth, Nutrient Utilization, and Fecal Microbiota in Weaned Piglets",
       "cnTitle": "发酵花生粕部分替代豆粕对断奶仔猪生长性能、养分利用及粪便菌群的影响",
       "authors": "Cheng H, Guo Y, Liu K, Mei L, Tu Q.",
-      "journal": "学术期刊",
+      "journal": "Animals (Basel)",
       "pubDate": "2026-11-18",
       "year": 2026,
       "citations": 0,
@@ -808,14 +874,17 @@ window.SOYBEAN_DATA = {
         "background": "寻找优质非豆粕蛋白原料替代日粮豆粕是缓解饲料蛋白短缺的关键，普通花生粕适口性与抗营养特性受限，微生物发酵能否提升其替代豆粕的饲用价值尚需验证。",
         "findings": "30头杜×长×大断奶仔猪随机分至玉米-豆粕对照组、6%花生粕组（PM）及6%发酵花生粕组（FPM）饲喂21天。结果表明6% FPM替代显著提高仔猪平均日增重与能量、粗蛋白表观消化率，显著降低料重比，且富集Veillonellaceae和Selenomonadaceae等菌群而不同于对照组优势菌Streptococcus。",
         "significance": "研究证实断奶仔猪日粮中以6%发酵花生粕部分替代豆粕不仅可行且更具促生长与消化优势，为猪用低豆粕日粮配方提供了实用替代方案。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 2.7
     },
     {
       "id": "10.3390/ani16223646",
       "title": "Sunflower Protein Concentrate as an Alternative to Soybean Meal in Broiler Diets: Effects on Growth Performance, Ileal Amino Acid Digestibility, and Intestinal Fermentation",
       "cnTitle": "葵花籽浓缩蛋白替代肉鸡日粮豆粕对生长性能、回肠氨基酸消化率及肠道发酵的影响",
       "authors": "Kiani A, Rinttilä T, Valkonen E, Vartiainen S, Kettunen H.",
-      "journal": "学术期刊",
+      "journal": "Animals (Basel)",
       "pubDate": "2026-11-18",
       "year": 2026,
       "citations": 0,
@@ -836,7 +905,10 @@ window.SOYBEAN_DATA = {
         "background": "拓展家禽日粮中豆粕（SBM）的高效替代蛋白源需兼顾生长性能、氨基酸消化利用、肠道健康与饲料经济成本。",
         "findings": "576只Ross 308公雏设4处理（对照组及SFC替代1/3、2/3、3/3豆粕蛋白）饲喂35天。随SFC替代比例增加，肉鸡35日龄体重、增重及料肉比呈显著线性改善（P<0.05），回肠氨基酸利用良好且肠道蛋白质腐败发酵减弱。考虑SFC高替代推高饲料成本，综合生长与经济回报评估表明SFC 2/3替代组效益最佳。",
         "significance": "结果证实葵花籽浓缩蛋白可高效替代肉鸡日粮大部分豆粕而不损伤生产性能，明确2/3替代为商业养殖兼顾降本增效的最优比例。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 2.7
     },
     {
       "id": "10.20944/preprints202611.1884.v1",
@@ -866,14 +938,17 @@ window.SOYBEAN_DATA = {
         "background": "作物多倍体诱导有助于增强非生物逆境抗性与产量潜力，但大豆种子利用抗有丝分裂剂诱导多倍体的适宜浓度及基因型适用性仍待系统探索。",
         "findings": "采用12×4完全随机析因设计，将12份大豆基因型种子分别浸泡于APM（60、80 µM）和秋水仙素（0.005%、0.01%）24 h，经流式细胞术检测倍性与基因组大小。不同基因型成活率差异显著，各浓度均诱导出四倍体（基因型90016响应最稳定），秋水仙素和APM平均四倍体诱导率分别达14.84%和13.89%，而60 µM APM未引起核DNA含量显著变化。",
         "significance": "研究证实了抗有丝分裂剂直接处理大豆种子创制四倍体种质的可行性并筛选出高响应材料，为大豆多倍体育种方案优化奠定基础。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1371/journal.pone.0363148",
       "title": "Genomic characterization, synteny, and cold-responsive expression of Soybean HD-ZIP IV transcription factor candidates",
       "cnTitle": "大豆HD-ZIP IV转录因子候选基因的基因组鉴定、共线性及冷胁迫响应表达分析",
       "authors": "Zhao K, Hong H, Liu X, Wang X, Zhang C, Zhang F, Yuan R, Lamlom SF, Ren H.",
-      "journal": "学术期刊",
+      "journal": "PLoS One",
       "pubDate": "2026-11-18",
       "year": 2026,
       "citations": 0,
@@ -894,14 +969,17 @@ window.SOYBEAN_DATA = {
         "background": "HD-ZIP转录因子调控植物发育与逆境响应，但大豆HD-ZIP IV亚家族成员的系统鉴定、演化特征及低温胁迫下的表达规律仍需深入解析。",
         "findings": "全基因组结构域审计共检出95个家族相关位点，其中29个HD-ZIP IV候选基因分布于15条染色体，进化分析显示其基因对Ka/Ks均小于1（受纯化选择）；构建了含617个节点和802条边的共表达网络并分析其冷胁迫响应表达。",
         "significance": "完善了大豆HD-ZIP IV基因家族的注释与演化图谱，为筛选耐低温逆境候选转录因子及抗寒分子育种提供基因资源。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "3区",
+      "impactFactor": 2.9
     },
     {
       "id": "10.1094/pdis-03-26-0637-re",
-      "title": "Soybean Screening Identifies Resistant Lines and Reveals Virulence Variation and Genomic Diversity Among Minnesota &lt;i&gt;Sclerotinia sclerotiorum&lt;/i&gt; Isolates",
+      "title": "Soybean Screening Identifies Resistant Lines and Reveals Virulence Variation and Genomic Diversity Among Minnesota Sclerotinia sclerotiorum Isolates",
       "cnTitle": "大豆抗核盘菌种质筛选及明尼苏达州核盘菌分离株毒力变异与基因组多样性解析",
       "authors": "Talmo NP, Evans J, Lorenz A, Malvick D, Ranjan A.",
-      "journal": "学术期刊",
+      "journal": "Plant Dis",
       "pubDate": "2026-11-18",
       "year": 2026,
       "citations": 0,
@@ -924,14 +1002,17 @@ window.SOYBEAN_DATA = {
         "background": "由核盘菌引起的菌核病（SSR）持续造成大豆严重减产，挖掘稳定抗源并明晰病原菌毒力与群体遗传变异是实现可持续抗病育种的关键。",
         "findings": "研究评价了明尼苏达大学育种项目的51份大豆材料，筛选出从高感到高抗的梯度抗性种质；进一步测试代表性品种与8个当地核盘菌分离株的互作一致性，并解析了菌株间的毒力分化与遗传多样性。",
         "significance": "鉴定出具有稳定抗性的大豆育种材料并揭示病原菌群毒力变异，为加速大豆抗菌核病品种选育与病害精准防控奠定基础。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.4
     },
     {
       "id": "10.3390/polym18222886",
       "title": "Integrating Soybean Leaf and Stem Metabolite Profiles with Automated Machine Learning to Classify Soil Polystyrene Exposure Treatments",
       "cnTitle": "整合大豆叶茎代谢物谱与自动化机器学习分类土壤聚苯乙烯暴露处理",
       "authors": "Liu D, Liu Z, Wang W, Peng C, Xu J, Hou J, Liu X.",
-      "journal": "学术期刊",
+      "journal": "Polymers (Basel)",
       "pubDate": "2026-11-17",
       "year": 2026,
       "citations": 0,
@@ -952,14 +1033,17 @@ window.SOYBEAN_DATA = {
         "background": "土壤聚苯乙烯微塑料污染对农作物的影响备受关注，亟需利用植物内源代谢物特征建立非直接但高效的土壤微塑料暴露识别方法。",
         "findings": "采集64组配对叶茎代谢记录并利用H2O AutoML训练梯度提升模型，叶、茎及联合模型的五折交叉验证准确率分别为80.9%、80.4%和93.6%，独立测试集准确率均达92.3%（12/13），并识别出组织特异性预测因子。",
         "significance": "证实了叶茎联合代谢组结合自动化机器学习在判别土壤聚苯乙烯暴露处理中的可行性，为大豆农田塑料污染评估提供新思路。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.3390/plants15223593",
       "title": "From Water Status to Hydraulic Performance: Synthesizing Responses to Water Deficit in Soybean and Common Bean",
       "cnTitle": "从水分状况到水力表现：大豆和普通菜豆水分亏缺响应机制综述",
       "authors": "Vallejos V, Gómez-Espinoza O, Martínez-Barradas V, Reyes-Díaz M, Delgado M, Banerjee A, Peña C et al.",
-      "journal": "学术期刊",
+      "journal": "Plants (Basel)",
       "pubDate": "2026-11-17",
       "year": 2026,
       "citations": 0,
@@ -982,14 +1066,17 @@ window.SOYBEAN_DATA = {
         "background": "干旱日益制约食用豆生产，但大豆与普通菜豆在水分关系及器官尺度水力调控上的直接与间接证据仍缺乏系统梳理。",
         "findings": "综述指出大豆具备根系水平调控、茎秆结构冗余及叶片水力基因型变异特征，但气孔关闭较晚且残余失水较高；有益微生物可缓解根叶水力下降，而遗传工程与多倍化有望调控水通道蛋白活性与木质部解剖结构。",
         "significance": "揭示了大豆水力性状与气体交换协同测定的研究缺口，为通过根系水力调控及微生物互作提升大豆抗旱性提供理论依据。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "3区",
+      "impactFactor": 4.0
     },
     {
       "id": "10.3390/ijms272210330",
       "title": "Special Issue: \"Molecular Biology of Soybean\"",
       "cnTitle": "特刊：“大豆分子生物学”",
       "authors": "Xia Z.",
-      "journal": "学术期刊",
+      "journal": "Int J Mol Sci",
       "pubDate": "2026-11-17",
       "year": 2026,
       "citations": 0,
@@ -1010,14 +1097,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆是重要的植物蛋白和油脂作物，在分子层面系统解析其生长发育、抗逆及品质形成机制是当前植物科学的重要主题。",
         "findings": "该条目公开摘要文本未完整披露（仅含起始残片），依据2026年标题与期刊信息判断，本特刊旨在汇集大豆分子生物学领域的研究论文与综述成果。",
         "significance": "为大豆分子生物学研究者提供学术成果集中交流与专题索引平台，推动相关基础研究与分子育种进展。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "3区",
+      "impactFactor": 4.9
     },
     {
       "id": "10.1007/s00425-026-05220-7",
       "title": "Comprehensive analysis of the soybean GPAT gene family and functional characterization of GmGPAT3C",
       "cnTitle": "大豆GPAT基因家族综合分析及GmGPAT3C的功能鉴定",
       "authors": "Hu B, Yu M, Ma L, Zhao J, Hou Y, Zhong J, Wang Y, Zhou Y, Li WX, Ning H.",
-      "journal": "学术期刊",
+      "journal": "Planta",
       "pubDate": "2026-11-17",
       "year": 2026,
       "citations": 0,
@@ -1043,14 +1133,17 @@ window.SOYBEAN_DATA = {
         "background": "甘油-3-磷酸酰基转移酶（GPAT）是油脂合成Kennedy途径的关键酶，但大豆GPAT基因家族的成员组成、优异等位变异及具体功能尚不明确。",
         "findings": "鉴定出26个含PlsC酰基转移酶结构域的GPAT家族成员；发现GmGPAT3C的Hap1与GmGPAT9D的Pro1为高油优异单倍型；过表达定位于内质网的GmGPAT3C显著提高大豆籽粒含油量与亚油酸比例并降低蛋白质含量。",
         "significance": "揭示了GmGPAT3C调控籽粒油脂合成与脂肪酸组成的功能，其优异单倍型可用于高油优质大豆的分子标记辅助育种。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 3.6
     },
     {
       "id": "10.1155/anu/3822835",
-      "title": "Effects of Dietary Leucine on Growth Performance, Muscle Quality, and Hepatic Lipid Deposition of Juvenile Large Yellow Croaker (&lt;i&gt;Larimichthys crocea&lt;/i&gt;) Fed a High-Soybean Oil Diet",
+      "title": "Effects of Dietary Leucine on Growth Performance, Muscle Quality, and Hepatic Lipid Deposition of Juvenile Large Yellow Croaker ( Larimichthys crocea ) Fed a High-Soybean Oil Diet",
       "cnTitle": "饲料添加亮氨酸对高豆油饲粮下大黄鱼幼鱼生长性能、肌肉品质及肝脏脂质沉积的影响",
       "authors": "Tan J, Yan W, Zhang W, Yao C, Liu Y, Zhao Z, Mai K, Ai Q, Du J, Zhang L.",
-      "journal": "学术期刊",
+      "journal": "Aquac Nutr",
       "pubDate": "2026-11-17",
       "year": 2026,
       "citations": 0,
@@ -1072,14 +1165,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆油是水产饲料中替代鱼油的重要油脂源，但高豆油饲粮易导致大黄鱼幼鱼生长受阻、肌肉品质下降及肝脏脂肪过度沉积。",
         "findings": "历经8周饲养实验，相比高豆油组（SO），添加1%亮氨酸将幼鱼终末体重及肌肉质构恢复至鱼油组水平，上调myod、mtor等肌纤维与蛋白合成基因，同时抑制srebp1等生脂基因并激活cpt1等β-氧化基因以降低肝脂与血脂。",
         "significance": "提出了在豆油基水产配合饲料中补充1%亮氨酸的营养调控方案，有助于提升大豆油在水产养殖中的高效安全替代比例。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1111/jipb.70438",
       "title": "An ultra-multiplex CRISPR/Cas9 system for simultaneous editing of 29 genes reshapes the nutritional profile of soybean",
       "cnTitle": "同步编辑29个基因的超多重CRISPR/Cas9系统重塑大豆营养品质",
       "authors": "Bai M, Lin J, Zhang J, Feng X, Zhang Y, Zhong H, Kuang H, Peng C, Zhang C, Lin W, Zhou Y, Hazaisi H, Kong F, Guan Y.",
-      "journal": "学术期刊",
+      "journal": "J Integr Plant Biol",
       "pubDate": "2026-11-16",
       "year": 2026,
       "citations": 0,
@@ -1102,14 +1198,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆籽粒中的抗营养因子、致敏原及豆腥味制约其食用品质，而传统多基因编辑面临sgRNA装载受限与效率下降瓶颈，难以同步消除多种不良性状。",
         "findings": "构建了Multiple SgRNA Array（MSA）系统，毛状根验证可借32个sgRNA同步编辑46个靶点；稳定转化创制出29个基因全部失活的rnp-29m突变体，实现高油酸、低抗营养因子与致敏原、高消化率及弱豆腥味且产量未显著受损。",
         "significance": "突破了植物超多重CRISPR/Cas9基因编辑的技术瓶颈，为高效聚合多个复杂营养与农艺性状、创制高端食品级大豆品种提供强力工具。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 9.3
     },
     {
       "id": "10.3390/foods15224097",
       "title": "Effects of Southern Green Stink Bug Damage Severity on Soybean Yield and Seed Fatty Acid Composition",
       "cnTitle": "稻绿蝽危害严重程度对大豆产量及籽粒脂肪酸组成的影响",
       "authors": "Gibicsár S, Ali O, Szabó A, Keszthelyi S.",
-      "journal": "学术期刊",
+      "journal": "Foods",
       "pubDate": "2026-11-16",
       "year": 2026,
       "citations": 0,
@@ -1132,14 +1231,17 @@ window.SOYBEAN_DATA = {
         "background": "稻绿蝽取食严重损害大豆产量与籽粒油脂品质，但取样位置、隔离条件与表观受害分级对脂肪酸组成变异的相对贡献尚不清楚。",
         "findings": "随虫害侵染强度增加，大豆千粒重与估算产量显著下降，以受控侵染降幅最大；按表观受害程度分级后，脂肪酸组成呈现明显梯度响应，表现为饱和脂肪酸与α-亚麻酸比例上升、油酸下降以及n-6:n-3比值显著降低。",
         "significance": "明确了籽粒表观损伤分级作为衡量虫害引发油脂氧化稳定性与饲用价值下降的关键指标，为大豆害虫治理与产后分级提供指导。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.7
     },
     {
       "id": "10.1111/pbi.70781",
       "title": "Next-Generation Soybean Haplotype Map as a Genomic Resource for Enhanced Trait Discovery and Functional Analysis",
       "cnTitle": "新一代大豆单倍型图谱：助力性状挖掘与功能解析的基因组资源",
       "authors": "Khan AW, Doddamani D, Chhapekar SS, Song Q, Garg V, Vuong TD, Ye H, Varshney RK, Nguyen HT.",
-      "journal": "学术期刊",
+      "journal": "Plant Biotechnol J",
       "pubDate": "2026-11-16",
       "year": 2026,
       "citations": 0,
@@ -1164,14 +1266,17 @@ window.SOYBEAN_DATA = {
         "background": "初代单倍型图谱仅涵盖栽培大豆，限制了遗传多样性挖掘；构建纳入野生大豆的高密度、无间隙参考基因组单倍型图谱对发现驯化丢失的优异变异至关重要。",
         "findings": "整合1278份材料测序数据建成GmHapMap-II，划分出6个地理亚群；精细定位了15号染色体粗蛋白关联位点，并在1号染色体发现独立于已知FAD3基因、几乎仅存于野生大豆中的亚麻酸含量显著位点及拷贝数多态性。",
         "significance": "GmHapMap-II突破了栽培大豆遗传多样性瓶颈，为高效开展GWAS精细定位、重拾野生优异基因及大豆分子设计育种提供了基础平台。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 10.1
     },
     {
       "id": "10.1080/03601234.2026.2759894",
-      "title": "Agronomic potential of black soldier fly (&lt;i&gt;Hermetia illucens&lt;/i&gt;) frass combined with &lt;i&gt;Bacillus&lt;/i&gt; spp. for soybean seedling establishment",
+      "title": "Agronomic potential of black soldier fly ( Hermetia illucens ) frass combined with Bacillus spp. for soybean seedling establishment",
       "cnTitle": "黑水虻虫粪联合芽孢杆菌属菌剂促进大豆幼苗建植的农艺潜力",
       "authors": "Cabral Cruz DR, de Sousa Santos FL, Rosa Teixeira I, Rosa Evangelista Z, Silva Roque de Souza I, Moreira Lopes ME et al.",
-      "journal": "学术期刊",
+      "journal": "J Environ Sci Health B",
       "pubDate": "2026-11-14",
       "year": 2026,
       "citations": 0,
@@ -1194,14 +1299,17 @@ window.SOYBEAN_DATA = {
         "background": "黑水虻虫粪作为新型有机肥富含养分与生物活性物质，但其与促生微生物菌剂配施在大豆苗期建植中的交互效应与安全阈值尚缺乏评估。",
         "findings": "采用5×2双因素试验于播后14天测定农艺性状，发现中等施用量的虫粪最利于根系形态发育与生物量积累，而10.0 t ha⁻¹高用量抑制幼苗生长；接种含枯草等3种芽孢杆菌的复合菌剂显著改善了高虫粪施用量下的地上部生长与生物量。",
         "significance": "揭示了黑水虻虫粪的促生剂量效应及微生物协同增效机制，为大豆苗期有机肥减施增效与微生物菌剂合理配伍提供试验依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1007/s11274-026-05394-y",
       "title": "Co-inoculation enhancement without carbon-niche partitioning: Soybean root extract remodels the exometabolomes of Bacillus altitudinis and Bradyrhizobium japonicum towards a shared amino acid core",
       "cnTitle": "无碳生态位分化的共接种增效机制：大豆根系提取物重塑高地芽孢杆菌与慢生根瘤菌的胞外代谢组趋向共享氨基酸核心",
       "authors": "Suman K, Ravi H, Sharma P, Sharma MP, Grover M, Kaushik R.",
-      "journal": "学术期刊",
+      "journal": "World J Microbiol Biotechnol",
       "pubDate": "2026-11-14",
       "year": 2026,
       "citations": 0,
@@ -1224,14 +1332,17 @@ window.SOYBEAN_DATA = {
         "background": "根瘤菌与非根瘤内生菌共接种可促进大豆共生固氮，但植物宿主化学信号如何调控菌间胞外化学互作及是否依赖碳源生态位分化尚不清晰。",
         "findings": "悉生盆栽试验表明NRE-208与RE-11共接种使结瘤数翻倍且乙炔还原活性提高134.7%；BIOLOG测定显示两者在31种碳源上无生态位分化；2%大豆根系提取物使两菌株胞外代谢特征降至基础水平的18%–25%，并共同向核心氨基酸代谢重塑。",
         "significance": "揭示了宿主根系分泌物驱动根际菌群胞外代谢协同的新机制，为研发高效大豆复合共生固氮菌剂提供理论指导。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1016/j.pep.2026.107035",
       "title": "Codon optimization enables recombinant expression of soybean GmPRR7-1 in Escherichia coli: A Rosetta(DE3) fed-batch production and purification workflow",
       "cnTitle": "密码子优化实现大豆GmPRR7-1在大肠杆菌中的重组表达：基于Rosetta(DE3)补料分批发酵与纯化流程",
       "authors": "Lee D, Seo E, Lee HW, Jun TH, Lee JS.",
-      "journal": "学术期刊",
+      "journal": "Protein Expr Purif",
       "pubDate": "2026-11-13",
       "year": 2026,
       "citations": 0,
@@ -1258,14 +1369,17 @@ window.SOYBEAN_DATA = {
         "background": "伪应答调节因子PRRs调控大豆开花与逆境响应，但该类多结构域蛋白在体外极易聚集且存在密码子偏好差异，制约了体外生化和结构研究。",
         "findings": "对比天然序列与密码子优化序列在BL21(DE3)和Rosetta(DE3)中的表达，发现密码子优化是GmPRR7-1表达的先决条件；在Rosetta(DE3)于25°C诱导表达并经5 L生物反应器补料分批培养与单步Ni-NTA纯化后，成功获得可溶性GmPRR7-1蛋白。",
         "significance": "建立了大豆生物钟核心蛋白高效重组制备流程，为后续解析GmPRR7-1的分子互作网络及光周期开花调控机制提供技术支撑。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.3390/biology15222087",
       "title": "Multi-Omics Integration Profiles Coordinated Regulatory Layers in Soybean Response to Salt Stress",
       "cnTitle": "多组学整合解析大豆盐胁迫响应中的协同调控层级",
       "authors": "Wu B, Yang M, Chen M.",
-      "journal": "学术期刊",
+      "journal": "Biology (Basel)",
       "pubDate": "2026-11-13",
       "year": 2026,
       "citations": 0,
@@ -1288,14 +1402,17 @@ window.SOYBEAN_DATA = {
         "background": "土壤盐渍化严重威胁大豆生产，植物通过多层级分子网络应对盐胁迫，但大豆表观遗传、转录后修饰与蛋白代谢层级间如何协同调控仍缺乏系统认知。",
         "findings": "结合新测定的m6A DART-seq与RNA-seq及公共多组学数据，取H3K27me3降低、m6A检测与转录上调交集共获得245个候选基因（其中66个获独立验证）；同时发现候选基因在蛋白水平变化较温和，而多位点磷酸化呈双向调控特征。",
         "significance": "构建了大豆盐胁迫多层级调控的探索性多组学图谱与候选基因网络，为后续基因功能验证和耐盐大豆分子育种提供可检验的靶点与假设。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "3区",
+      "impactFactor": 3.6
     },
     {
       "id": "10.1094/pdis-08-26-1661-re",
       "title": "Crop Management and Seasonal Soil Health Dynamics Are Associated With Soybean Cyst Nematode Reproduction",
       "cnTitle": "作物管理措施与季节性土壤健康动态对大豆孢囊线虫繁殖的影响",
       "authors": "Small A, Mondal S, Hawkins E, Ippolito J, Lopez-Nicora HD.",
-      "journal": "学术期刊",
+      "journal": "Plant Dis",
       "pubDate": "2026-11-13",
       "year": 2026,
       "citations": 0,
@@ -1318,7 +1435,10 @@ window.SOYBEAN_DATA = {
         "background": "大豆孢囊线虫（SCN）是北美最具破坏力的大豆病原物，但田间条件下季节性土壤健康指标动态与耕作管理措施如何协同影响SCN繁殖尚待量化。",
         "findings": "运用分层模型与零膨胀负二项回归分析185块田块数据，发现土壤质地解释度较低，而与非寄主作物轮作是最强抑制因子（RF降79%）；季节性高锰酸钾可氧化碳（POXC）、pH、大团聚体变化及春季钾、pH等7个变量与RF显著相关，单项土壤属性模型（RF6）表现更优。",
         "significance": "量化了轮作与动态土壤健康指标对SCN种群的调控效应，为大豆生产中通过合理轮作和土壤培肥综合治理SCN提供科学依据。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.4
     },
     {
       "id": "10.21203/rs.3.rs-11544176/v1",
@@ -1348,7 +1468,10 @@ window.SOYBEAN_DATA = {
         "background": "大豆产量受气候、土壤和农艺性状交互调控且存在显著品种差异，但在多生态点尺度下这些因子对产量及构成要素的相对贡献与模型预测效力尚需明确。",
         "findings": "对中晚熟品种Seonpung和中熟品种Seonyu2的多点两年数据回归分析显示，地点×品种互作显著，播后至R6期天数与产量呈负相关（B=-18.97）；12个荚数回归模型中有7个显著（调整R²最高达0.45），而基于单株性状推算的理论产量与小区实收产量相关性不显著（r=0.20）。",
         "significance": "指出了单株产量指标外推小区产量的局限性，强调将荚数响应与发育期调控纳入多点环境适应性评价及高产栽培管理的重要性。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.21203/rs.3.rs-11453883/v1",
@@ -1381,14 +1504,17 @@ window.SOYBEAN_DATA = {
         "background": "低温胁迫严重限制大豆生长与产量，脂肪酸去饱和代谢是植物冷驯化的核心通路，但调控不饱和脂肪酸合成以抵御冷害的上游激素与转录调控机制仍不清楚。",
         "findings": "结合生理测定、酵母单杂交、遗传转化及多组学分析，证实低温诱导乙烯信号激活转录因子GmERF043，后者直接结合Δ9-硬脂酰-ACP脱饱和酶基因GmSACPD-C启动子并激活其转录，促进硬脂酸向油酸及不饱和脂肪酸转化，维持低温下的膜流动性与脂质稳态。",
         "significance": "阐明了乙烯信号耦合脂肪酸去饱和代谢调控耐冷性的分子机制，为协同改良大豆耐寒性与籽粒油酸品质提供了重要基因模块。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1007/s11248-026-00526-4",
       "title": "Application of AI-designed OpenCRISPR-1 for highly efficient gene editing in soybean (Glycine max L.) and Nicotiana benthamiana",
       "cnTitle": "AI设计的OpenCRISPR-1系统在大豆和本氏烟草中的高效基因编辑应用",
       "authors": "Nguyen CX, Do PT, Tran TM.",
-      "journal": "学术期刊",
+      "journal": "Transgenic Res",
       "pubDate": "2026-11-12",
       "year": 2026,
       "citations": 0,
@@ -1413,14 +1539,17 @@ window.SOYBEAN_DATA = {
         "background": "复杂且受限的知识产权格局制约了传统CRISPR/Cas基因编辑技术在商业化作物育种中的推广，亟需验证开源、AI设计的新型核酸酶OpenCRISPR-1在双子叶作物中的编辑效力。",
         "findings": "成功构建植物双元表达载体pBSE-OpenCRISPR-1；在大豆毛状根转化体系中靶向油酸去饱和酶基因GmFAD2-1B可有效诱发位点特异性突变；在本氏烟草稳定转化中靶向NbPDSa/b在T0代实现75%的总体编辑效率并获得纯合白化表型。",
         "significance": "首次证实了AI设计的OpenCRISPR-1在大豆和模式双子叶植物中的基因编辑活性，为规避专利限制、开展低成本商业化大豆分子育种开辟新路径。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1093/plcell/koag347",
       "title": "Cell lineages of soybean anther morphogenesis reveal developmental trajectory of microsporocytes at single-cell resolution",
       "cnTitle": "单细胞分辨率揭示大豆花药形态发生细胞谱系及小孢子母细胞发育轨迹",
       "authors": "Yang S, Li K, Chen Z, Pan S, Ye R, Yang Y, Huang Y, You C, Guo J, Qi J, Wang Y, Wang C.",
-      "journal": "学术期刊",
+      "journal": "Plant Cell",
       "pubDate": "2026-11-11",
       "year": 2026,
       "citations": 0,
@@ -1445,14 +1574,17 @@ window.SOYBEAN_DATA = {
         "background": "花药形态发生与小孢子母细胞（MMC）特化直接决定大豆育性与结实率，但大豆雄性生殖器官发育的细胞谱系分化及减数分裂起始转录调控机制尚不明确。",
         "findings": "利用单细胞核测序解析早期花药发育并经原位杂交验证11个细胞类群；发现有丝分裂细胞呈线性连续转录调控，而MMC则经历谱系特异性重编程及细胞周期因子振荡激活；共表达网络筛选并鉴定GmKNUa/b为MMC分化的关键调控因子。",
         "significance": "绘制了大豆雄性生殖器官早期发育单细胞图谱，为解析大豆花粉育性调控机制及杂交育种雄性不育系创制提供理论基础与靶基因。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 10.0
     },
     {
       "id": "10.1007/s11033-026-13069-y",
       "title": "Genome wide identification, characterization and differential expression profiling of Soil Surface Rooting1-like gene family in soybean (Glycine max (L.) Merr.)",
       "cnTitle": "大豆表层根1（SOR1）样基因家族的全基因组鉴定、特征解析及差异表达谱分析",
       "authors": "Agrawal N, Kumawat G, Choudhary A, Verma S, Patidar K, Choyal P, Ratnaparkhe MB, Satpute GK, Nataraj V, Rajesh V et al.",
-      "journal": "学术期刊",
+      "journal": "Mol Biol Rep",
       "pubDate": "2026-11-11",
       "year": 2026,
       "citations": 0,
@@ -1477,14 +1609,17 @@ window.SOYBEAN_DATA = {
         "background": "根系构型（RSA）决定了大豆水分与养分利用效率，但调控大豆表层根与根系伸长的水稻OsSOR1同源基因家族特征及其在不同根型种质中的表达响应尚待阐明。",
         "findings": "鉴定并系统分析了17个GmSOR1-like基因的结构、顺式作用元件及进化关系；多环境下筛选出NRC2396等4份高总根长材料与PS1024等4份低总根长材料，发现低根长品系多具较宽根角，且高低根系品系间存在显著差异表达。",
         "significance": "挖掘出根系构型极端的优异大豆种质及GmSOR1-like候选基因，为培育根系发达、抗旱及高效利用水肥的大豆新品种提供遗传资源。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1016/j.molp.2026.11.003",
       "title": "HiEGP: An environment-informed genomic prediction framework that facilitates soybean genebank germplasm evaluation and climate-smart breeding",
       "cnTitle": "HiEGP：融合环境信息的基因组预测框架助力大豆基因库种质评价与气候智慧型育种",
       "authors": "Che Y, Li H, Jin X, Zhao C, Wang Q, Qiu H, Huang W, Zhao Q, Liu L, Wang X, Xing G, Hu G, Guo S, Shuang L et al.",
-      "journal": "学术期刊",
+      "journal": "Mol Plant",
       "pubDate": "2026-11-10",
       "year": 2026,
       "citations": 0,
@@ -1507,14 +1642,17 @@ window.SOYBEAN_DATA = {
         "background": "作物基因库保存了丰富的遗传多样性，但高昂的多点表型鉴定成本阻碍了其利用，尤其是对光周期和温度高度敏感的大豆的跨区域产量性状评估。",
         "findings": "整合1421份种质跨北纬28.53°–45.64°九个地点的6个性状及气候土壤协变量，构建了融合环境主效应与基因型特异性环境响应的HiEGP框架；在未测基因型已知/未知环境预测中平均相关性分别达0.871和0.775，并在外部USDA群体验证有效。",
         "significance": "实现了环境因子驱动的高精度基因组选择，大幅提升基因库种质资源的利用效率，加速面向气候变化的广适性大豆智能育种。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 17.1
     },
     {
       "id": "10.1111/pce.71046",
       "title": "An Indole-3-Acetic Acid-Amido Synthetase, GmGH3.2, Negatively Regulates Salt Tolerance in Soybean",
       "cnTitle": "吲哚-3-乙酸酰胺合成酶GmGH3.2负调控大豆耐盐性",
       "authors": "Zhang J, Wang Y, Wang L, Yu Y, Fu N, Shen A, Guan X, Zhang D, Kan G, Huang F, Xu X, Yu D, Huang Z, Yang Y.",
-      "journal": "学术期刊",
+      "journal": "Plant Cell Environ",
       "pubDate": "2026-11-10",
       "year": 2026,
       "citations": 0,
@@ -1544,14 +1682,17 @@ window.SOYBEAN_DATA = {
         "background": "土壤盐渍化严重威胁大豆生长与产量，挖掘控制耐盐性状的关键基因并阐明激素稳态与离子平衡偶联的调控机制，对耐盐育种意义重大。",
         "findings": "四环境GWAS鉴定出7个耐盐QTL并克隆出主效候选基因GmGH3.2；毛状根干扰GmGH3.2显著增加盐胁迫下总根长、根表面积和根尖数，而过表达则抑制根系生长；机制上其与核蛋白GmKH1互作并调控K⁺-Na⁺平衡及GmSOS1、GmSALT3等6个耐盐基因表达。",
         "significance": "揭示了生长素代谢酶GmGH3.2负调控大豆耐盐性的新机制，为利用基因编辑敲除负调控因子创制耐盐大豆种质提供了明确靶标。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 6.0
     },
     {
       "id": "10.3390/plants15213470",
       "title": "PodCountNet: UAV-Based Soybean Pod Detection and Counting for High-Throughput Sink Trait Phenotyping",
       "cnTitle": "PodCountNet：基于无人机影像的大豆豆荚检测与计数用于高通量库性状表型解析",
       "authors": "Zhou C, Wang C, Guan X, Zhao S, Yang J, Zheng L, Zhang J, Ning X, Peng K, Yang J, Yao Y, Luo L, Liu X.",
-      "journal": "学术期刊",
+      "journal": "Plants (Basel)",
       "pubDate": "2026-11-06",
       "year": 2026,
       "citations": 0,
@@ -1574,14 +1715,17 @@ window.SOYBEAN_DATA = {
         "background": "叶片光合源强通过调控生殖库发育决定大豆产量，但田间不同源强处理下成熟期豆荚数量的高通量、无损精准计数长期面临遮挡与效率瓶颈。",
         "findings": "对3个品种在R2期进行0%、25%和50%去叶处理，证实花期源限制导致成熟豆荚数随去叶程度递减；构建成熟期无人机视频数据集并研发PodCountNet框架，其中SPDM-YOLO精确率达88.2%、mAP@0.5达94.5%，双视角融合后单株计数MAE降至66.3荚。",
         "significance": "提供了低成本、高通量的田间大豆成熟期豆荚计数方案，可直接服务于大规模育种群体库性状表型鉴定及源-库协调高产栽培评价。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "3区",
+      "impactFactor": 4.0
     },
     {
       "id": "10.3390/life16111884",
       "title": "Canopy, Physiological, and Root Responses of Soybean to Four-Row Ridge Planting at Constant Density in Heilongjiang, China",
       "cnTitle": "中国黑龙江省等密度四行垄作模式下大豆冠层、生理及根系响应特征",
       "authors": "Wang J, Ma L, Pu G, Wang J, Ren H, Wu J.",
-      "journal": "学术期刊",
+      "journal": "Life (Basel)",
       "pubDate": "2026-11-06",
       "year": 2026,
       "citations": 0,
@@ -1604,14 +1748,17 @@ window.SOYBEAN_DATA = {
         "background": "种植配置在维持相同保苗密度下可重塑大豆冠层结构与根系分布，但在黑龙江主产区高密度条件下四行垄作配置的多年多点生理生态增产机制尚需系统验证。",
         "findings": "2022–2024年在哈尔滨、绥化和五常评估了4种栽培模式，汇总分析显示配置对产量影响显著，C模式均值达4042.0 kg ha⁻¹，较常规D模式增产4.85%；B、C模式显著提升了叶面积指数、冠层透光率和下层叶光合速率，且根系性状表现为C>A>B>D。",
         "significance": "明确了等密度下四行垄作优化配置通过协同改善光能截获、下部叶片光合与根系构型实现增产的路径，可直接推广应用于东北大豆大面积单产提升实践。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "3区",
+      "impactFactor": 3.2
     },
     {
       "id": "10.3390/nano16211436",
       "title": "Amelioration of Saline Alkali-Soil and Improvement of Soybean Performance by Organically Modified Coal Gangue",
       "cnTitle": "有机改性煤矸石改良盐碱土并促进大豆生长性能研究",
       "authors": "Zhao Q, Yao Z, Niu Y, Guo X, Cui K.",
-      "journal": "学术期刊",
+      "journal": "Nanomaterials (Basel)",
       "pubDate": "2026-11-06",
       "year": 2026,
       "citations": 0,
@@ -1634,14 +1781,17 @@ window.SOYBEAN_DATA = {
         "background": "煤矸石可用于盐碱土改良但存在有效磷固定等局限，探索有机改性煤矸石对盐碱地土壤养分活化、微生物微生态及大豆生长的协同改善效应具有重要意义。",
         "findings": "28天培养与大豆盆栽表明，相较CK，GM40%处理使土壤速效钾和碱解氮分别提高49.91%和97.10%，缓解了原煤矸石导致的缺磷问题，并使脲酶等酶活大幅升高；同时促进细菌丰富度提升，使大豆株高、地上部和根系干重分别增加23.24%、102.22%和208.05%。",
         "significance": "提供了工业固废煤矸石高值化用于盐碱耕地土壤改良的技术途径，显著提升盐碱胁迫下大豆出苗后生物量积累与根系建植能力。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.3390/foods15213988",
       "title": "Effects of Germination and Alcalase Hydrolysis on the Compositional and Bioactive Properties of Soybean Flour and Soy Protein Isolate",
       "cnTitle": "发芽与碱性蛋白酶水解对大豆粉和大豆分离蛋白组分及生物活性特性的影响",
       "authors": "Ratseewo J, Seephua N, Siriamornpun S.",
-      "journal": "学术期刊",
+      "journal": "Foods",
       "pubDate": "2026-11-06",
       "year": 2026,
       "citations": 0,
@@ -1664,14 +1814,17 @@ window.SOYBEAN_DATA = {
         "background": "发芽与酶解是改善大豆蛋白和全豆粉功能特性的常用加工手段，但二者协同处理对不同大豆原料营养组分及生物活性的差异影响尚待系统评估。",
         "findings": "研究对比了发芽（0、24、72 h）与Alcalase酶解（40或60 °C）对大豆粉和SPI的影响：72 h发芽结合60 °C酶解的SPI（SG72IE60）水溶性蛋白最高（23.04 mg/g db），同条件大豆粉（SG72E60）总酚、黄酮及DPPH/FRAP抗氧化活性最强；72 h发芽使GABA由0.25增至2.92 mg/g db，SG24E60游离必需氨基酸总量最高。",
         "significance": "为高GABA、高抗氧化活性大豆功能配料及深加工蛋白产品的工艺参数优化提供了明确依据。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.7
     },
     {
       "id": "10.1021/acsomega.6c09184",
-      "title": "Integrated Phenotyping Reveals Trait-Specific &lt;i&gt;Bacillus&lt;/i&gt; Modulation of Soybean Water-Deficit Responses",
+      "title": "Integrated Phenotyping Reveals Trait-Specific Bacillus Modulation of Soybean Water-Deficit Responses",
       "cnTitle": "多维度表型组学揭示芽孢杆菌对大豆水分亏缺响应的性状特异性调控",
       "authors": "da Silva JPA, Antunes WC, Crusiol LGT, Foloni JSS, Demattê JAM, Rafael Nanni M, Farias JRB, Falcioni R.",
-      "journal": "学术期刊",
+      "journal": "ACS Omega",
       "pubDate": "2026-11-05",
       "year": 2026,
       "citations": 0,
@@ -1694,14 +1847,17 @@ window.SOYBEAN_DATA = {
         "background": "水分亏缺严重抑制大豆叶片扩展、碳同化与PSII光化学效率，明确促生菌在不同干旱梯度下对大豆多维生理性状的调控规律对微生物抗旱应用至关重要。",
         "findings": "研究在100%、50%、25%和0%基质田间持水量（W100–W0）下评估接种枯草芽孢杆菌+解淀粉芽孢杆菌的效果，整合RWC、VIS-NIR-SWIR光谱、气体交换与叶绿素荧光分析；双因素方差分析显示水分效应占主导，菌剂处理在W50下整株促生最显著，叶面积与总生物量显著提高且各水分处理总叶绿素增加63.2%–93.5%，W100下Vcmax提升106.9%。",
         "significance": "明确了芽孢杆菌改善大豆耐旱性的适用水分窗口与关键光合生理靶点，支撑大豆抗旱微生物菌肥精准施用。"
-      }
+      },
+      "jcrQuartile": "Q2",
+      "casTier": "3区",
+      "impactFactor": 3.7
     },
     {
       "id": "10.1016/j.plaphy.2026.111928",
       "title": "Exploring the wild soybean derived cross-kingdom SynCom for mitigating continuous cropping obstacles: potential links to fungus-associated bacterial dispersal and root exudate reprogramming",
       "cnTitle": "野生大豆来源跨界合成菌群缓解连作障碍：真菌介导细菌扩散与根系分泌物重编程机制",
       "authors": "Song W, Wei Y, Tang L, Wong FL, Lam HM, Prasad R, Zhang S.",
-      "journal": "学术期刊",
+      "journal": "Plant Physiol Biochem",
       "pubDate": "2026-11-04",
       "year": 2026,
       "citations": 0,
@@ -1724,14 +1880,17 @@ window.SOYBEAN_DATA = {
         "background": "连作障碍严重制约栽培大豆产量，而野生大豆能在同一土壤长期生长不衰，其根际保护性微生物组的理性设计与跨界互作机制亟待解析。",
         "findings": "结合田间调查、宏基因组分析与胁迫定向分离，构建了野生大豆根际跨界合成菌群SSC；水培模型与分室实验表明，SSC能缓解连作生长抑制、增强抗病性并降低根际酚酸自毒物积累，其中真菌菌丝可作为载体促进有益细菌扩散与根系快速定殖，同时显著上调根系分泌物中黄酮及黄酮醇生物合成通路。",
         "significance": "提出了利用野生大豆根际跨界微生态解决连作障碍的新策略，为大豆绿色抗连作生物菌剂开发奠定基础。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 6.1
     },
     {
       "id": "10.3390/plants15213429",
       "title": "Bioprospecting Pantanal Aquatic Macrophytes as Sources of Plant-Derived Biostimulants for Soybean Seed Treatment",
       "cnTitle": "潘塔纳尔水生大型植物作为大豆种子处理植物源生物刺激素的生物勘探",
       "authors": "Aguilar JV, Ramalho SR, Ferreira AM, Gomes KS, Medina-Gallardo JC, Bastos KGF, Martins GM, Coelho BCDS et al.",
-      "journal": "学术期刊",
+      "journal": "Plants (Basel)",
       "pubDate": "2026-11-04",
       "year": 2026,
       "citations": 0,
@@ -1754,14 +1913,17 @@ window.SOYBEAN_DATA = {
         "background": "开发天然、环保的植物源种子处理生物刺激素对提高大豆出苗质量意义重大，而生物多样性丰富的潘塔纳尔水生大型植物资源尚未得到充分发掘。",
         "findings": "研究制备了6种潘塔纳尔水生植物的水提和甲醇提取物并测定FTIR官能团特征，测试其大豆拌种效果：各处理最终发芽率达86%–97%，均无明显植物毒性；其中Pontederia rotundifolia、Thalia geniculata和Pontederia azurea提取物显著增加幼苗生物量与长度，胚轴干重最高达0.44 g、根长14.62 cm，而FTIR显示水提物富含糖类/多糖官能团。",
         "significance": "拓展了大豆种子处理植物源生物刺激素的新资源库，为绿色高效种子包衣剂研发提供候选原料。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "3区",
+      "impactFactor": 4.0
     },
     {
       "id": "10.1007/s12298-026-01826-z",
-      "title": "Seed priming with N-acetyl-D-glucosamine enhances seedling growth and modulates gene expression patterns in &lt;i&gt;Glycine max&lt;/i&gt;. (L.) Merr",
+      "title": "Seed priming with N-acetyl-D-glucosamine enhances seedling growth and modulates gene expression patterns in Glycine max . (L.) Merr",
       "cnTitle": "N-乙酰-D-氨基葡萄糖引发种子可促进大豆幼苗生长并调控相关基因表达模式",
       "authors": "Preetha JSY, Tharunika P, Halka J, Appunu C, Arun M.",
-      "journal": "学术期刊",
+      "journal": "Physiol Mol Biol Plants",
       "pubDate": "2026-11-03",
       "year": 2026,
       "citations": 0,
@@ -1791,14 +1953,17 @@ window.SOYBEAN_DATA = {
         "background": "整齐快速的发芽与壮苗建植是大豆稳产的基础，几丁质组成单元GlcNAc作为新型生物刺激素对大豆种子萌发及早期生长的分子调控效应尚不清楚。",
         "findings": "对比不同浓度与时间处理后发现，1.5 mM GlcNAc引发6 h最显著提升大豆发芽性能、幼苗活力与生物量，并提高叶绿素、可溶性糖、蛋白及酚类黄酮含量；基因表达分析显示该处理上调GmCRF4a、GmKNOX1-L2、GmIPT、GmYUC2a和GmIAA1，同时下调GmARF8a。",
         "significance": "揭示了GlcNAc通过激素信号与次生代谢协同促生壮苗的机制，提供了低成本高效的大豆播前种子引发方案。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.3390/plants15213414",
-      "title": "Construction of a Yeast Two-Hybrid cDNA Library from Soybean Seeds at Different Developmental Stages and Screening of &lt;i&gt;SW16.1&lt;/i&gt; Interacting Proteins",
+      "title": "Construction of a Yeast Two-Hybrid cDNA Library from Soybean Seeds at Different Developmental Stages and Screening of SW16.1 Interacting Proteins",
       "cnTitle": "大豆不同发育期籽粒酵母双杂交cDNA文库构建及SW16.1互作蛋白筛选",
       "authors": "Liu X, Zhao M, Li Y, He Q, Yang X, Wang D, Liu Y, Fei C, Chen X, Shu Y.",
-      "journal": "学术期刊",
+      "journal": "Plants (Basel)",
       "pubDate": "2026-11-03",
       "year": 2026,
       "citations": 0,
@@ -1826,14 +1991,17 @@ window.SOYBEAN_DATA = {
         "background": "百粒重是决定大豆产量的重要数量性状，核心调控基因SW16.1（GmSW16.1/GsSW16.1）已明确，但其在籽粒发育中的下游互作蛋白网络仍未解析。",
         "findings": "研究提取南农1138-2五个籽粒发育期总RNA构建Y2H文库，以GmSW16.1为诱饵筛选获得11个分属9类功能的候选互作蛋白；经点对点Y2H、定量α-Gal及BiFC验证，证实金属硫蛋白GmMT4（Glyma.18G157800）和木瓜蛋白酶样半胱氨酸蛋白酶Glyma.08G116300可与GmSW16.1及野生大豆GsSW16.1互作，且等位蛋白PolyQ区两个谷氨酰胺多态性可显著改变互作强度。",
         "significance": "完善了SW16.1调控大豆粒重的蛋白互作网络，为解析PolyQ多态性驱动的籽粒发育分化及高产育种提供新靶标。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "3区",
+      "impactFactor": 4.0
     },
     {
       "id": "10.1111/tpj.71205",
       "title": "GmRVE8a, a circadian clock-associated gene, negatively regulates flowering and maturity in soybean",
       "cnTitle": "生物钟相关基因GmRVE8a负向调控大豆开花期与成熟期",
       "authors": "Sun S, Yang M, Wu T, Jiang B, Sun X, Jia H, Yao X, Sun Y, Li Q, Wang P, Jiang L, Qin C, Yuan S, Qi Z, Sun S, Li H et al.",
-      "journal": "学术期刊",
+      "journal": "Plant J",
       "pubDate": "2026-11-01",
       "year": 2026,
       "citations": 0,
@@ -1860,14 +2028,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆是典型的短日照作物，生物钟如何精确偶联光周期响应以调控开花与成熟期仍存在重要未知环节。",
         "findings": "对跨越14个熟期组的257份大豆种质进行GWAS与深度学习联合分析，鉴定出REVEILLE同源基因GmRVE8a；携带GmRVE8a H1单倍型材料较H2显著晚花晚熟，基因敲除与过表达证实其负向调控开花和成熟；qRT-PCR表明GmRVE8a主要通过激活开花抑制基因GmFT4而非直接调控E1发挥作用。",
         "significance": "丰富了大豆生物钟-光周期调控开花熟期网络，GmRVE8a优异单倍型及基因编辑靶点可用于广适性熟期分子改良。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 6.2
     },
     {
       "id": "10.1021/acs.jafc.6c06644",
       "title": "Nodule Senescence Regulation by GmPRLP in Response to Rhizobial Type III Effectors NopL and NopP in Soybean",
       "cnTitle": "GmPRLP响应根瘤菌III型效应子NopL与NopP调控大豆根瘤衰老",
       "authors": "Pei Y, Wan H, He X, Liu Y, Qian F, Tian S, Wang J, Liu C, Chen Q, Xin D, Ni H.",
-      "journal": "学术期刊",
+      "journal": "J Agric Food Chem",
       "pubDate": "2026-11-01",
       "year": 2026,
       "citations": 0,
@@ -1895,14 +2066,17 @@ window.SOYBEAN_DATA = {
         "background": "根瘤衰老会缩短共生固氮周期并降低大豆固氮效率，但根瘤菌III型效应子NopL和NopP如何通过宿主基因调控根瘤衰老的分子机制尚不清楚。",
         "findings": "研究结合QTL定位与全基因组重测序鉴定出响应NopL和NopP的关键宿主基因GmPRLP；毛状根转化证实过表达GmPRLP加剧类菌体降解与膜脂过氧化并加速根瘤衰老，而基因沉默则延缓衰老；转录组与WGCNA表明GmPRLP通过激活GmACS7、GmACO及GmERFs等乙烯途径基因促进衰老。",
         "significance": "阐明了根瘤菌效应子经宿主乙烯通路调控根瘤寿命的新机制，为选育长效共生固氮大豆新品种提供基因靶点。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 5.7
     },
     {
       "id": "10.3389/fpls.2026.1992171",
       "title": "Rapid generation advancement in soybean: approaches, constraints, and the stage-dependent photoperiod window",
       "cnTitle": "大豆快速加代育种：技术路径、限制因素与阶段依赖性光周期窗口",
       "authors": "Habib Y, Rahman A, Adornato G, Musazade E, Bhatla A, Gowlikar R, Rai A, Gechev T, Feng X, Potokina E.",
-      "journal": "学术期刊",
+      "journal": "Front Plant Sci",
       "pubDate": "2026-10-30",
       "year": 2026,
       "citations": 0,
@@ -1929,14 +2103,17 @@ window.SOYBEAN_DATA = {
         "background": "较长的世代间隔限制了大豆育种遗传增益，而适于长日照或日中性作物的全程长日照加速育种方案无法直接用于短日照光周期敏感的大豆。",
         "findings": "综述指出大豆在长日照下E1家族会抑制成花素基因GmFT2a与GmFT5a从而延迟开花，因此加速育种须依赖阶段特异性光周期窗口：花前需保持10–12 h短日照，开花（R1期）后方可切换长日照（如22 h）并结合未成熟种子萌发，文献报道年加代可达5–6代；同时剖析了花后超长光照降低光合能力及统一早收导致分离群体等位基因频率偏移等风险。",
         "significance": "厘清了大豆快速加代的技术规范与潜在选择偏差，为规模化、低成本大豆智慧加速育种体系建立提供理论指导。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.1
     },
     {
       "id": "10.1126/science.adc9831",
       "title": "Soybean photosynthesis and crop yield are improved by accelerating recovery from photoprotection",
       "cnTitle": "加速光保护恢复过程显著提高大豆光合效率与大田籽粒产量",
       "authors": "De Souza AP, Burgess SJ, Doran L, Hansen J, Manukyan L, Maryn N, Gotarkar D, Leonelli L, Niyogi KK, Long SP.",
-      "journal": "学术期刊",
+      "journal": "Science",
       "pubDate": "2022-08-18",
       "year": 2022,
       "citations": 238,
@@ -1959,14 +2136,17 @@ window.SOYBEAN_DATA = {
         "background": "作物叶片在强光下通过非光化学淬灭耗散过剩光能，但转入阴影后该保护机制弛豫缓慢，造成冠层波动光环境下碳同化损失；这一策略能否转化为粮食作物的真实增产亟待验证。",
         "findings": "研究将加速光保护恢复的生物工程改造导入大豆；重复田间试验表明，转基因大豆在波动光下的光合效率显著增强，5个独立转化株系的籽粒产量最高提升达33%，且籽粒蛋白质与油脂含量未因产量提高而下降。",
         "significance": "首次在大田食用作物中证实优化高光效光保护动力学可大幅增产且稳质，开辟了突破大豆产量瓶颈的高光效育种新途径。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 44.7
     },
     {
       "id": "10.1093/nsr/nwaa110",
       "title": "Simultaneous changes in seed size, oil content and protein content driven by selection of SWEET homologues during soybean domestication",
       "cnTitle": "大豆驯化过程中SWEET同源基因选择驱动粒重、含油量与蛋白质含量的协同改变",
       "authors": "Wang S, Liu S, Wang J, Yokosho K, Zhou B, Yu YC, Liu Z, Frommer WB, Ma JF, Chen LQ, Guan Y, Shou H, Tian Z.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2020-05-27",
       "year": 2020,
       "citations": 244,
@@ -1992,14 +2172,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆驯化伴随籽粒增大、含油量升高及蛋白质含量下降的协同演化趋势，但该多性状耦联是否由单一关键基因受选择驱动此前并不明确。",
         "findings": "基于>800份种质重测序数据，发现种皮向胚转运蔗糖与己糖的基因GmSWEET10a在驯化中遭受强人工选择；近等基因系与转基因功能验证表明，选择GmSWEET10a同步提高了粒重与含油量并降低蛋白含量；此外，功能冗余的GmSWEET10b在现代育种中正经历持续选择并形成优良等位变异。",
         "significance": "阐明了碳水化合物分配调控大豆品质产量性状协同驯化的遗传机制，为利用GmSWEET10a/b平衡大豆高产高油高蛋白育种提供了关键靶点。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1038/s41588-020-0604-7",
       "title": "Stepwise selection on homeologous PRR genes controlling flowering and maturity during soybean domestication",
       "cnTitle": "大豆驯化过程中同源PRR基因的渐进选择调控开花期与成熟期",
       "authors": "Lu S, Dong L, Fang C, Liu S, Kong L, Cheng Q, Chen L, Su T, Nan H, Zhang D, Zhang L, Wang Z, Yang Y, Yu D, Liu X et al.",
-      "journal": "学术期刊",
+      "journal": "Nat Genet",
       "pubDate": "2020-03-30",
       "year": 2020,
       "citations": 311,
@@ -2024,14 +2207,17 @@ window.SOYBEAN_DATA = {
         "background": "开花物候适应是作物驯化综合征的核心特征，但开花时间变异在栽培大豆早期驯化及地理扩张中的关键驱动基因与演化顺序尚不清晰。",
         "findings": "研究鉴定出两个同源伪应答调节因子基因Tof12和Tof11在古代驯化中相继受到选择，二者通过LHY同源蛋白促进豆科特有基因E1表达以在长日照下延迟开花；进一步证实Tof12功能缺失介导的早熟化在驯化早期与种子休眠减弱、落粒性降低同步发生，随后Tof11等位变异接力调控适应性。",
         "significance": "揭示了开花期驯化在大豆演化与纬度扩张中的核心作用，为发掘驯化丢失的遗传多样性以拓宽品种适栽区提供指导。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 31.7
     },
     {
       "id": "10.1016/j.plaphy.2019.11.003",
       "title": "Effect of drought stress on sugar metabolism in leaves and roots of soybean seedlings",
       "cnTitle": "干旱胁迫对大豆幼苗叶片与根系糖代谢的影响",
       "authors": "Du Y, Zhao Q, Chen L, Yao X, Zhang W, Zhang B, Xie F.",
-      "journal": "学术期刊",
+      "journal": "Plant Physiol Biochem",
       "pubDate": "2019-11-04",
       "year": 2019,
       "citations": 252,
@@ -2061,14 +2247,17 @@ window.SOYBEAN_DATA = {
         "background": "蔗糖既是植物主要光合产物与能量底物，也是逆境信号分子，但干旱胁迫下大豆幼苗地上部与根系间糖代谢及转运协同响应机制尚不明确。",
         "findings": "对盆栽沈农8号和沈农12号施加75%（CK）、45%（MD）和30%（SD）田间持水量处理15天：干旱对地上部生物量的抑制强于根系从而提高了根冠比；干旱增加叶片可溶性糖和蔗糖但降低淀粉含量，而根中三者均升高；同时糖代谢酶活性及GmSPS、GmSuSy、GmC-INV、GmA-INV、GmAMY3、GmBAM1与蔗糖转运基因GmSUC2、GmSWEET6、GmSWEET15表达均显著上调。",
         "significance": "阐明了大豆幼苗通过重编程源-库糖代谢及转运提升抗旱性的生理分子基础，为耐旱品种选育提供生理指标与候选基因。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 6.1
     },
     {
       "id": "10.1186/s12866-019-1572-x",
       "title": "Soil indigenous microbiome and plant genotypes cooperatively modify soybean rhizosphere microbiome assembly",
       "cnTitle": "土壤本土微生物组与植物基因型协同塑形大豆根际微生物群落组装",
       "authors": "Liu F, Hewezi T, Lebeis SL, Pantalone V, Grewal PS, Staton ME.",
-      "journal": "学术期刊",
+      "journal": "BMC Microbiol",
       "pubDate": "2019-09-02",
       "year": 2019,
       "citations": 197,
@@ -2091,14 +2280,17 @@ window.SOYBEAN_DATA = {
         "background": "根际微生物组在作物养分吸收、抗病与抗逆中发挥关键作用，但土壤本底微生物库与宿主大豆基因型（含野生与栽培种）在根际菌群构建中的各自权重尚未明晰。",
         "findings": "通过16S rRNA基因测序比较大豆根际与散装土微生物群落发现，根际在群落组成、微生物互作网络及代谢潜能上均显著分化；土壤类型主导根际微生物组装，宿主基因型协同发挥精细调节作用；且在两种供试土壤中，未驯化的野生大豆（Glycine soja）均表现出比栽培大豆更高的根际微生物多样性。",
         "significance": "揭示了驯化可能伴随大豆根际微生物多样性降低的规律，为利用野生大豆基因型招募有益根际微生物促进可持续农业提供依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.3390/nu10091211",
       "title": "Soybean Bioactive Peptides and Their Functional Properties",
       "cnTitle": "大豆生物活性肽及其功能特性研究进展",
       "authors": "Chatterjee C, Gleddie S, Xiao CW.",
-      "journal": "学术期刊",
+      "journal": "Nutrients",
       "pubDate": "2018-09-01",
       "year": 2018,
       "citations": 277,
@@ -2120,14 +2312,17 @@ window.SOYBEAN_DATA = {
         "background": "食用大豆有助于降低肥胖、心血管疾病及II型糖尿病等慢性病风险，美加等国已认可大豆蛋白的健康声称，明确其核心活性肽组分及作用机制对功能食品开发至关重要。",
         "findings": "文章梳理了通过多种途径鉴定出的大豆生物活性肽，涵盖降血脂、降血压、抗癌、抗炎、抗氧化及免疫调节等多元生理活性，重点剖析了lunasin和soymorphins等多功能肽在协同预防多种慢性病中的作用；同时指出当前在明确体内靶器官及分子作用通路方面仍需深入验证。",
         "significance": "为大豆功能食品、营养补充剂及潜在肽类生物制剂的高值化研发提供了系统的理论梳理与转化方向。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.8
     },
     {
       "id": "10.1038/ng.3819",
       "title": "Natural variation at the soybean J locus improves adaptation to the tropics and enhances yield",
       "cnTitle": "大豆J位点的自然变异改善热带地区适应性并提高产量",
       "authors": "Lu S, Zhao X, Hu Y, Liu S, Nan H, Li X, Fang C, Cao D, Shi X, Kong L, Su T, Zhang F, Li S, Wang Z, Yuan X, Cober ER et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2017-03-20",
       "year": 2017,
       "citations": 315,
@@ -2151,14 +2346,17 @@ window.SOYBEAN_DATA = {
         "background": "温带起源的大豆引入低纬度热带短日照地区常提早开花成熟导致极低产量，导入长童期（LJ）性状是热带扩张的关键，但主效位点J的分子本质一直未知。",
         "findings": "研究克隆并鉴定出控制LJ性状的经典位点J为拟南芥EARLY FLOWERING 3（ELF3）的直系同源基因；遗传与生化分析表明J依赖豆科特有开花抑制因子E1发挥作用，J蛋白直接结合E1启动子下调其转录，进而解除对两个关键成花素FT基因的抑制以在短日照下调控开花；J的自然功能缺失变异使营养生长期延长并显著增产。",
         "significance": "揭开了大豆长童期遗传调控的分子开关，为选育适应热带和低纬度地区的高产大豆品种提供了核心基因资源。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1534/g3.115.019000",
       "title": "Fingerprinting Soybean Germplasm and Its Utility in Genomic Research",
       "cnTitle": "大豆种质资源DNA指纹图谱构建及其在基因组学研究中的应用",
       "authors": "Song Q, Hyten DL, Jia G, Quigley CV, Fickus EW, Nelson RL, Cregan PB.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2015-07-28",
       "year": 2015,
       "citations": 195,
@@ -2181,14 +2379,17 @@ window.SOYBEAN_DATA = {
         "background": "大规模种质资源的高密度基因分型是挖掘优异等位基因与开展全基因组关联分析的前提，USDA保存的近两万份全球大豆种质此前缺乏全库高密度遗传图谱。",
         "findings": "利用包含超5万个SNP的SoySNP50K芯片对USDA 18,480份栽培大豆和1,168份野生大豆进行基因分型，识别出冗余材料及地理分化遗传背景，揭示了野生种—农家种—北美育成品种间遗传多样性的急剧下降与受选择区域；构建了三类群的首个单倍型块图谱并发现重组多发生于块间，进一步通过病例对照关联定位到7条染色体上控制粒重的候选区段。",
         "significance": "建立了全球规模最大的大豆公共基因型资源库与单倍型图谱，极大加速了大豆种质管理、演化解析与经济性状基因克隆。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1105/tpc.15.00390",
       "title": "A Phytophthora sojae Glycoside Hydrolase 12 Protein Is a Major Virulence Factor during Soybean Infection and Is Recognized as a PAMP",
       "cnTitle": "大豆疫霉糖苷水解酶12蛋白XEG1作为重要毒力因子及PAMP的双重角色",
       "authors": "Ma Z, Song T, Zhu L, Ye W, Wang Y, Shao Y, Dong S, Zhang Z, Dou D, Zheng X, Tyler BM, Wang Y.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2015-07-10",
       "year": 2015,
       "citations": 351,
@@ -2209,14 +2410,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆疫霉（Phytophthora sojae）引发的根腐病严重危害大豆生产，解析病原菌质外体毒力蛋白与宿主免疫识别间的攻防机制是抗病研究核心。",
         "findings": "研究鉴定出具有木葡聚糖酶和β-葡聚糖酶活性的GH12蛋白PsXEG1：该基因在侵染30分钟内剧烈诱导表达，沉默或过表达均显著削弱毒力，证实其为重要致病因子；同时，XEG1可不依赖其酶活作为病原相关分子模式（PAMP），以BAK1依赖且独立于乙烯诱导木聚糖酶受体的途径激发大豆与烟草细胞死亡等免疫反应，而多种早期表达的RXLR效应子可抑制该免疫。",
         "significance": "揭示了植物病原菌酶类质外体效应子作为PAMP被识别并与RXLR效应子博弈的全新模式，为大豆抗疫霉病免疫工程提供新靶标。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1186/s12896-015-0131-2",
       "title": "Targeted genome modifications in soybean with CRISPR/Cas9",
       "cnTitle": "利用CRISPR/Cas9系统在大豆中进行靶向基因组编辑",
       "authors": "Jacobs TB, LaFayette PR, Schmitz RJ, Parrott WA.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2015-03-12",
       "year": 2015,
       "citations": 334,
@@ -2239,14 +2443,17 @@ window.SOYBEAN_DATA = {
         "background": "古多倍体大豆基因组高度冗余且遗传转化周期长，急需高效、精准且能同时靶向多拷贝同源基因的基因组编辑技术体系。",
         "findings": "研究构建了基于In-Fusion克隆的CRISPR/Cas9载体系统，在大豆中靶向敲除GFP转基因及9个内源位点：88个毛状根转化事件中95%检测到靶向突变（8个载体诱导出双等位突变），以小片段缺失为主；体系可精准单独或同时编辑同源基因家族成员，且在体细胞胚培养中随培养时间延长突变频率升高，成功获得可遗传突变。",
         "significance": "较早在大豆中确立了高效、操作简便且具备同源基因多靶点编辑能力的CRISPR/Cas9平台，推动了大豆功能基因组学与分子设计育种发展。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1038/nbt.3096",
       "title": "Resequencing 302 wild and cultivated accessions identifies genes related to domestication and improvement in soybean",
       "cnTitle": "302份野生与栽培大豆重测序揭示驯化与遗传改良相关基因",
       "authors": "Zhou Z, Jiang Y, Wang Z, Gou Z, Lyu J, Li W, Yu Y, Shu L, Zhao Y, Ma Y, Fang C, Shen Y, Liu T, Li C, Li Q, Wu M et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2015-02-02",
       "year": 2015,
       "citations": 815,
@@ -2269,14 +2476,17 @@ window.SOYBEAN_DATA = {
         "background": "深入解析大豆从野生种到农家种再到现代育成品种两步演化过程中的基因组选择印记与农艺性状遗传基础，是实现基因组辅助改良的关键。",
         "findings": "研究对302份野生、农家和改良大豆进行>11×重测序，检测到230个选择性清除区域和162个受选择的拷贝数变异；结合GWAS发现10个受选择区与9个驯化改良性状相关，并新鉴定出株高、含油量、茸毛形态等13个未知位点；230个受选择区中96个与已知含油量QTL重叠、21个包含脂肪酸合成基因，且性状及位点呈明显地理结构。",
         "significance": "绘制了高分辨率的大豆驯化与改良基因组选择图谱，为大豆油脂改良及农艺性状分子育种提供了宝贵的序列与位点资源。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1093/jxb/eru392",
       "title": "Melatonin enhances plant growth and abiotic stress tolerance in soybean plants",
       "cnTitle": "褪黑素增强大豆植株生长与非生物胁迫耐受性",
       "authors": "Wei W, Li QT, Chu YN, Reiter RJ, Yu XM, Zhu DH, Zhang WK, Ma B, Lin Q, Zhang JS, Chen SY.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2014-10-07",
       "year": 2014,
       "citations": 331,
@@ -2299,14 +2509,17 @@ window.SOYBEAN_DATA = {
         "background": "褪黑素在动物中功能明确，但在大豆生长发育、产量品质形成及盐旱非生物逆境响应中的作用机制尚未系统阐明。",
         "findings": "采用褪黑素包衣大豆种子后，植株叶面积和株高显著增加，单株荚数、粒数及籽粒脂肪酸含量提升（百粒重无明显变化），同时对盐胁迫和干旱的耐受性显著增强；转录组分析表明盐胁迫抑制结合、氧化还原酶活性及次生代谢相关基因表达，而褪黑素可逆转此抑制并激活细胞分裂、光合作用、碳水化合物、脂肪酸及抗坏血酸代谢通路基因。",
         "significance": "揭示了褪黑素作为外源生长调节剂实现大豆增产、增油与抗逆协同提升的应用潜力及转录调控机制。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1038/nbt.2979",
       "title": "De novo assembly of soybean wild relatives for pan-genome analysis of diversity and agronomic traits",
       "cnTitle": "野生大豆从头组装与泛基因组分析揭示遗传多样性及农艺性状基础",
       "authors": "Li YH, Zhou G, Ma J, Jiang W, Jin LG, Zhang Z, Guo Y, Zhang J, Sui Y, Zheng L, Zhang SS, Zuo Q, Shi XH, Li YF et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2014-09-14",
       "year": 2014,
       "citations": 465,
@@ -2329,14 +2542,17 @@ window.SOYBEAN_DATA = {
         "background": "野生大豆（Glycine soja）蕴藏着栽培大豆驯化中丧失的丰富遗传变异，但依赖单一参考基因组无法全面捕获结构变异与特有基因库。",
         "findings": "研究对7份兼具系统发育与地理代表性的野生大豆进行从头测序组装并构建泛基因组：约80%的泛基因组存在于所有材料中（核心基因组），其余约20%为非必需基因组且变异度更高，可能驱动对多样环境的适应；基因组间比较发掘出谱系特有基因、拷贝数变异及大效应突变，部分受正选择基因与抗生物胁迫、籽粒组分、花期熟期、器官大小和生物量相关。",
         "significance": "开创了野生大豆泛基因组研究，为充分发掘栽培大豆育种中遗漏的野生优异结构变异与抗逆基因提供了全景图谱。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1186/1471-2164-15-740",
       "title": "Genotyping by sequencing for genomic prediction in a soybean breeding population",
       "cnTitle": "简化基因组测序（GBS）在大豆育种群体基因组预测中的应用",
       "authors": "Jarquín D, Kocak K, Posadas L, Hyma K, Jedlicka J, Graef G, Lorenz A.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2014-08-29",
       "year": 2014,
       "citations": 140,
@@ -2359,14 +2575,17 @@ window.SOYBEAN_DATA = {
         "background": "基于全基因组标记的基因组选择（GS）有望缩短作物育种周期并降低田间表型测定成本，但低成本GBS技术在实际大豆育种群体中的预测效能尚未见报道。",
         "findings": "研究对内布拉斯加大学大豆育种项目的301份高代育种系进行GBS分型与多点田间测产：分别获得缺失率≤5%的16,502个SNP和缺失率≤80%的52,349个SNP（MAF > 0.05）；交叉验证显示籽粒产量的基因组预测准确度达0.64，且在使用随机森林算法填补缺失基因型后，不同缺失率阈值的SNP筛选对预测精度几乎无影响。",
         "significance": "首次在大豆实际育种群体中验证了GBS结合基因组预测预测籽粒产量的可行性与稳健性，推动了大豆低成本GS育种落地。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1038/ncomms5340",
       "title": "Identification of a novel salt tolerance gene in wild soybean by whole-genome sequencing",
       "cnTitle": "全基因组测序鉴定野生大豆中一个新的耐盐基因",
       "authors": "Qi X, Li MW, Xie M, Liu X, Ni M, Shao G, Song C, Kay-Yuen Yim A, Tao Y, Wong FL, Isobe S, Wong CF, Wong KS, Xu C et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2014-07-09",
       "year": 2014,
       "citations": 241,
@@ -2391,14 +2610,17 @@ window.SOYBEAN_DATA = {
         "background": "土壤盐渍化制约大豆生产，野生大豆富含驯化丢失的耐盐基因资源，但如何快速精细定位并克隆野生大豆关键耐盐基因仍具挑战。",
         "findings": "研究从头测序组装了野生大豆基因组草图，结合重组自交系群体的GBS高密度QTL定位及前期种质重测序数据，成功鉴定出新型离子转运蛋白基因GmCHX1；序列变异分析表明GmCHX1的等位差异与大豆耐盐表型紧密相关，快速功能获得（gain-of-function）实验直接证实GmCHX1对盐胁迫具有显著保护作用。",
         "significance": "建立了“野生种基因组组装+重测序QTL定位+快速功能验证”的高效基因发掘范式，GmCHX1为大豆耐盐分子育种提供了核心基因。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.3389/fpls.2014.00244",
       "title": "Integrating omic approaches for abiotic stress tolerance in soybean",
       "cnTitle": "整合多组学方法解析大豆非生物胁迫耐受性",
       "authors": "Deshmukh R, Sonah H, Patil G, Chen W, Prince S, Mutava R, Vuong T, Valliyodan B, Nguyen HT.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2014-06-03",
       "year": 2014,
       "citations": 122,
@@ -2421,14 +2643,17 @@ window.SOYBEAN_DATA = {
         "background": "干旱、渍涝、盐碱及重金属等非生物胁迫严重制约大豆稳产，分子抗逆机制高度复杂，单一层面研究难以系统阐明多基因调控网络。",
         "findings": "文章系统回顾了传统与现代育种背景下多组学技术（基因组学、转录组学、蛋白质组学及新兴离子组学）在大豆抗逆研究中的应用进展，重点评述了QTL定位、GWAS、基因组选择（GS）、比较基因组学及候选基因策略在发掘抗逆基因位点与生化通路中的作用，并分析了海量异构组学数据跨层整合面临的计算与遗传解析瓶颈。",
         "significance": "为系统生物学视角下多组学联合解析大豆复杂抗逆性状及加速分子抗逆育种指明了方法路径与整合策略。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1038/ismej.2014.17",
       "title": "Taxonomical and functional microbial community selection in soybean rhizosphere",
       "cnTitle": "大豆根际微生物群落的分类学与功能选择机制",
       "authors": "Mendes LW, Kuramae EE, Navarrete AA, van Veen JA, Tsai SM.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2014-02-20",
       "year": 2014,
       "citations": 443,
@@ -2451,14 +2676,17 @@ window.SOYBEAN_DATA = {
         "background": "农业管理下大豆根际如何从本体土壤库中筛选微生物群落尚不明确，中性理论与生态位理论在解释根际群落组装中的适用性亟待验证。",
         "findings": "采用鸟枪法宏基因组测序分析本体土与大豆根际菌群发现，根际群落是本体土的子集且物种丰度符合对数正态分布，支持生态位驱动过程；根际围绕氮、铁、磷、钾代谢功能核心发生富集，细菌与功能共现网络复杂性降低，体现特定代谢通路的特化。",
         "significance": "揭示作物根际功能微生物组装规律，为调控大豆根际微生态、提高养分利用效率与绿色稳产提供理论支撑。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1371/journal.pone.0054985",
       "title": "Development and evaluation of SoySNP50K, a high-density genotyping array for soybean",
       "cnTitle": "大豆高密度基因分型芯片SoySNP50K的研发与评估",
       "authors": "Song Q, Hyten DL, Jia G, Quigley CV, Fickus EW, Nelson RL, Cregan PB.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2013-01-25",
       "year": 2013,
       "citations": 425,
@@ -2480,14 +2708,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆基因组学研究与分子育种亟需覆盖全基因组且多态性高的高通量基因分型工具，以满足大规模种质资源解析与关联定位需求。",
         "findings": "对6份栽培大豆和2份野生大豆简化基因组测序获得约4.99亿条短读段，比对参考基因组鉴定出209,903个SNP并筛选146,161个候选位点；经迭代算法优选60,800个位点设计Infinium芯片（50,701个位于常染色质区、10,000个位于异染色质区），最终52,041个SNP通过制造并获96份地方品种、96份优良品种及96份野生大豆验证。",
         "significance": "为全球大豆种质资源遗传多样性评估、连锁图谱构建、QTL定位及全基因组关联分析提供了标准化高通量分型平台。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1104/pp.112.208934",
       "title": "Low pH, aluminum, and phosphorus coordinately regulate malate exudation through GmALMT1 to improve soybean adaptation to acid soils",
       "cnTitle": "低pH、铝和磷协同调控GmALMT1介导的苹果酸分泌以增强大豆酸性土壤适应性",
       "authors": "Liang C, Piñeros MA, Tian J, Yao Z, Sun L, Liu J, Shaff J, Coluccio A, Kochian LV, Liao H.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2013-01-22",
       "year": 2013,
       "citations": 174,
@@ -2512,14 +2743,17 @@ window.SOYBEAN_DATA = {
         "background": "酸性土壤中普遍共存低pH、铝毒害和低磷胁迫且空间分布异质，大豆如何协同响应并适应这三种复合环境因子的分子机制尚不清楚。",
         "findings": "施磷可显著增强磷高效基因型HN89的耐铝性，且低pH、施磷与铝共同促进根系苹果酸分泌；从中克隆的苹果酸转运蛋白基因GmALMT1表达受低pH抑制但受铝加磷协同诱导。亚细胞定位与非洲爪蟾卵母细胞电生理分析表明，GmALMT1定位于根细胞质膜，以胞外pH依赖且不依赖铝的方式介导苹果酸外排。",
         "significance": "阐明耐铝与磷高效协同调控机制，GmALMT1可作为改良大豆酸性土壤适应性的重要基因资源。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1126/science.1228746",
       "title": "Copy number variation of multiple genes at Rhg1 mediates nematode resistance in soybean",
       "cnTitle": "Rhg1位点多基因拷贝数变异介导大豆胞囊线虫抗性",
       "authors": "Cook DE, Lee TG, Guo X, Melito S, Wang K, Bayless AM, Wang J, Hughes TJ, Willis DK, Clemente TE, Diers BW, Jiang J et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2012-10-11",
       "year": 2012,
       "citations": 470,
@@ -2542,14 +2776,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆胞囊线虫（SCN）是危害大豆生产最严重的病原物，rhg1-b等位基因在抗病育种中应用最广，但其确切抗病基因与分子机理长期悬而未决。",
         "findings": "基因沉默表明rhg1-b位点31 kb区段内编码氨基酸转运蛋白、α-SNAP蛋白和WI12创伤诱导结构域蛋白的三个基因均参与抗性；感病品种仅含1个拷贝，而抗病rhg1-b单倍型具有10个串联重复拷贝。单独过表达任一基因无效，三者共表达方可显著增强根系对SCN的抗性。",
         "significance": "发现多基因串联拷贝数变异（CNV）协同调控SCN抗性的新模式，为大豆抗线虫分子标记辅助选择与基因聚合育种奠定基础。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1073/pnas.1205431109",
       "title": "Soybean susceptibility to manufactured nanomaterials with evidence for food quality and soil fertility interruption",
       "cnTitle": "人造纳米材料对大豆生长、籽粒品质及土壤固氮肥力的潜在危害",
       "authors": "Priester JH, Ge Y, Mielke RE, Horst AM, Moritz SC, Espinosa K, Gelb J, Walker SL, Nisbet RM, An YJ, Schimel JP et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2012-08-20",
       "year": 2012,
       "citations": 245,
@@ -2572,14 +2809,17 @@ window.SOYBEAN_DATA = {
         "background": "人造纳米材料（MNM）在环境及污水处理污泥农用中的累积日益增加，但此前缺乏作物在MNM污染农田土壤中生长至成熟的系统性评估。",
         "findings": "在添加nano-CeO2和nano-ZnO的农田土壤中种植大豆至成熟发现：nano-ZnO处理下锌元素被吸收并转运分布至包括籽粒在内的可食组织；高浓度nano-CeO2处理则显著抑制大豆生长和产量，并几乎完全阻断根瘤共生固氮功能。",
         "significance": "揭示长期施用含纳米材料生物固体对大豆产量、食品安全及豆科共生固氮生态服务功能的潜在威胁，为农业环境安全监管提供警示。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1186/1471-2229-12-106",
       "title": "Genome-wide analysis of the MYB transcription factor superfamily in soybean",
       "cnTitle": "大豆MYB转录因子超家族的全基因组鉴定与系统分析",
       "authors": "Du H, Yang SS, Liang Z, Feng BR, Liu L, Huang YB, Tang YX.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2012-07-09",
       "year": 2012,
       "citations": 305,
@@ -2601,14 +2841,17 @@ window.SOYBEAN_DATA = {
         "background": "MYB超家族是植物中规模最大、功能多样的转录因子家族之一，但此前在豆科植物中尚无全基因组层面的系统解析。",
         "findings": "在大豆基因组中共鉴定出244个R2R3-MYB基因，结合拟南芥直系同源基因系统发育和共线性分析将其划分为48个亚家族；各亚家族具有高度保守的内含子/外显子结构与结构域外基序，经历过基因丢失与复制事件，且MYB DNA结合域受到强烈的负选择（纯化选择）。",
         "significance": "建立了大豆MYB基因家族的分类与进化框架，有助于快速预测并挖掘调控大豆生长发育及胁迫应答的关键转录因子。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1073/pnas.1117982109",
       "title": "Positional cloning and characterization reveal the molecular basis for soybean maturity locus E1 that regulates photoperiodic flowering",
       "cnTitle": "大豆光周期开花主效成熟期位点E1的图位克隆与分子机制解析",
       "authors": "Xia Z, Watanabe S, Yamada T, Tsubokura Y, Nakashima H, Zhai H, Anai T, Sato S, Yamazaki T, Lü S, Wu H, Tabata S et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2012-05-22",
       "year": 2012,
       "citations": 357,
@@ -2635,14 +2878,17 @@ window.SOYBEAN_DATA = {
         "background": "开花期决定大豆生态适应性与产量潜力，E1位点对大豆光周期开花与成熟期具有最大遗传效应，但其分子本质长期未知。",
         "findings": "将E1精细定位至17.4 kb区间并鉴定出无内含子编码基因E1，其蛋白含双分核定位信号及远缘B3结构域；隐性突变体核定位信号非同义替换或EMS/自然无义/缺失突变均导致早花。E1在短日照下受抑制、长日照下呈双峰昼夜节律表达，过表达显著延迟开花，且其转录水平与GmFT2a和GmFT5a呈负相关。",
         "significance": "破解大豆最核心光周期开花调控基因E1的分子机制，为培育适应不同纬度光温条件的大豆品种提供核心靶点。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1093/dnares/dsr040",
       "title": "Identification of cis-acting promoter elements in cold- and dehydration-induced transcriptional pathways in Arabidopsis, rice, and soybean",
       "cnTitle": "拟南芥、水稻与大豆冷害及脱水诱导转录通路中顺式作用启动子元件的比较鉴定",
       "authors": "Maruyama K, Todaka D, Mizoi J, Yoshida T, Kidokoro S, Matsukura S, Takasaki H, Sakurai T, Yamamoto YY, Yoshiwara K et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2011-12-19",
       "year": 2011,
       "citations": 205,
@@ -2664,14 +2910,17 @@ window.SOYBEAN_DATA = {
         "background": "冷害和干旱脱水严重制约作物生产，拟南芥的顺式作用元件已有深入研究，但大豆与水稻中相关启动子元件的保守性与分化特征尚待阐明。",
         "findings": "通过三种植物微阵列芯片比较发现，冷和脱水胁迫下上调（如dehydrin/LEA）与下调（如光合作用相关）基因谱总体相似；遍历全部4096种六聚体启动子序列证实，脱落酸响应元件（ABRE）核心序列在三个物种脱水诱导基因启动子中最为保守，表明ABRE依赖通路在双子叶与单子叶间高度保守。",
         "significance": "明确大豆与模式植物在脱水及冷胁迫转录调控上的共性与差异，为逆境诱导型启动子设计及抗旱耐寒分子改良提供参考。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1111/j.1365-313x.2011.04687.x",
       "title": "Soybean NAC transcription factors promote abiotic stress tolerance and lateral root formation in transgenic plants",
       "cnTitle": "大豆NAC转录因子增强转基因植物的非生物胁迫耐受性并促进侧根发育",
       "authors": "Hao YJ, Wei W, Song QX, Chen HW, Zhang YQ, Wang F, Zou HF, Lei G, Tian AG, Zhang WK, Ma B, Zhang JS, Chen SY.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2011-07-26",
       "year": 2011,
       "citations": 335,
@@ -2699,14 +2948,17 @@ window.SOYBEAN_DATA = {
         "background": "NAC转录因子在植物生长发育与逆境应答中起关键作用，但大豆NAC成员在抗逆与根系发育调控中的具体功能仍有待揭示。",
         "findings": "GmNAC11和GmNAC20在根和子叶中高表达且定位于细胞核，均可结合CGT[G/A]核心序列；GmNAC11起转录激活作用，过表达仅提高耐盐性，可能调控DREB1A等基因。GmNAC20整体呈弱抑制活性（C端具激活活性），过表达可同时激活DREB/CBF-COR通路及改变生长素信号基因，增强耐盐、耐冻性并促进侧根发生，并在大豆转基因毛状根中得到验证。",
         "significance": "揭示GmNAC11和GmNAC20在逆境耐受与根系构型改良中的调控功能，为培育耐逆且具优良根系的大豆品种提供基因资源。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1093/dnares/dsr015",
       "title": "Genome-wide survey and expression analysis of the plant-specific NAC transcription factor family in soybean during development and dehydration stress",
       "cnTitle": "大豆植物特有NAC转录因子家族的全基因组鉴定及发育与脱水胁迫表达分析",
       "authors": "Le DT, Nishiyama R, Watanabe Y, Mochida K, Yamaguchi-Shinozaki K, Shinozaki K, Tran LS.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2011-06-18",
       "year": 2011,
       "citations": 287,
@@ -2733,14 +2985,17 @@ window.SOYBEAN_DATA = {
         "background": "植物特有NAC转录因子广泛调控发育、衰老及环境胁迫响应，但在全基因组尺度上对大豆GmNAC家族成员及其干旱响应谱的系统挖掘仍属空白。",
         "findings": "在全基因组鉴定出152个全长GmNAC基因（含11个膜结合成员），结合Affymetrix芯片和Illumina转录组绘制了组织表达谱；系统发育预测出58个潜在胁迫相关成员，qRT-PCR验证发现25个成员受脱水诱导、6个受抑制（变化>=2倍），其中与SNAC1/ONAC2同源的GmNAC085在地上部和根中分别上调390倍和20倍。",
         "significance": "提供完整的大豆GmNAC家族基因目录与干旱响应表达图谱，高效锁定GmNAC085等抗旱基因工程靶标。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1534/genetics.110.125062",
       "title": "A map-based cloning strategy employing a residual heterozygous line reveals that the GIGANTEA gene is involved in soybean maturity and flowering",
       "cnTitle": "利用残余杂合系图位克隆揭示GIGANTEA同源基因GmGIa调控大豆成熟期与开花期",
       "authors": "Watanabe S, Xia Z, Hideshima R, Tsubokura Y, Sato S, Yamanaka N, Takahashi R, Anai T, Tabata S, Kitamura K, Harada K.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2011-03-15",
       "year": 2011,
       "citations": 322,
@@ -2766,14 +3021,17 @@ window.SOYBEAN_DATA = {
         "background": "开花标志着营养生长向生殖生长的转变，经典成熟期位点E2（对应QTL FT2）对大豆熟期调控作用显著，但其分子身份尚待明确。",
         "findings": "利用重组自交系衍生残余杂合系（RHL）将FT2/E2精细定位至GmGIa（Glyma10g36600）；早熟等位基因e2在第10外显子存在提前终止密码子，另一独立提前终止突变体亦表现早花。e2/e2基因型显著提高成花素基因GmFT2a表达从而早花，且E2对花期的效应在日本36°N至43°N不同纬度环境下表现一致。",
         "significance": "阐明E2位点的分子遗传基础，揭示GmGIa自然无义突变在大豆高纬度早熟适应及广适性育种中的重要作用。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1186/1471-2229-11-5",
       "title": "Identification of miRNAs and their target genes in developing soybean seeds by deep sequencing",
       "cnTitle": "基于深度测序的大豆发育中种子miRNA及其靶基因全基因组鉴定",
       "authors": "Song QX, Liu YF, Hu XY, Zhang WK, Ma B, Chen SY, Zhang JS.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2011-01-10",
       "year": 2011,
       "citations": 233,
@@ -2794,14 +3052,17 @@ window.SOYBEAN_DATA = {
         "background": "MicroRNA在植物转录及转录后水平精密调控基因表达，但此前大豆中已鉴定的miRNA数量有限，且缺乏全基因组水平的靶基因直接验证。",
         "findings": "对发育中的大豆种子进行小RNA深度测序和降解组测序，鉴定出26个新miRNA并经茎环RT-PCR验证，同时发现38个已知及8个新miRNA的星号链（miRNA*）；降解组测序共鉴定145个已知miRNA靶基因和25个新miRNA靶基因，GO富集指向种子发育功能，并发现新miRNA Soy_25靶向AtSGS3同源基因以介导反馈调控。",
         "significance": "系统拓展大豆种子发育相关的非编码RNA及其调控靶标资源，为从转录后调控层面改良籽粒发育与品质提供线索。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1038/ng.715",
       "title": "Resequencing of 31 wild and cultivated soybean genomes identifies patterns of genetic diversity and selection",
       "cnTitle": "31份野生与栽培大豆基因组重测序揭示遗传多样性与驯化选择模式",
       "authors": "Lam HM, Xu X, Liu X, Chen W, Yang G, Wong FL, Li MW, He W, Qin N, Wang B, Li J, Jian M, Wang J, Shao G, Wang J et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2010-11-14",
       "year": 2010,
       "citations": 713,
@@ -2823,14 +3084,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆由野生大豆驯化而来，全面认识野生与栽培大豆全基因组范围的遗传变异格局及连锁不平衡特征对种质资源利用至关重要。",
         "findings": "对17份野生和14份栽培大豆进行约5×深度（覆盖度>90%）重测序，发现野生大豆具有显著更高的等位基因多样性；大豆基因组呈现高水平连锁不平衡，精细绘制了LD区块分布图谱，并筛选出一套包含205,614个标签SNP（tag SNPs）的标记集。",
         "significance": "表明大豆更适合开展分子标记辅助育种及全基因组关联分析，同时凸显利用野生大豆优异等位基因拓宽栽培种遗传基础的紧迫性。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1021/es903891g",
       "title": "Evidence of the differential biotransformation and genotoxicity of ZnO and CeO2 nanoparticles on soybean (Glycine max) plants",
       "cnTitle": "氧化锌与氧化铈纳米颗粒在大豆体内的差异生物转化及遗传毒性证据",
       "authors": "López-Moreno ML, de la Rosa G, Hernández-Viezcas JA, Castillo-Michel H, Botez CE, Peralta-Videa JR, Gardea-Torresdey JL.",
-      "journal": "学术期刊",
+      "journal": "Environ Sci Technol",
       "pubDate": "2010-10-01",
       "year": 2010,
       "citations": 262,
@@ -2852,14 +3116,17 @@ window.SOYBEAN_DATA = {
         "background": "纳米颗粒（NPs）在生态环境中的暴露日益增加，但可食陆生植物对人造纳米颗粒的吸收、体内生物转化及其潜在遗传毒性此前缺乏直接证据。",
         "findings": "ZnO与CeO2纳米颗粒虽不影响大豆种子萌发，但对幼苗生长和元素吸收产生差异影响；同步辐射X射线吸收光谱显示根系中存在完整CeO2纳米颗粒而未检测到ZnO纳米颗粒（发生转化）。RAPD分子标记检测到2000和4000 mg/L CeO2 NPs处理分别诱导产生4条和3条新DNA条带。",
         "significance": "首次在食用作物中证实纳米颗粒可引起体内差异转化和DNA损伤，为评估纳米农业应用与农田污染的食品安全风险提供依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1104/pp.110.160796",
       "title": "Two coordinately regulated homologs of FLOWERING LOCUS T are involved in the control of photoperiodic flowering in soybean",
       "cnTitle": "大豆两个协同调控的FLOWERING LOCUS T同源基因GmFT2a和GmFT5a参与光周期开花控制",
       "authors": "Kong F, Liu B, Xia Z, Sato S, Kim BM, Watanabe S, Yamada T, Tabata S, Kanazawa A, Harada K, Abe J.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2010-09-23",
       "year": 2010,
       "citations": 292,
@@ -2883,14 +3150,17 @@ window.SOYBEAN_DATA = {
         "background": "成花素基因FT是植物开花调控的关键整合子，但古多倍体大豆中FT基因家族成员分化及光周期响应机制尚不明晰。",
         "findings": "在大豆中鉴定出成对分布在5组同源染色体上的10个FT同源基因；GmFT2a和GmFT5a在诱导开花的短日照条件下显著上调并在黎明后4小时达峰值，在长日照下受抑制（仅GmFT5a在发育后期积累）。拟南芥异源表达及大豆PHYA双突变体分析证实二者具促花功能且受PHYA光周期路径调控，GmFT5a还受非光周期途径调节。",
         "significance": "明确大豆关键成花素基因GmFT2a与GmFT5a的功能分工与光周期调控网络，为调节大豆花期与生态广适性育种提供核心靶标。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1186/1471-2229-10-160",
       "title": "RNA-Seq Atlas of Glycine max: a guide to the soybean transcriptome",
       "cnTitle": "大豆RNA-Seq转录组图谱：大豆基因表达调控全景指南",
       "authors": "Severin AJ, Woody JL, Bolon YT, Joseph B, Diers BW, Farmer AD, Muehlbauer GJ, Nelson RT, Grant D, Specht JE et al.",
-      "journal": "学术期刊",
+      "journal": "BMC Plant Biol",
       "pubDate": "2010-08-05",
       "year": 2010,
       "citations": 492,
@@ -2913,14 +3183,17 @@ window.SOYBEAN_DATA = {
         "background": "高通量测序技术可跨越六个数量级动态检测转录本表达，大豆亟需覆盖多组织、多发育阶段的高精度转录组图谱以辅助未知基因功能注释。",
         "findings": "测序构建了14种大豆组织的RNA-Seq图谱，聚类分析显示转录谱分为地上部、地下部和种子三大分支；发现基因长度与表达量相关，并揭示种子发育与根瘤组织中存在大量高表达及豆科特异基因。从2,000余个种子偏好表达基因中进一步筛选出177个以上参与籽粒灌浆过程的关键功能基因，同时修正了现有基因组注释模型。",
         "significance": "为大豆功能基因组学研究提供了高质量的参考表达谱数据库，助力精准挖掘籽粒灌浆与共生固氮关键基因。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "2区",
+      "impactFactor": 4.3
     },
     {
       "id": "10.1021/es1011115",
       "title": "Uptake of pharmaceutical and personal care products by soybean plants from soils applied with biosolids and irrigated with contaminated water",
       "cnTitle": "污泥施用与再生水灌溉条件下大豆对药物及个人护理品的吸收与转运",
       "authors": "Wu C, Spongberg AL, Witter JD, Fang M, Czajkowski KP.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2010-08-01",
       "year": 2010,
       "citations": 250,
@@ -2942,14 +3215,17 @@ window.SOYBEAN_DATA = {
         "background": "污水处理厂污泥农用和再生水灌溉可将残留药物及个人护理品（PPCPs）带入农田土壤，可能通过作物吸收进入食物链。",
         "findings": "模拟污泥施用和污水灌溉处理并测定60天与110天大豆各组织含量发现，卡马西平、三氯生和三氯卡班易在根系富集并向上转运至茎叶及豆粒中，而苯海拉明和氟西汀吸收转运有限；污泥施用因总负荷高导致植株浓度更高，但灌溉水引入的化合物生物有效性更高、更易被吸收转运，且土壤降解是污泥中化合物消减的主因。",
         "significance": "揭示不同农业回用模式下PPCPs向大豆可食籽粒迁移的差异规律，为再生水灌溉与污泥农用的农业环境安全管理提供依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1111/j.1365-313x.2010.04222.x",
       "title": "An integrated transcriptome atlas of the crop model Glycine max, and its use in comparative analyses in plants",
       "cnTitle": "作物模式植物大豆综合转录组图谱构建及植物比较分析应用",
       "authors": "Libault M, Farmer A, Joshi T, Takahashi K, Langley RJ, Franklin LD, He J, Xu D, May G, Stacey G.",
-      "journal": "学术期刊",
+      "journal": "Plant J",
       "pubDate": "2010-04-07",
       "year": 2010,
       "citations": 282,
@@ -2972,14 +3248,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆参考基因组刚完成测序并预测了69,145个潜在基因（其中46,430个高可信度），亟需全基因组转录组数据验证基因模型并解析组织表达分化。",
         "findings": "对14种条件/组织进行Solexa RNA测序并建立在线浏览器数据库，实验证实55,616个注释基因表达转录，同时指出13,529个注释基因可能为假基因并发现1,736个新转录序列；根系与地上器官表达谱差异显著，而花与叶器官存在共性，结合大规模qRT-PCR刻画了结瘤相关基因与转录因子表达谱。",
         "significance": "极大完善大豆基因组注释精度，为解析结瘤固氮调控及跨物种植物比较转录组分析提供重要公共数据平台。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 6.2
     },
     {
       "id": "10.1104/pp.109.150607",
       "title": "The soybean stem growth habit gene Dt1 is an ortholog of Arabidopsis TERMINAL FLOWER1",
       "cnTitle": "大豆茎生长习性基因Dt1是拟南芥TERMINAL FLOWER1的直系同源基因",
       "authors": "Liu B, Watanabe S, Uchiyama T, Kong F, Kanazawa A, Xia Z, Nagamatsu A, Arai M, Yamada T, Kitamura K, Masuta C et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2010-03-10",
       "year": 2010,
       "citations": 240,
@@ -3005,14 +3284,17 @@ window.SOYBEAN_DATA = {
         "background": "茎生长习性（无限与有限结荚）决定大豆株高、节数及生态适应性，经典遗传已知隐性dt1控制有限结荚，但其克隆与作用机理尚未明确。",
         "findings": "从大豆中分离两个豌豆TFL1a同源基因GmTFL1a和GmTFL1b，定位分析锁定GmTFL1b为Dt1候选基因；GmTFL1b在根和茎尖分生组织（SAM）表达，而GmTFL1a主要在未成熟种子表达。有限结荚株系在营养生长早期后SAM中GmTFL1b转录骤降；转基因互补恢复无限结荚习性且VIGS沉默验证了其功能。",
         "significance": "阐明大豆株型核心驯化基因Dt1的分子本质，为通过调控无限/有限结荚习性实现大豆高产株型设计与机械化宜机收育种提供关键基因。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1038/nature08670",
       "title": "Genome sequence of the palaeopolyploid soybean",
       "cnTitle": "古多倍体大豆的全基因组序列图谱",
       "authors": "Schmutz J, Cannon SB, Schlueter J, Ma J, Mitros T, Nelson W, Hyten DL, Song Q, Thelen JJ, Cheng J, Xu D, Hellsten U et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2010-01-01",
       "year": 2010,
       "citations": 3117,
@@ -3035,14 +3317,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆是全球最重要的植物蛋白与油脂作物且具共生固氮能力，但因其古多倍体特性导致基因组结构复杂，此前一直缺乏高质量参考基因组。",
         "findings": "采用全基因组鸟枪法结合物理图谱和高密度遗传图谱组装出1.1 Gb染色体级草图，预测46,430个蛋白编码基因；约78%的基因集中分布于仅占基因组不到一半但涵盖几乎全部遗传重组的染色体末端。进化分析表明大豆在约59 Ma和13 Ma经历两次基因组加倍，致使近75%的基因呈多拷贝状态并伴随基因分化、丢失与重排。",
         "significance": "里程碑式地提供大豆参考基因组基石，极大加速大豆重要农艺性状基因挖掘、基因组选择及分子设计育种进程。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1093/nar/gkp798",
       "title": "SoyBase, the USDA-ARS soybean genetics and genomics database",
       "cnTitle": "SoyBase：美国农业部农业研究局（USDA-ARS）大豆遗传与基因组数据库",
       "authors": "Grant D, Nelson RT, Cannon SB, Shoemaker RC.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2009-12-14",
       "year": 2009,
       "citations": 444,
@@ -3064,14 +3349,17 @@ window.SOYBEAN_DATA = {
         "background": "随着大豆基因组测序完成及海量遗传图谱与QTL定位数据积累，全球大豆研究人员迫切需要一个整合多维数据与标准化表型词汇的专业平台。",
         "findings": "SoyBase全面汇集并专业校订了大豆遗传、物理及基因组序列图谱，整合了涵盖18年研究、超过90种独特性状的QTL位点与质量性状数据；内置Williams 82完整基因组注释及数据挖掘工具，实现遗传图谱符号、基因名与表型性状的深度互联，并将大豆发育与性状受控词汇链接至通用植物本体（Plant Ontologies）。",
         "significance": "构建了全球最权威的大豆基因型-表型数据整合基础设施，显著提升大豆比较基因组解析与分子育种标记检索效率。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1104/pp.109.148379",
       "title": "Complete transcriptome of the soybean root hair cell, a single-cell model, and its alteration in response to Bradyrhizobium japonicum infection",
       "cnTitle": "单细胞模型大豆根毛细胞全转录组及其响应慢生根瘤菌侵染的动态变化",
       "authors": "Libault M, Farmer A, Brechenmacher L, Drnevich J, Langley RJ, Bilgin DD, Radwan O, Neece DJ, Clough SJ, May GD et al.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2009-11-20",
       "year": 2009,
       "citations": 223,
@@ -3094,14 +3382,17 @@ window.SOYBEAN_DATA = {
         "background": "豆科植物与根瘤菌共生结瘤始于根瘤菌对根毛细胞的侵染，此前功能鉴定的结瘤基因不足20个，单一细胞水平的侵染早期转录调控网络仍待阐明。",
         "findings": "综合利用基因芯片、Illumina测序及qRT-PCR技术对比接种慢生根瘤菌与对照的大豆根毛细胞转录组，共鉴定出1,973个高度显著的差异表达基因，涵盖NFR5和NIN等已知侵染基因的直系同源物，并用qRT-PCR验证了其中60个基因；分析同时发现部分同源及串联重复基因在侵染响应中发生迅速的表达分化。",
         "significance": "克服多细胞组织稀释效应，建立单细胞尺度解析豆科共生固氮早期侵染机制的范式，提供大量候选结瘤调控基因。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1093/jxb/erp214",
       "title": "Overexpression of the soybean GmERF3 gene, an AP2/ERF type transcription factor for increased tolerances to salt, drought, and diseases in transgenic tobacco",
       "cnTitle": "过表达大豆AP2/ERF型转录因子GmERF3提高转基因烟草耐盐、抗旱及抗病能力",
       "authors": "Zhang G, Chen M, Li L, Xu Z, Chen X, Guo J, Ma Y.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2009-07-14",
       "year": 2009,
       "citations": 340,
@@ -3126,14 +3417,17 @@ window.SOYBEAN_DATA = {
         "background": "AP2/ERF转录因子在协调植物生物与非生物胁迫应答中起重要枢纽作用，挖掘能同时赋予大豆多重抗性的核心调控基因具有重要育种价值。",
         "findings": "克隆的GmERF3含58个氨基酸的AP2/ERF结构域、两个核定位信号及N端保守[MCGGAI(I/L)]基序，受高盐、干旱、ABA、SA、JA、乙烯及SMV诱导而不响应低温；其定位于细胞核并结合GCC盒与DRE/CRT顺式元件，具转录激活活性。在烟草中过表达可激活PR基因表达、提高游离脯氨酸与可溶性糖含量，进而增强对青枯菌、链格孢菌、TMV及盐旱胁迫的抗性。",
         "significance": "证实GmERF3是兼具抗病与抗逆协同调控潜力的转录因子，为创制兼抗生物与非生物胁迫的大豆新种质提供基因靶点。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1093/pcp/pcp082",
       "title": "Physiological and molecular approaches to improve drought resistance in soybean",
       "cnTitle": "提高大豆抗旱性的生理与分子育种途径综述",
       "authors": "Manavalan LP, Guttikonda SK, Tran LS, Nguyen HT.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2009-06-22",
       "year": 2009,
       "citations": 227,
@@ -3156,14 +3450,17 @@ window.SOYBEAN_DATA = {
         "background": "干旱胁迫严重制约大豆稳产高产，传统多点产量稳定性直接选择耗时费力且遗传力低，而利用次级性状（尤其是根系性状）间接选择受限于重复性与表型鉴定难题。",
         "findings": "综述全面整合了大豆抗旱生理机制、分子标记育种与功能基因组学最新进展，指出随着大豆全基因组序列、物理图谱及基因组学工具的日益完善，将抗旱生理性状剖析与分子标记辅助育种及转基因工程相结合，能够突破传统育种瓶颈，目前多条抗旱候选基因转化大豆株系已在研发推进中。",
         "significance": "为制定整合生理表型鉴定、基因组工具与基因工程的现代大豆抗旱育种策略提供了系统理论框架。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1104/pp.109.137737",
       "title": "Analysis of acyl fluxes through multiple pathways of triacylglycerol synthesis in developing soybean embryos",
       "cnTitle": "发育中大豆胚多条三酰甘油合成途径的酰基通量定量分析",
       "authors": "Bates PD, Durrett TP, Ohlrogge JB, Pollard M.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2009-03-27",
       "year": 2009,
       "citations": 259,
@@ -3186,14 +3483,17 @@ window.SOYBEAN_DATA = {
         "background": "油料种子中三酰甘油（TAG）合成生化反应已基本清楚，但涉及质体外磷脂酰胆碱（PC）酰基编辑及PC-DAG互变的酰基链与甘油骨架代谢通量仍缺乏定量认识。",
         "findings": "利用[14C]乙酸和[14C]甘油快速标记模拟体内生长的完整大豆胚，分析PC、1,2-sn-甘油二酯（DAG）和TAG的初始标记动力学及位置分布；发现近60%的新生脂肪酸（主要为油酸）首先经PC酰基编辑（主要在sn-2位点）进入甘油脂，该通量比经3-磷酸甘油酰化进入DAG sn-1/sn-2位点的通量高3倍以上，且PC酰基编辑总通量达脂肪酸从头合成通量的1.5至5倍。",
         "significance": "阐明回收酰基在甘油三酯从头合成中的主导供体作用，为高油高油酸大豆籽粒油脂代谢工程精准调控指明关键限速通量。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1105/tpc.107.056093",
       "title": "RXLR-mediated entry of Phytophthora sojae effector Avr1b into soybean cells does not require pathogen-encoded machinery",
       "cnTitle": "大豆疫霉效应蛋白Avr1b经RXLR基序进入大豆细胞不依赖病原菌编码的转运机制",
       "authors": "Dou D, Kale SD, Wang X, Jiang RH, Bruce NA, Arredondo FD, Zhang X, Tyler BM.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2008-07-11",
       "year": 2008,
       "citations": 318,
@@ -3216,14 +3516,17 @@ window.SOYBEAN_DATA = {
         "background": "卵菌和真菌效应蛋白需进入植物宿主细胞并与抗病基因产物互作，但其跨膜进入宿主细胞是否依赖病原菌自身编码的专用转运装置尚不明确。",
         "findings": "基因枪轰击与GFP融合实验表明，大豆疫霉Avr1b蛋白的RXLR和dEER基序及其邻近序列足以在缺乏病原菌时介导蛋白自主进入大豆根细胞；该基序可被人类疟原虫效应蛋白的类似靶向信号替代，且关键氨基酸要求高度相似。",
         "significance": "证实大豆疫霉基因组中超过370个含RXLR-dEER基序的蛋白均为潜在效应蛋白，为系统解析大豆疫霉致病机制及发掘抗疫霉病靶点奠定基础。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1111/j.1467-7652.2008.00336.x",
       "title": "Soybean WRKY-type transcription factor genes, GmWRKY13, GmWRKY21, and GmWRKY54, confer differential tolerance to abiotic stresses in transgenic Arabidopsis plants",
       "cnTitle": "大豆WRKY转录因子基因GmWRKY13、GmWRKY21和GmWRKY54在转基因拟南芥中赋予差异化的非生物胁迫耐受性",
       "authors": "Zhou QY, Tian AG, Zou HF, Xie ZM, Lei G, Huang J, Wang CM, Wang HW, Zhang JS, Chen SY.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2008-03-31",
       "year": 2008,
       "citations": 410,
@@ -3253,14 +3556,17 @@ window.SOYBEAN_DATA = {
         "background": "WRKY转录因子广泛参与植物防御与发育调控，但大豆GmWRKY基因家族在非生物胁迫响应中的具体功能及调控差异尚不清楚。",
         "findings": "鉴定出64个GmWRKY基因并阐明其W-box结合差异；在拟南芥中，GmWRKY21增强耐冷性，GmWRKY54或经DREB2A和STZ/Zat10提升耐盐抗旱性，GmWRKY13则降低ABA敏感性、提高渗透与盐敏感并增加侧根。",
         "significance": "明确了不同大豆WRKY转录因子在非生物胁迫与根系发育中的功能分化，为精准筛选和利用GmWRKY基因改良大豆抗逆性提供理论依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1111/j.1399-3054.2008.01073.x",
       "title": "Potassium influences on yield and quality production for maize, wheat, soybean and cotton",
       "cnTitle": "钾素对玉米、小麦、大豆和棉花产量及品质形成的影响",
       "authors": "Pettigrew WT.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2008-03-05",
       "year": 2008,
       "citations": 228,
@@ -3283,14 +3589,17 @@ window.SOYBEAN_DATA = {
         "background": "钾素是决定作物产量和品质的核心营养元素之一，阐明缺钾影响大豆等主要大田作物生理过程与产量的机制对科学施肥和高效育种至关重要。",
         "findings": "研究表明钾直接调控水分关系、光合作用、同化物转运及酶活性；缺钾不仅减少叶片数量和单叶面积，还降低单位叶面积光合速率，从而削减可供生长的光合同化物总量，并阻碍同化物向发育中籽粒或果实的转运。",
         "significance": "为通过优化钾肥供应及开展钾高效利用遗传改良来提升大豆等主要作物的产量与品质提供了生理学指导与育种方向。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1038/nbt1322",
       "title": "Embryo-specific silencing of a transporter reduces phytic acid content of maize and soybean seeds",
       "cnTitle": "胚特异性沉默转运蛋白基因可降低玉米和大豆籽粒的植酸含量",
       "authors": "Shi J, Wang H, Schellin K, Li B, Faller M, Stoop JM, Meeley RB, Ertl DS, Ranch JP, Glassman K.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2007-08-05",
       "year": 2007,
       "citations": 181,
@@ -3313,14 +3622,17 @@ window.SOYBEAN_DATA = {
         "background": "谷物和油料作物籽粒中的植酸难以被单胃动物消化并造成环境磷污染，而传统低植酸突变体常伴随萌发率下降等不良农艺性状，制约育种应用。",
         "findings": "研究证实玉米lpa1基因编码一种在胚中高表达的MRP型ABC转运蛋白；利用胚特异性RNA沉默抑制该基因表达，获得了正常萌发、种子干重无显著下降的低植酸高无机磷玉米；在大豆中沉默同源MRP基因同样获得了低植酸籽粒。",
         "significance": "该显性转基因策略克服了隐性低植酸突变体的农艺缺陷，为直接改良大豆磷营养利用效率、减少饲料磷排泄污染提供了跨作物通用技术路径。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1038/nprot.2007.141",
       "title": "Agrobacterium rhizogenes-mediated transformation of soybean to study root biology",
       "cnTitle": "发根农杆菌介导的大豆转化技术方案及其在根系生物学研究中的应用",
       "authors": "Kereszt A, Li D, Indrasumunar A, Nguyen CD, Nontachaiyapoom S, Kinkema M, Gresshoff PM.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2007-01-01",
       "year": 2007,
       "citations": 408,
@@ -3342,14 +3654,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆根系生物学和共生固氮等研究急需快速验证基因功能的技术，但常规大豆稳定遗传转化周期长、效率低，难以满足高通量根部基因功能解析需求。",
         "findings": "该技术方案以展叶期大豆幼苗的子叶节或下胚轴为外植体，接种携带目的基因的发根农杆菌并在高湿条件下诱导毛状根；待转基因毛状根能够支撑地上部生长后切除主根，可在实验启动1个月内使几乎100%的接种植株形成转基因毛状根。",
         "significance": "为大豆根系发育、根瘤共生及根际抗逆基因的快速功能鉴定提供了标准、高效且操作简便的实验平台，显著缩短研究周期。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1073/pnas.0604379103",
       "title": "Impacts of genetic bottlenecks on soybean genome diversity",
       "cnTitle": "遗传瓶颈对大豆基因组多样性的影响",
       "authors": "Hyten DL, Song Q, Zhu Y, Choi IY, Nelson RL, Costa JM, Specht JE, Shoemaker RC, Cregan PB.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2006-10-26",
       "year": 2006,
       "citations": 477,
@@ -3371,14 +3686,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆经历了亚洲驯化、少量农家种引入北美及近75年现代选择育种三次人类介导的遗传瓶颈，但其对基因组序列多样性和等位基因频率的具体影响尚需量化解析。",
         "findings": "测序102个基因的111个片段发现，现代品种保留亚洲农家种72%的序列多样性却丢失79%罕见等位基因；模拟表明引种阶段损失主因是引种数量少而非人工选择；驯化瓶颈最强，使野生种多样性减半、81%罕见等位基因丢失。",
         "significance": "阐明了大豆驯化与育种过程中的遗传侵蚀规律，为利用野生大豆和亚洲农家种资源拓宽现代栽培大豆遗传基础提供群体遗传学依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1111/j.1365-313x.2006.02874.x",
       "title": "Endogenous isoflavones are essential for the establishment of symbiosis between soybean and Bradyrhizobium japonicum",
       "cnTitle": "内源异黄酮是建立大豆与慢生型大豆根瘤菌共生关系的必需物质",
       "authors": "Subramanian S, Stacey G, Yu O.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2006-10-01",
       "year": 2006,
       "citations": 186,
@@ -3401,14 +3719,17 @@ window.SOYBEAN_DATA = {
         "background": "豆科植物异黄酮/类黄酮一直被认为参与根瘤菌结瘤过程，但其在体内是否绝对必需以及主要通过诱导根瘤菌nod基因还是调节根内生长素发挥作用仍缺乏直接遗传学证据。",
         "findings": "根瘤菌可特异性诱导IFS表达；RNAi沉默IFS导致大豆毛状根结瘤严重受阻，且外源补充大豆苷元或染料木素均不能恢复；沉默查尔酮还原酶虽使大豆苷元骤降但提高染料木素含量，结瘤正常，支持异黄酮内源调控生长素运输的作用。",
         "significance": "首次提供了内源异黄酮是大豆共生结瘤必需物质的直接遗传证据，为通过代谢调控改良大豆生物固氮效率提供了分子靶标。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1890/1051-0761(2006)016[1619:petcos]2.0.co;2",
       "title": "Predators exert top-down control of soybean aphid across a gradient of agricultural management systems",
       "cnTitle": "不同农业管理制度下天敌对大豆蚜发挥自上而下的种群控制作用",
       "authors": "Costamagna AC, Landis DA.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2006-08-01",
       "year": 2006,
       "citations": 185,
@@ -3430,14 +3751,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆蚜入侵北美后，明确农艺管理（耕作与肥力投入）引起的自下而上调控与天敌捕食产生的自上而下调控在抑制其暴发中的相对作用，对生态控害至关重要。",
         "findings": "在常规高投入、免耕高投入和零化学品投入三种体系中，排除天敌调控的试验显示农艺管理未产生自下而上的蚜虫抑制；相反，异色瓢虫、七星瓢虫、小花蝽及食蚜蝇幼虫等丰富天敌在所有体系中均显著遏制了大豆蚜定殖和种群增长。",
         "significance": "证明保护和利用自然天敌是不同耕作模式下持续防控大豆蚜害的核心机制，为减少化学农药依赖的大豆害虫综合治理提供生态学依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1104/pp.105.065565",
       "title": "Effects of water stress on respiration in soybean leaves",
       "cnTitle": "水分胁迫对大豆叶片呼吸作用的影响",
       "authors": "Ribas-Carbo M, Taylor NL, Giles L, Busquets S, Finnegan PM, Day DA, Lambers H, Medrano H, Berry JA, Flexas J.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2005-08-26",
       "year": 2005,
       "citations": 128,
@@ -3459,14 +3783,17 @@ window.SOYBEAN_DATA = {
         "background": "干旱引发的水分胁迫严重抑制植物光合作用，但其如何影响大豆叶片呼吸作用及线粒体细胞色素途径与交替呼吸途径间的电子分配尚需体内精确测定。",
         "findings": "氧同位素分馏测定表明，轻、重度水分胁迫分别使大豆净光合降低40%和70%，但总呼吸耗氧量（V(t)）不变；重度胁迫下交替途径电子分配由10%-12%升至近40%，ATP合成速率降32%，且交替氧化酶蛋白量未变，提示存在转录后生化调控。",
         "significance": "揭示了大豆叶片在重度干旱下维持呼吸稳态并动态重分配线粒体电子流的生理生化机制，为大豆耐旱代谢调控研究提供参考。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1104/pp.104.056614",
       "title": "A systematic proteomic study of seed filling in soybean. Establishment of high-resolution two-dimensional reference maps, expression profiles, and an interactive proteome database",
       "cnTitle": "大豆籽粒灌浆期系统蛋白质组学研究：高分辨率二维参考图谱、表达谱及交互式数据库构建",
       "authors": "Hajduch M, Ganapathy A, Stein JW, Thelen JJ.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2005-04-01",
       "year": 2005,
       "citations": 235,
@@ -3489,14 +3816,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆籽粒灌浆期是决定种子蛋白质、油脂和储藏物质积累的关键发育阶段，但此前缺乏覆盖灌浆全过程的高分辨率参考蛋白图谱及动态表达信息。",
         "findings": "通过对花后2至6周籽粒开展双向电泳和质谱分析，构建了含679个蛋白点的参考图谱与表达谱，鉴定出代表216个非冗余蛋白的422个蛋白并归为14个功能类；灌浆期整体呈现代谢类蛋白减少、蛋白定位与贮藏类蛋白增加的规律。",
         "significance": "建立的大豆灌浆期蛋白质组参考图谱和交互式数据库，为解析大豆种子发育生理及籽粒蛋白与品质形成分子机制提供了重要数据资源。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1111/j.1365-313x.2005.02346.x",
       "title": "Senescence-associated vacuoles with intense proteolytic activity develop in leaves of Arabidopsis and soybean",
       "cnTitle": "拟南芥和大豆叶片中发育形成具有强烈蛋白水解活性的衰老相关液泡",
       "authors": "Otegui MS, Noh YS, Martínez DE, Vila Petroff MG, Staehelin LA, Amasino RM, Guiamet JJ.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2005-03-01",
       "year": 2005,
       "citations": 233,
@@ -3519,14 +3849,17 @@ window.SOYBEAN_DATA = {
         "background": "植物叶片衰老伴随大量细胞蛋白降解和氮素再动员，但叶片衰老过程中具有强蛋白水解活性的亚细胞区室结构及衰老特异性蛋白酶SAG12的定位尚不明确。",
         "findings": "利用荧光标记与高压冷冻样品分析发现，拟南芥和大豆衰老叶片叶肉及保卫细胞外周形成强酸性的衰老相关液泡（SAVs）；SAVs液泡膜缺乏gamma-TIP且富集半胱氨酸蛋白酶SAG12，而sag12突变体仍能形成SAVs。",
         "significance": "揭示了大豆等植物叶片衰老过程中独立于中央液泡的专职蛋白降解细胞器（SAVs），加深了对作物叶片衰老与氮素再利用调控的认识。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1111/j.1462-2920.2004.00658.x",
       "title": "Isolation and characterization of soybean-associated bacteria and their potential for plant growth promotion",
       "cnTitle": "大豆伴生细菌的分离鉴定及其促植物生长潜力评价",
       "authors": "Kuklinsky-Sobral J, Araújo WL, Mendes R, Geraldi IO, Pizzirani-Kleiner AA, Azevedo JL.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2004-12-01",
       "year": 2004,
       "citations": 275,
@@ -3547,14 +3880,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆根系及地上部定殖的伴生微生物在营养吸收和生长调控中具重要作用，系统分离并评估不同品种与生育期大豆内生及附生细菌的促生特性具有重要生态与农学价值。",
         "findings": "16S rDNA鉴定显示两个大豆品种的内生与附生细菌主要属假单胞菌、伯克霍尔德氏菌及肠杆菌科；34%内生菌与21%附生菌产IAA，49%与52%可溶磷，且兼具两种特性的菌株中分别有60%和69%可体外固氮，集中分布于假单胞菌等5属。",
         "significance": "筛选出一批兼具产IAA、溶磷和固氮功能的大豆伴生促生菌资源，为开发大豆微生物菌肥及绿色高产栽培提供菌种基础。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1007/s00122-003-1527-2",
       "title": "QTL mapping of ten agronomic traits on the soybean ( Glycine max L. Merr.) genetic map and their association with EST markers",
       "cnTitle": "大豆遗传图谱上10个农艺性状的QTL定位及其与EST标记的关联分析",
       "authors": "Zhang WK, Wang YJ, Luo GZ, Zhang JS, He CY, Wu XL, Gai JY, Chen SY.",
-      "journal": "学术期刊",
+      "journal": "Theor Appl Genet",
       "pubDate": "2004-01-22",
       "year": 2004,
       "citations": 192,
@@ -3579,14 +3915,17 @@ window.SOYBEAN_DATA = {
         "background": "解析大豆产量、品质及生育期等复杂数量性状的遗传位点并开发基于表达序列标签（EST）的分子标记，对大豆分子标记辅助选择育种具有基础意义。",
         "findings": "构建覆盖3595.9 cM的452标记图谱，为开花期、株高、蛋白含量、百粒重及小区产量等9个性状（油分除外）检测到63个LOD>3的QTL；QTL多簇集于B1和C2连锁群并普遍存在一因多效（最多控5个性状），鉴定出7个紧密连锁EST标记。",
         "significance": "揭示了大豆主要农艺性状的遗传共定位与多效性网络，提供的连锁群图谱和EST标记可直接服务于大豆多性状协同改良和分子辅助育种。"
-      }
+      },
+      "jcrQuartile": "Q1",
+      "casTier": "1区",
+      "impactFactor": 5.4
     },
     {
       "id": "10.1046/j.1365-2095.2003.00264.x",
       "title": "Effects of graded levels of standard soybean meal on intestinal structure, mucosal enzyme activities, and pancreatic response in Atlantic salmon (Salmo salar L.)",
       "cnTitle": "不同梯度标准豆粕对大西洋鲑肠道结构、黏膜酶活性及胰腺反应的影响",
       "authors": "Krogdahl A, Bakke-McKellep AM, Baeverfjord G.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2003-12-01",
       "year": 2003,
       "citations": 338,
@@ -3607,14 +3946,17 @@ window.SOYBEAN_DATA = {
         "background": "豆粕是水产养殖饲料中替代昂贵鱼粉的重要植物蛋白源，但其抗营养因子可能引发大西洋鲑等肉食性鱼类肠道炎症及消化功能紊乱，亟需明确剂量效应。",
         "findings": "本文当前暂无公开摘要文本。仅结合2003年发表文献标题可知，该研究设置了不同梯度的标准豆粕饲喂处理，重点评估了其对大西洋鲑肠道组织结构变化、肠道黏膜消化酶活性及胰腺生理分泌反应三方面指标的影响。",
         "significance": "为科学评估豆粕在大西洋鲑配合饲料中的耐受阈值、减轻大豆蛋白引发的鱼类肠道及胰腺负面反应以及改良水产用豆粕工艺提供参考。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.2135/cropsci2002.1100",
       "title": "Biplot Analysis of Test Sites and Trait Relations of Soybean in Ontario",
       "cnTitle": "安大略省大豆试验点及性状关系的双标图分析",
       "authors": "Yan W, Rajcan I.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "2002-01-01",
       "year": 2002,
       "citations": 190,
@@ -3637,14 +3979,17 @@ window.SOYBEAN_DATA = {
         "background": "在多环境试验（MET）和多性状综合评价中筛选优良大豆品种，需有效解析基因型与环境互作（G×E）及性状间复杂关联并优化试验站点布局。",
         "findings": "GGE双标图分析1994—1999年区试产量数据发现，东部Winchester点在6年中有4年反应模式独特须保留，但未分化为独立生态区；西南部St. Pauls点信息冗余可精简；GT双标图则直观展示了基因型与多性状间的相互关系。",
         "significance": "GGE与GT双标图方法为大豆区域试验站点优化、减少冗余测试成本及开展高产优质多性状协同选择提供了实用的统计学分析框架。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1038/7029",
       "title": "Iron fortification of rice seed by the soybean ferritin gene",
       "cnTitle": "利用大豆铁蛋白基因实现水稻种子铁营养强化",
       "authors": "Goto F, Yoshihara T, Shigemoto N, Toki S, Takaiwa F.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "1999-03-01",
       "year": 1999,
       "citations": 354,
@@ -3666,14 +4011,17 @@ window.SOYBEAN_DATA = {
         "background": "以稻米为主食的人群普遍面临膳食缺铁风险，利用异源高储铁蛋白基因提升水稻胚乳铁含量是解决隐性饥饿的重要生物技术途径。",
         "findings": "通过农杆菌将大豆铁蛋白基因编码序列导入水稻，并利用GluB-1启动子驱动其在发育胚乳特异表达；RT-PCR和免疫印迹证实铁蛋白亚基在T1代种子胚乳中稳定积累，使转基因稻米含铁量提高至对照的3倍。",
         "significance": "首次证明大豆铁蛋白基因可高效用于水稻胚乳铁生物强化，彰显了大豆功能基因在跨作物营养品质改良中的重要应用潜力。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1093/jn/126.1.43",
       "title": "Soybean isoflavones improve cardiovascular risk factors without affecting the reproductive system of peripubertal rhesus monkeys",
       "cnTitle": "大豆异黄酮改善青春期前后恒河猴心血管风险因子且不影响生殖系统",
       "authors": "Anthony MS, Clarkson TB, Hughes CL, Morgan TM, Burke GL.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "1996-01-01",
       "year": 1996,
       "citations": 303,
@@ -3695,14 +4043,17 @@ window.SOYBEAN_DATA = {
         "background": "膳食大豆蛋白改善血脂和动脉粥样硬化风险的作用已获认知，但其究竟源自氨基酸组成还是醇提可去除的异黄酮类植物雌激素，以及对青春期生殖发育的安全性尚不明确。",
         "findings": "27只恒河猴经两期6个月交叉饲喂20%大豆蛋白日粮显示，与脱除组相比，含异黄酮大豆蛋白使雌雄猴LDL+VLDL胆固醇显著降约30%–40%，雌猴HDLC升约15%，总胆固醇/HDLC比值降约20%，且生殖系统无不良影响。",
         "significance": "证实大豆异黄酮是大豆蛋白发挥降脂和降低心血管风险的核心活性组分，为开发高异黄酮功能性大豆食品及育种目标提供医学营养依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1021/jf00044a016",
       "title": "Isoflavone content in commercial soybean foods",
       "cnTitle": "市售大豆食品中的异黄酮含量及其异构体分布特征",
       "authors": "Wang H, Murphy PA.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "1994-08-01",
       "year": 1994,
       "citations": 432,
@@ -3724,14 +4075,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆异黄酮具有重要的营养保健价值，但不同大豆原料品种及多样的食品加工方式如何改变市售大豆制品中异黄酮总含量与各异构体组成尚缺乏系统定量评估。",
         "findings": "HPLC定量29种市售豆制品中3种苷元和9种糖苷异构体显示：除乙醇浸提浓缩蛋白外，高蛋白配料含量接近原豆；传统非发酵豆制品富含糖苷而发酵制品富含苷元；第二代豆制品异黄酮仅占全豆的6%–20%，品种、加工及辅料均影响其保留。",
         "significance": "系统阐明了豆制品加工工艺对异黄酮含量与生物活性形式分布的规律，为优化大豆加工工艺保留活性成分及指导营养评价提供基准数据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1080/10408399409527649",
       "title": "Implications of antinutritional components in soybean foods",
       "cnTitle": "大豆食品中抗营养因子的营养学影响解析",
       "authors": "Liener IE.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "1994-01-01",
       "year": 1994,
       "citations": 354,
@@ -3754,14 +4108,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆富含优质蛋白，但籽粒中存在多种降低蛋白质消化利用率或引发动物及人类不良生理反应的抗营养及致敏组分，需系统评估其作用机制与加工脱除特性。",
         "findings": "热敏性的蛋白酶抑制剂（引致胰腺肥大抑制生长）和凝集素（阻碍肠道吸收）可经热处理失活；致甲状腺肿素、单宁、产气低聚糖、植酸和皂苷等相对耐热因子影响较次；严苛碱处理会生成损伤肾脏的赖氨丙氨酸，且大豆还可能引发人畜过敏。",
         "significance": "明确了大豆各类抗营养因子与加工副产物的风险及热加工调控边界，为低抗营养因子大豆育种及豆制品安全精深加工提供指导。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1021/jf00035a027",
       "title": "Genistein, daidzein, and their beta-glycoside conjugates: antitumor isoflavones in soybean food from American and Asian diets",
       "cnTitle": "美亚膳食大豆食品中的抗肿瘤异黄酮：染料木素、大豆苷元及其β-糖苷结合物",
       "authors": "Coward L, Barnes NC, Setchell KDR, Barnes S.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "1993-11-01",
       "year": 1993,
       "citations": 389,
@@ -3783,14 +4140,17 @@ window.SOYBEAN_DATA = {
         "background": "亚洲人群乳腺癌发病率与死亡率显著低于西方，明晰亚洲及美国日常大豆食品中具有抗肿瘤潜力的染料木素、大豆苷元及其糖苷形式组成与含量具有重要的膳食肿瘤预防意义。",
         "findings": "建立甲醇提取结合梯度反相HPLC、质谱及核磁共振分析方法，证实除酱油及部分蛋白制品外美亚豆制品异黄酮总量近原豆；亚洲发酵制品以苷元为主，非发酵制品以β-糖苷结合物为主；按体重折算亚洲居民膳食异黄酮摄入量接近动物抗乳腺癌有效水平。",
         "significance": "建立了可靠的大豆食品异黄酮形态精准分析技术，为阐明大豆膳食防癌流行病学关联及开发功能型高异黄酮豆制品提供科学依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1007/bf00279537",
       "title": "Isolation and characterization of novel nodulin cDNAs representing genes expressed at early stages of soybean nodule development",
       "cnTitle": "大豆根瘤发育早期表达的新型根瘤素cDNA的分离与鉴定",
       "authors": "Kouchi H, Hata S.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "1993-04-01",
       "year": 1993,
       "citations": 379,
@@ -3813,14 +4173,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆与根瘤菌共生结瘤在固氮功能建立前即涉及复杂的基因表达重编程，但结瘤极早期特异激活的根瘤素基因及细胞定位信息当时仍十分匮乏。",
         "findings": "消减杂交鉴定出4个固氮前表达的新基因：GmN#36和GmN#93在接种后3天内即诱导表达，GmN#315和GmN#70于6–7天根瘤发生前表达；GmN#315具植物蓝蛋白同源性，原位杂交表明GmN#36率先在侵染位点旁根中柱鞘细胞转录。",
         "significance": "发现了大豆根瘤器官发生最早期启动的关键分子标记与候选基因，推动了豆科植物根瘤起始发育及共生信号转导的分子机制研究。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1105/tpc.3.1.49",
       "title": "Identification of Pseudomonas syringae pathogens of Arabidopsis and a bacterial locus determining avirulence on both Arabidopsis and soybean",
       "cnTitle": "拟南芥丁香假单胞菌病原鉴定及同时决定对拟南芥和大豆无毒性的细菌基因座",
       "authors": "Whalen MC, Innes RW, Bent AF, Staskawicz BJ.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "1991-01-01",
       "year": 1991,
       "citations": 502,
@@ -3841,14 +4204,17 @@ window.SOYBEAN_DATA = {
         "background": "建立拟南芥与病原细菌互作的模式遗传系统，并探究病原菌无毒基因在不同植物宿主（如模式植物拟南芥与作物大豆）抗病识别中的保守性具有重大科学价值。",
         "findings": "证实Pst菌株与拟南芥生态型呈小种特异性互作，并从Pst克隆界定了无毒基因座avrRpt2；avrRpt2使Pst DC3000对拟南芥Col-0呈无毒性（触发单基因抗性），转入大豆疫病菌毒性菌株后亦具跨宿主无毒功能。",
         "significance": "构建了植物细菌互作分子遗传研究模型，揭示大豆与拟南芥可能存在保守的抗病识别机制，为大豆抗细菌性疫病基因发掘提供思路。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1126/science.2781284",
       "title": "Bacterial blight of soybean: regulation of a pathogen gene determining host cultivar specificity",
       "cnTitle": "大豆细菌性疫病：决定宿主品种特异性的病原菌基因调控机制",
       "authors": "Huynh TV, Dahlbeck D, Staskawicz BJ.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "1989-09-01",
       "year": 1989,
       "citations": 440,
@@ -3870,14 +4236,17 @@ window.SOYBEAN_DATA = {
         "background": "大豆细菌性疫病菌（Psg）无毒基因avrB可触发含抗病基因Rpg1大豆品种的过敏性坏死反应（HR），但其体外及侵染过程中的转录调控机制尚不明确。",
         "findings": "研究获得在体外高表达avrB的Psg菌株，其可在缺乏细菌从头RNA合成时即触发Rpg1大豆的过敏性坏死反应（HR）；分析进一步证明，营养信号以及约20 kb的致病必需hrp基因簇内部区域共同调控avrB的转录。",
         "significance": "阐明了植物病原细菌无毒基因转录与致病基因簇hrp及营养环境的偶联调控机理，为理解大豆品种抗性识别和细菌性疫病防控奠定基础。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1073/pnas.83.11.3811",
       "title": "Enzymatic reactions of ascorbate and glutathione that prevent peroxide damage in soybean root nodules",
       "cnTitle": "防止大豆根瘤过氧化物损伤的抗坏血酸和谷胱甘肽酶促反应机制",
       "authors": "Dalton DA, Russell SA, Hanus FJ, Pascoe GA, Evans HJ.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "1986-06-01",
       "year": 1986,
       "citations": 252,
@@ -3899,14 +4268,17 @@ window.SOYBEAN_DATA = {
         "background": "生物固氮过程面临严重的氧自由基和过氧化物毒害威胁，但大豆根瘤如何高效清除有害过氧化物、保护极度厌氧敏感的固氮体系尚缺乏完整酶学机理解析。",
         "findings": "大豆根瘤存在以抗坏血酸和谷胱甘肽清除过氧化物的酶系，包含抗坏血酸过氧化物酶、脱氢抗坏血酸还原酶和谷胱甘肽还原酶（未检出谷胱甘肽过氧化物酶）；早期发育中前两酶活性和谷胱甘肽显著升高，且与固氮速率及血红蛋白正相关。",
         "significance": "揭示了大豆根瘤抵御氧毒害和维持高效共生固氮的核心抗氧化保护机制，为提高逆境下大豆根瘤固氮稳定性提供生化靶点。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     },
     {
       "id": "10.1085/jgp.30.4.291",
       "title": "CRYSTALLINE SOYBEAN TRYPSIN INHIBITOR : II. GENERAL PROPERTIES",
       "cnTitle": "结晶大豆胰蛋白酶抑制剂：II. 基本理化与生物化学性质",
       "authors": "Kunitz M.",
-      "journal": "学术期刊",
+      "journal": "未标注期刊",
       "pubDate": "1947-03-01",
       "year": 1947,
       "citations": 1253,
@@ -3929,7 +4301,10 @@ window.SOYBEAN_DATA = {
         "background": "阐明大豆种子中主要抗营养因子——胰蛋白酶抑制剂的纯化蛋白理化性质、酶抑制专一性及变性失活特征，是理解大豆蛋白营养学特性与加工改性的基础。",
         "findings": "该抑制剂为分子量约24,000、等电点pH 4.5的球蛋白，能与约等质量胰蛋白酶形成稳定复合物抑制其活性，对糜蛋白酶微弱可逆抑制，对胃蛋白酶无效；热酸碱变性致其按比例失活并易被胃蛋白酶消化，复性恢复，并建立280 nm测定法。",
         "significance": "奠定了大豆胰蛋白酶抑制剂的蛋白化学与分光光度检测方法基础，为豆制品及豆粕热加工脱毒灭活工艺提供理论依据。"
-      }
+      },
+      "jcrQuartile": "",
+      "casTier": "",
+      "impactFactor": 0.0
     }
   ]
 };

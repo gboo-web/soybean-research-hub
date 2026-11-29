@@ -129,9 +129,11 @@
     topics: DATA.topics || [],
     domainMap: Object.fromEntries((DATA.domains || []).map((d) => [d.id, d])),
     topicMap: Object.fromEntries((DATA.topics || []).map((t) => [t.id, t])),
-    scopeType: "all",
+    scopeType: "all", // "all" | "today" | "domain" | "topic"
     scopeId: "all",
     activeView: "all",
+    jcrFilter: "all",
+    casFilter: "all",
     yearFilter: "all",
     search: "",
     sortBy: "date",
@@ -180,6 +182,8 @@
     searchInput: document.getElementById("searchInput"),
     globalSearchBtn: document.getElementById("globalSearchBtn"),
     clearSearchBtn: document.getElementById("clearSearchBtn"),
+    jcrSelect: document.getElementById("jcrSelect"),
+    casSelect: document.getElementById("casSelect"),
     yearSelect: document.getElementById("yearSelect"),
     sortSelect: document.getElementById("sortSelect"),
     resultCount: document.getElementById("resultCount"),
@@ -197,7 +201,31 @@
   }
 
   function stripHtml(text) {
-    return String(text || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const raw = String(text || "")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&")
+      .replace(/&quot;/g, '"');
+    return raw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function extractJournal(raw) {
+    const j = raw && raw.journalInfo && raw.journalInfo.journal ? raw.journalInfo.journal : {};
+    const book = (raw && raw.bookOrReportDetails) || {};
+    const cands = [
+      j.title,
+      j.medlineAbbreviation,
+      j.isoabbreviation,
+      raw && raw.journalTitle,
+      book.seriesName,
+      book.publisher,
+    ];
+    for (const c of cands) {
+      if (c && String(c).trim()) return stripHtml(c);
+    }
+    if (raw && raw.source === "PPR") return "bioRxiv / 预印本";
+    if (raw && raw.source === "PAT") return "专利文献";
+    return "未标注期刊";
   }
 
   function classifyTopics(title, abstract) {
@@ -265,7 +293,7 @@
       title,
       cnTitle: cached?.cnTitle || "",
       authors: (raw.authorString || "未知作者").slice(0, 120),
-      journal: raw.journalTitle || (raw.source === "PPR" ? "bioRxiv / 预印本" : "学术期刊"),
+      journal: extractJournal(raw),
       pubDate,
       year: Number(pubDate.slice(0, 4)) || 0,
       citations: Number(raw.citedByCount || 0),
@@ -293,8 +321,16 @@
     return new Set(state.topics.filter((t) => t.domain === domainId).map((t) => t.id));
   }
 
+  function daysAgoIso(days) {
+    return new Date(Date.now() - days * 86400 * 1000).toISOString().slice(0, 10);
+  }
+
   function papersInScope(scopeType = state.scopeType, scopeId = state.scopeId) {
     if (scopeType === "all") return state.papers;
+    if (scopeType === "today") {
+      const cutoff = daysAgoIso(7);
+      return state.papers.filter((p) => (p.pubDate || "") >= cutoff);
+    }
     if (scopeType === "topic") return state.papers.filter((p) => p.topics.includes(scopeId));
     const tset = topicIdsInDomain(scopeId);
     return state.papers.filter((p) => p.topics.some((tid) => tset.has(tid)));
@@ -302,6 +338,13 @@
 
   function getFilteredCurated() {
     let list = papersInScope();
+
+    if (state.jcrFilter !== "all") {
+      list = list.filter((p) => p.jcrQuartile === state.jcrFilter);
+    }
+    if (state.casFilter !== "all") {
+      list = list.filter((p) => p.casTier === state.casFilter);
+    }
 
     if (state.activeView === "latest") {
       list = list.filter((p) => p.category === "latest" || p.isFresh);
@@ -338,7 +381,9 @@
     }
 
     const sorted = list.slice();
-    if (state.sortBy === "citations") {
+    if (state.sortBy === "if") {
+      sorted.sort((a, b) => (Number(b.impactFactor || 0) - Number(a.impactFactor || 0)) || (b.citations - a.citations) || b.pubDate.localeCompare(a.pubDate));
+    } else if (state.sortBy === "citations") {
       sorted.sort((a, b) => (b.citations - a.citations) || b.pubDate.localeCompare(a.pubDate));
     } else {
       sorted.sort(
@@ -414,6 +459,8 @@
       scopeType: state.scopeType,
       scopeId: state.scopeId,
       view: state.activeView === "saved" ? "all" : state.activeView,
+      jcr: state.jcrFilter,
+      cas: state.casFilter,
       year: state.yearFilter,
       q: state.search.trim(),
       sort: state.sortBy,
@@ -500,13 +547,56 @@
   function renderSidebar() {
     const useCloudCounts = state.mode === "cloud" && state.cloudStats && state.cloudStats.topics;
     const allCount = useCloudCounts ? state.cloudStats.total : state.papers.length;
+    const todayCount = useCloudCounts
+      ? Number(state.cloudStats.todayCount || 0)
+      : papersInScope("today", "today").length;
     const allActive = state.scopeType === "all";
+    const todayActive = state.scopeType === "today";
     const parts = [
       `<button class="nav-all-btn ${allActive ? "active" : ""}" data-scope="all" data-id="all" type="button">
-        <span>全部 14 个板块</span>
+        <span>总览</span>
         <span class="nav-count">${allCount.toLocaleString()}</span>
       </button>`,
+      `<button class="nav-today-btn ${todayActive ? "active" : ""}" data-scope="today" data-id="today" type="button">
+        <span>今日速递（近7天）</span>
+        <span class="nav-count">${todayCount.toLocaleString()}</span>
+      </button>`,
     ];
+
+    // Sidebar journal partition quick filters (JCR & CAS 2025)
+    const jcrMap = (state.cloudStats && state.cloudStats.jcrCounts) || {};
+    const casMap = (state.cloudStats && state.cloudStats.casCounts) || {};
+    parts.push(`<div class="domain-group">
+      <div class="domain-header" style="cursor:default"><span>按 JCR 分区</span></div>
+      ${["Q1", "Q2", "Q3", "Q4"]
+        .map((q) => {
+          const cnt = useCloudCounts
+            ? Number(jcrMap[q] || 0)
+            : state.papers.filter((p) => p.jcrQuartile === q).length;
+          const active = state.jcrFilter === q;
+          return `<button class="nav-item ${active ? "active" : ""}" data-jcr="${q}" type="button">
+            <span>JCR ${q}</span>
+            <span class="nav-count">${cnt.toLocaleString()}</span>
+          </button>`;
+        })
+        .join("")}
+    </div>`);
+
+    parts.push(`<div class="domain-group">
+      <div class="domain-header" style="cursor:default"><span>按中科院 2025 分区</span></div>
+      ${["1区", "2区", "3区", "4区"]
+        .map((c) => {
+          const cnt = useCloudCounts
+            ? Number(casMap[c] || 0)
+            : state.papers.filter((p) => p.casTier === c).length;
+          const active = state.casFilter === c;
+          return `<button class="nav-item ${active ? "active" : ""}" data-cas="${c}" type="button">
+            <span>中科院 2025 · ${c}</span>
+            <span class="nav-count">${cnt.toLocaleString()}</span>
+          </button>`;
+        })
+        .join("")}
+    </div>`);
 
     for (const d of state.domains) {
       const subTopics = state.topics.filter((t) => t.domain === d.id);
@@ -545,7 +635,11 @@
         : state.mode === "global" && state.globalPapers.length
           ? state.globalPapers
           : papersInScope();
-    if (state.scopeType === "topic") {
+    if (state.scopeType === "today") {
+      els.breadcrumb.textContent = "最新前沿追踪";
+      els.summaryTitle.textContent = "今日速递（近 7 天新发成果）";
+      els.summaryDesc.textContent = "按发布日期倒序汇总近 7 天全球新上线大豆论文与预印本，第一时间掌握研究动态";
+    } else if (state.scopeType === "topic") {
       const t = state.topicMap[state.scopeId];
       const d = t ? state.domainMap[t.domain] : null;
       els.breadcrumb.textContent = d ? `${d.name} / ${t.name}` : t?.name || "";
@@ -558,13 +652,13 @@
       els.summaryTitle.textContent = `${d?.name || ""} · ${state.mode === "global" ? "全球全库检索" : "领域总览"}`;
       els.summaryDesc.textContent = `包含板块：${subs.join("、")}`;
     } else {
-      els.breadcrumb.textContent = state.mode === "global" ? "全球大豆文献全库（Europe PMC）" : "全站总览";
+      els.breadcrumb.textContent = state.mode === "global" ? "全球大豆文献全库（Europe PMC）" : "总览";
       els.summaryTitle.textContent =
-        state.mode === "global" ? "全部大豆论文实时全库检索" : "全部 14 个大豆研究板块";
+        state.mode === "global" ? "总览 · 全球大豆全库检索" : "总览";
       els.summaryDesc.textContent =
         state.mode === "global"
           ? "直连 Europe PMC 检索全部大豆相关英文论文，支持按板块、年份、基因、关键词无限翻页"
-          : "覆盖生长发育、逆境植保、养分固氮、产量品质与基因组育种，每篇均配中文标题与深度 AI 解读";
+          : "覆盖生长发育、逆境植保、养分固氮、产量品质与基因组育种，支持按 JCR 与中科院 2025 分区精准筛选";
     }
 
     const currentYear = new Date().getFullYear();
@@ -664,18 +758,31 @@
         </div>`
       : "";
 
+    const journalBadge = p.journal && p.journal !== "学术期刊" && p.journal !== "未标注期刊"
+      ? `<span class="badge badge-journal" title="发表期刊">${esc(p.journal)}</span>`
+      : "";
+    const ifBadge = Number(p.impactFactor || 0) > 0
+      ? `<span class="badge badge-if" title="期刊影响因子 IF">IF ${Number(p.impactFactor).toFixed(1)}</span>`
+      : "";
+    const jcrBadge = p.jcrQuartile
+      ? `<span class="badge badge-jcr" title="JCR 期刊分区">JCR ${esc(p.jcrQuartile)}</span>`
+      : "";
+    const casBadge = p.casTier
+      ? `<span class="badge badge-cas ${p.casTier === "1区" ? "cas-1" : ""}" title="中科院 2025 期刊分区">中科院 ${esc(p.casTier)}</span>`
+      : "";
+
     return `
       <article class="paper-card ${p.isFresh ? "is-fresh" : ""}">
         <div class="card-top">
-          <div class="card-badges">${freshBadge}${aiBadge}${topicBadges}${classicBadge}${oaBadge}</div>
+          <div class="card-badges">${freshBadge}${aiBadge}${journalBadge}${ifBadge}${jcrBadge}${casBadge}${topicBadges}${classicBadge}${oaBadge}</div>
           <button class="save-btn ${isSaved ? "saved" : ""}" data-save="${esc(p.id)}" type="button">
             ${isSaved ? "已收藏" : "收藏"}
           </button>
         </div>
         ${titleBlock}
         <div class="paper-meta">
+          <span class="meta-journal">期刊：<strong>${esc(p.journal || "未标注期刊")}</strong></span>
           <span>发布：${esc(p.pubDate)}</span>
-          <span>期刊：${esc(p.journal)}</span>
           <span>被引：${p.citations}</span>
           <span>作者：${esc(p.authors)}</span>
         </div>
@@ -913,6 +1020,24 @@
   });
 
   els.sidebarNav.addEventListener("click", (e) => {
+    const jcrBtn = e.target.closest("[data-jcr]");
+    if (jcrBtn) {
+      state.jcrFilter = state.jcrFilter === jcrBtn.dataset.jcr ? "all" : jcrBtn.dataset.jcr;
+      els.jcrSelect.value = state.jcrFilter;
+      state.visibleCount = PAGE_SIZE;
+      els.sidebar.classList.remove("open");
+      refreshCurrentView(true);
+      return;
+    }
+    const casBtn = e.target.closest("[data-cas]");
+    if (casBtn) {
+      state.casFilter = state.casFilter === casBtn.dataset.cas ? "all" : casBtn.dataset.cas;
+      els.casSelect.value = state.casFilter;
+      state.visibleCount = PAGE_SIZE;
+      els.sidebar.classList.remove("open");
+      refreshCurrentView(true);
+      return;
+    }
     const btn = e.target.closest("[data-scope]");
     if (!btn) return;
     state.scopeType = btn.dataset.scope;
@@ -958,6 +1083,18 @@
   els.clearSearchBtn.addEventListener("click", () => {
     state.search = "";
     els.searchInput.value = "";
+    state.visibleCount = PAGE_SIZE;
+    refreshCurrentView(true);
+  });
+
+  els.jcrSelect.addEventListener("change", () => {
+    state.jcrFilter = els.jcrSelect.value;
+    state.visibleCount = PAGE_SIZE;
+    refreshCurrentView(true);
+  });
+
+  els.casSelect.addEventListener("change", () => {
+    state.casFilter = els.casSelect.value;
     state.visibleCount = PAGE_SIZE;
     refreshCurrentView(true);
   });
