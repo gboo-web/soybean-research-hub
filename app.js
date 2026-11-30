@@ -4,7 +4,7 @@
   const CLOUD_API = (CLOUD.apiBase || "").replace(/\/+$/, "");
   const HAS_CLOUD = Boolean(CLOUD_API);
   const STORAGE_KEY = "soybean_hub_saved_ids_v1";
-  const PAGE_SIZE = 20;
+  const PAGE_SIZE = 50;
 
   const TOPIC_QUERIES = {
     flowering: 'TITLE_ABS:(flowering OR photoperiod OR maturity OR "FT2a" OR "FT5a" OR circadian OR "long-juvenile")',
@@ -166,13 +166,6 @@
     liveCheckBtn: document.getElementById("liveCheckBtn"),
     liveCheckText: document.getElementById("liveCheckText"),
     liveBanner: document.getElementById("liveBanner"),
-    breadcrumb: document.getElementById("breadcrumb"),
-    summaryTitle: document.getElementById("summaryTitle"),
-    summaryDesc: document.getElementById("summaryDesc"),
-    kpiRow: document.getElementById("kpiRow"),
-    topGenes: document.getElementById("topGenes"),
-    topJournals: document.getElementById("topJournals"),
-    trendBars: document.getElementById("trendBars"),
     viewSwitch: document.getElementById("viewSwitch"),
     savedCount: document.getElementById("savedCount"),
     searchInput: document.getElementById("searchInput"),
@@ -782,7 +775,7 @@
         : state.cloudPapers;
       els.resultCount.textContent = `当前筛选命中 ${state.cloudTotal.toLocaleString()} 篇（已加载 ${list.length} 篇）`;
       els.loadMoreWrap.classList.toggle("hidden", !state.cloudHasMore);
-      els.loadMoreBtn.textContent = state.cloudLoading ? "正在加载下一页..." : "加载更多文献（+20 篇）";
+      els.loadMoreBtn.textContent = state.cloudLoading ? "正在加载下一页..." : "加载更多文献（+50 篇）";
       els.loadMoreBtn.disabled = state.cloudLoading;
       if (!list.length) {
         els.paperList.innerHTML = `<div class="empty-state">云库当前筛选无命中结果，可尝试更换关键词或年份。</div>`;
@@ -804,7 +797,7 @@
         : state.globalPapers;
       els.resultCount.textContent = `全球全库命中 ${state.globalTotal.toLocaleString()} 篇（当前已加载 ${list.length} 篇）`;
       els.loadMoreWrap.classList.toggle("hidden", !state.globalHasMore);
-      els.loadMoreBtn.textContent = state.globalLoading ? "正在加载下一页..." : "加载更多全库结果（+20 篇）";
+      els.loadMoreBtn.textContent = state.globalLoading ? "正在加载下一页..." : "加载更多全库结果（+50 篇）";
       els.loadMoreBtn.disabled = state.globalLoading;
 
       if (!list.length) {
@@ -842,7 +835,6 @@
     els.clearSearchBtn.classList.toggle("hidden", !state.search.trim());
     renderModeUi();
     renderSidebar();
-    renderSummary();
     renderPapers();
   }
 
