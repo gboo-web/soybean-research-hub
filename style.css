@@ -188,11 +188,18 @@ body {
 /* Main 2-column layout */
 .layout {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 296px minmax(0, 1fr);
   gap: 20px;
   padding-top: 18px;
   padding-bottom: 36px;
   align-items: start;
+}
+
+.left-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
 }
 
 /* Sidebar */
@@ -202,10 +209,6 @@ body {
   border-radius: var(--radius);
   padding: 14px 12px;
   box-shadow: var(--shadow);
-  position: sticky;
-  top: 76px;
-  max-height: calc(100vh - 96px);
-  overflow-y: auto;
 }
 
 .sidebar-head {
@@ -1123,30 +1126,34 @@ body {
   border-color: #216644;
 }
 
-/* Bottom-right Floating Soybean Plant Functional Atlas */
+/* Left-column Docked Soybean Plant Functional Atlas (below categories) */
+#plantAtlasRoot {
+  position: sticky;
+  top: 74px;
+  z-index: 25;
+}
+
 .plant-atlas-fab {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 45;
-  display: inline-flex;
+  width: 100%;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding: 10px 16px;
-  border-radius: 999px;
+  padding: 10px 13px;
+  border-radius: var(--radius);
   border: 1px solid #1d5c3c;
   background: linear-gradient(135deg, #216644, #17492f);
   color: #fff;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(17, 58, 36, 0.28);
+  box-shadow: var(--shadow);
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .plant-atlas-fab:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(17, 58, 36, 0.34);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(17, 58, 36, 0.22);
 }
 
 .atlas-fab-badge {
@@ -1157,27 +1164,29 @@ body {
 }
 
 .plant-atlas-dock {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 45;
-  width: 372px;
-  max-width: calc(100vw - 24px);
-  max-height: calc(100vh - 88px);
+  position: relative;
+  width: 100%;
+  max-height: calc(100vh - 90px);
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(10px);
+  background: var(--surface);
   border: 1px solid #c5dccb;
-  border-radius: 16px;
-  box-shadow: 0 14px 38px rgba(19, 53, 33, 0.2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
-  transition: width 0.2s ease, max-height 0.2s ease;
+  transition: box-shadow 0.2s ease;
 }
 
 .plant-atlas-dock.is-expanded {
-  width: 650px;
-  max-height: calc(100vh - 76px);
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 60;
+  width: 700px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 88px);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(16, 48, 30, 0.28);
 }
 
 .atlas-header {
@@ -1348,14 +1357,14 @@ body {
 
 .plant-atlas-dock.is-expanded .atlas-body {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
+  grid-template-columns: 370px minmax(0, 1fr);
   overflow: hidden;
 }
 
 .atlas-stage {
   position: relative;
   padding: 6px 8px 4px;
-  background: #f9fcf8;
+  background: #f5efe2;
   flex-shrink: 0;
 }
 
@@ -1370,13 +1379,14 @@ body {
 .atlas-svg {
   width: 100%;
   height: auto;
-  max-height: 315px;
+  max-height: 350px;
   display: block;
   user-select: none;
+  border-radius: 10px;
 }
 
 .plant-atlas-dock.is-expanded .atlas-svg {
-  max-height: 440px;
+  max-height: 485px;
 }
 
 .atlas-legend {
@@ -1403,57 +1413,42 @@ body {
   border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-/* Interactive SVG Organ States */
+/* Interactive SVG Organ States — Botanical Watercolor Lit / Sketch Unlit */
 .atlas-organ {
   cursor: pointer;
-  transition: opacity 0.22s ease, filter 0.22s ease, transform 0.18s ease;
-  transform-box: fill-box;
-  transform-origin: center;
+  transition: opacity 0.24s ease, filter 0.24s ease;
 }
 
 .atlas-organ:hover {
   opacity: 1 !important;
-  filter: url(#atlasGlowStrong);
-}
-
-.atlas-organ.is-unlit .organ-fill {
-  fill: #d4dcd6 !important;
-}
-
-.atlas-organ.is-unlit .organ-stroke {
-  stroke: #9aa79e !important;
+  filter: saturate(1.32) url(#atlasGlowStrong);
 }
 
 .atlas-organ.is-unlit {
-  opacity: 0.42;
+  opacity: 0.3;
+  filter: grayscale(0.96) contrast(0.86);
 }
 
 .atlas-organ.is-dim {
-  opacity: 0.22;
-  filter: grayscale(0.75);
+  opacity: 0.23;
+  filter: grayscale(0.94) brightness(1.06);
 }
 
 .atlas-organ.is-lit {
-  opacity: var(--lit-opacity, 0.92);
-  filter: url(#atlasGlow);
+  opacity: var(--lit-opacity, 0.96);
+  filter: saturate(1.16) url(#atlasGlow);
 }
 
 .atlas-organ.is-selected,
 .atlas-organ.is-paper-focus {
   opacity: 1 !important;
-  filter: url(#atlasGlowStrong);
-  animation: atlasPulse 1.8s ease-in-out infinite;
-}
-
-.atlas-organ.is-selected .organ-stroke,
-.atlas-organ.is-paper-focus .organ-stroke {
-  stroke: #0e3f26 !important;
-  stroke-width: 2.2;
+  filter: saturate(1.38) url(#atlasGlowStrong);
+  animation: atlasPulse 1.9s ease-in-out infinite;
 }
 
 @keyframes atlasPulse {
-  0%, 100% { filter: url(#atlasGlowStrong); }
-  50% { filter: drop-shadow(0 0 7px rgba(245, 158, 11, 0.92)); }
+  0%, 100% { filter: saturate(1.35) url(#atlasGlowStrong); }
+  50% { filter: saturate(1.5) drop-shadow(0 0 7px rgba(245, 158, 11, 0.88)); }
 }
 
 .atlas-tooltip {
@@ -1606,22 +1601,22 @@ body {
 }
 
 @media (max-width: 920px) {
+  #plantAtlasRoot {
+    position: static;
+  }
   .plant-atlas-dock {
-    right: 10px;
-    bottom: 10px;
-    width: calc(100vw - 20px);
-    max-height: 78vh;
+    max-height: none;
   }
   .plant-atlas-dock.is-expanded {
-    width: calc(100vw - 20px);
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    max-height: 82vh;
   }
   .plant-atlas-dock.is-expanded .atlas-body {
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-  }
-  .plant-atlas-fab {
-    right: 12px;
-    bottom: 12px;
   }
 }

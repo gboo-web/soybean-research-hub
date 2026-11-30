@@ -853,7 +853,7 @@
               </button>`;
             })
             .join("")}
-          <button class="btn-light-plant ${isPinned ? "active" : ""}" data-pin-paper="${esc(p.id)}" type="button" title="在右下角大豆植株上点亮该文研究组织">
+          <button class="btn-light-plant ${isPinned ? "active" : ""}" data-pin-paper="${esc(p.id)}" type="button" title="在左下角大豆植株上点亮该文研究组织">
             ${isPinned ? "已点亮植株" : "点亮植株"}
           </button>
         </div>`
@@ -1148,26 +1148,116 @@
   }
 
   function buildSoybeanSvgHtml() {
+    const leaflet = (x, y, deg, sx = 1, sy = 1, grad = "leafLight") => `
+      <g transform="translate(${x},${y}) rotate(${deg}) scale(${sx},${sy})">
+        <path d="M 0 0 C -17 -7 -21 -29 -9 -45 C -4 -51 -1 -55 0 -59 C 1 -55 4 -51 9 -45 C 21 -29 17 -7 0 0 Z"
+          fill="url(#${grad})" stroke="#2a5434" stroke-width="0.95" stroke-linejoin="round" />
+        <path d="M 0 0 C -15 -7 -19 -28 -8 -44 C -3 -50 -1 -54 0 -58 Z"
+          fill="#e7f5dc" fill-opacity="0.16" />
+        <path d="M 0 -2 Q -0.6 -28 0 -55" fill="none" stroke="#cfe3be" stroke-width="1.15" stroke-linecap="round" opacity="0.88" />
+        <path d="M 0 -11 Q -8 -16 -13 -23 M 0 -21 Q -9 -26 -14 -33 M 0 -32 Q -7 -36 -10 -42 M 0 -42 Q -4 -45 -6 -49
+                 M 0 -11 Q 8 -16 13 -23 M 0 -21 Q 9 -26 14 -33 M 0 -32 Q 7 -36 10 -42 M 0 -42 Q 4 -45 6 -49"
+          fill="none" stroke="#c8deb5" stroke-width="0.65" stroke-linecap="round" opacity="0.65" />
+      </g>`;
+
+    const trifoliate = (cx, cy, deg, s = 0.85, grad = "leafLight", shade = "leafDeep") => `
+      <g transform="translate(${cx},${cy}) rotate(${deg}) scale(${s})">
+        <path d="M 0 3 L 0 -6 M 0 0 L -7 -4 M 0 0 L 7 -4" stroke="#4f834e" stroke-width="1.8" stroke-linecap="round" />
+        ${leaflet(-6, -3, -58, 0.84, 0.84, shade)}
+        ${leaflet(6, -3, 58, 0.84, 0.84, shade)}
+        ${leaflet(0, -5, 0, 0.98, 1.02, grad)}
+      </g>`;
+
+    const pod = (x, y, deg, sx = 1, sy = 1, grad = "podGrad") => `
+      <g transform="translate(${x},${y}) rotate(${deg}) scale(${sx},${sy})">
+        <path d="M 0 0 C 7 5 11 14 9 23 C 11 31 9 40 5 48 C 3 53 1 56 -2 58 C -4 54 -6 49 -7 43 C -10 35 -9 26 -7 18 C -9 10 -6 3 0 0 Z"
+          fill="url(#${grad})" stroke="#547326" stroke-width="0.95" stroke-linejoin="round" />
+        <path d="M -2 5 C -5 14 -6 25 -4 37 C -3 44 -2 50 -1 54" fill="none" stroke="#edf4b3" stroke-width="1.4" stroke-linecap="round" opacity="0.52" />
+        <path d="M -5 18 Q 1 20 7 18 M -6 33 Q 0 35 7 33" fill="none" stroke="#5b7a29" stroke-width="0.7" opacity="0.38" />
+        <path d="M 9 13 L 11 12 M 10 26 L 12 26 M 8 39 L 10 40 M -8 22 L -10 22 M -8 36 L -10 37"
+          stroke="#9c8044" stroke-width="0.7" stroke-linecap="round" opacity="0.72" />
+      </g>`;
+
+    const nodules = [
+      [183, 353, 3.6], [193, 355, 3.9], [176, 360, 3.3], [189, 363, 4.1], [199, 362, 3.4],
+      [171, 368, 3.1], [184, 371, 3.8], [195, 373, 3.6], [206, 371, 3.2], [178, 379, 3.3],
+      [191, 381, 3.5], [202, 383, 3.1], [164, 384, 2.9], [213, 386, 3.0], [186, 392, 3.4],
+      [148, 396, 2.9], [172, 399, 2.8], [210, 401, 3.0], [228, 396, 2.8], [134, 412, 2.7],
+      [162, 416, 2.9], [194, 414, 3.1], [218, 418, 2.8], [181, 430, 2.8], [204, 434, 2.7],
+      [190, 446, 2.6],
+    ]
+      .map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#noduleGrad)" stroke="#9a4b41" stroke-width="0.8" />`)
+      .join("");
+
     return `
-      <svg class="atlas-svg" id="soybeanAtlasSvg" viewBox="0 0 360 440" role="img" aria-label="交互式大豆 18 组织功能点亮植株图谱">
+      <svg class="atlas-svg" id="soybeanAtlasSvg" viewBox="0 0 380 500" role="img" aria-label="交互式大豆 18 组织功能点亮植物图谱">
         <defs>
-          <linearGradient id="atlasSkyBg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f7fcf7" />
-            <stop offset="100%" stop-color="#edf6ee" />
+          <linearGradient id="botanicalPaper" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#faf5ea" />
+            <stop offset="68%" stop-color="#f3ead9" />
+            <stop offset="100%" stop-color="#e8dcc6" />
           </linearGradient>
-          <linearGradient id="atlasSoilBg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f3eadf" />
-            <stop offset="100%" stop-color="#e3d2bd" />
+          <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#76b072" />
+            <stop offset="52%" stop-color="#4d8553" />
+            <stop offset="100%" stop-color="#2e5e37" />
           </linearGradient>
-          <filter id="atlasGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="2.6" result="blur" />
+          <linearGradient id="leafDeep" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5d965f" />
+            <stop offset="55%" stop-color="#3b6e44" />
+            <stop offset="100%" stop-color="#254c2e" />
+          </linearGradient>
+          <linearGradient id="leafYoung" x1="0" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#9ad17b" />
+            <stop offset="100%" stop-color="#538d4c" />
+          </linearGradient>
+          <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#3c6f3e" />
+            <stop offset="45%" stop-color="#72ab68" />
+            <stop offset="100%" stop-color="#3a6b3d" />
+          </linearGradient>
+          <linearGradient id="hypoGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#619459" />
+            <stop offset="52%" stop-color="#b59d78" />
+            <stop offset="100%" stop-color="#d4bc97" />
+          </linearGradient>
+          <linearGradient id="podGrad" x1="0" y1="0" x2="1" y2="0.8">
+            <stop offset="0%" stop-color="#d2df7e" />
+            <stop offset="50%" stop-color="#96b747" />
+            <stop offset="100%" stop-color="#5e7f28" />
+          </linearGradient>
+          <linearGradient id="podShade" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b8ca63" />
+            <stop offset="55%" stop-color="#7b9c36" />
+            <stop offset="100%" stop-color="#4c691f" />
+          </linearGradient>
+          <linearGradient id="rootGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d1b892" />
+            <stop offset="55%" stop-color="#b89970" />
+            <stop offset="100%" stop-color="#987b55" />
+          </linearGradient>
+          <radialGradient id="noduleGrad" cx="35%" cy="32%" r="65%">
+            <stop offset="0%" stop-color="#ffd5c7" />
+            <stop offset="55%" stop-color="#e47c70" />
+            <stop offset="100%" stop-color="#b5443a" />
+          </radialGradient>
+          <linearGradient id="seedCoatGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#df9f48" />
+            <stop offset="100%" stop-color="#9a591a" />
+          </linearGradient>
+          <linearGradient id="cotyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fdf095" />
+            <stop offset="100%" stop-color="#e5b32a" />
+          </linearGradient>
+          <filter id="atlasGlow" x="-28%" y="-28%" width="156%" height="156%">
+            <feGaussianBlur stdDeviation="2.4" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
-          <filter id="atlasGlowStrong" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="4.2" result="blur" />
+          <filter id="atlasGlowStrong" x="-38%" y="-38%" width="176%" height="176%">
+            <feGaussianBlur stdDeviation="4.0" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -1175,233 +1265,236 @@
           </filter>
         </defs>
 
-        <!-- 背景：地上/土壤分层 -->
-        <rect x="0" y="0" width="360" height="270" rx="10" fill="url(#atlasSkyBg)" />
-        <rect x="0" y="270" width="360" height="170" rx="10" fill="url(#atlasSoilBg)" />
-        <path d="M 0 270 Q 90 264 180 270 T 360 270" fill="none" stroke="#bda285" stroke-width="1.6" />
-        <text x="10" y="264" font-size="9" fill="#8d745a">地表</text>
-        <text x="10" y="284" font-size="9" fill="#8d745a">根际土壤</text>
+        <!-- 植物手绘羊皮纸背景 -->
+        <rect x="0" y="0" width="380" height="500" rx="10" fill="url(#botanicalPaper)" />
+        <path d="M 18 345 Q 190 338 362 345" fill="none" stroke="#c3ae90" stroke-width="1" stroke-dasharray="4 4" opacity="0.72" />
 
-        <!-- 引出虚线（解剖放大视窗连接） -->
-        <line x1="68" y1="78" x2="94" y2="96" stroke="#85a492" stroke-width="1" stroke-dasharray="3 2" />
-        <line x1="64" y1="194" x2="136" y2="188" stroke="#85a492" stroke-width="1" stroke-dasharray="3 2" />
-        <line x1="212" y1="186" x2="244" y2="104" stroke="#85a492" stroke-width="1" stroke-dasharray="3 2" />
-        <line x1="192" y1="340" x2="244" y2="346" stroke="#a68a6d" stroke-width="1" stroke-dasharray="3 2" />
+        <!-- 虚线引出线（连接四个角落解剖放大镜） -->
+        <line x1="72" y1="78" x2="122" y2="112" stroke="#7d8f7d" stroke-width="1" stroke-dasharray="3 2.5" />
+        <line x1="72" y1="286" x2="181" y2="274" stroke="#7d8f7d" stroke-width="1" stroke-dasharray="3 2.5" />
+        <line x1="284" y1="90" x2="216" y2="152" stroke="#7d8f7d" stroke-width="1" stroke-dasharray="3 2.5" />
+        <line x1="292" y1="406" x2="236" y2="410" stroke="#9e876b" stroke-width="1" stroke-dasharray="3 2.5" />
 
-        <!-- 18. 根际/菌根微生态（底层光晕） -->
+        <!-- 18. 根际 / 菌根微生态（地下根系周围柔和生态光晕） -->
         <g class="atlas-organ" data-tissue="rhizosphere">
-          <path class="organ-fill organ-stroke" d="M 68 286 Q 140 274 214 288 Q 230 342 206 392 Q 140 430 74 390 Q 52 340 68 286 Z"
-            fill="#10b981" fill-opacity="0.22" stroke="#059669" stroke-width="1.3" stroke-dasharray="4 3" />
-          <path class="organ-stroke" d="M 76 312 Q 66 322 72 332 M 204 316 Q 214 326 206 338 M 88 378 Q 96 390 108 386 M 176 382 Q 186 394 196 386"
-            fill="none" stroke="#059669" stroke-width="1.2" stroke-linecap="round" />
-          <circle class="organ-fill" cx="72" cy="348" r="2.2" fill="#059669" />
-          <circle class="organ-fill" cx="212" cy="356" r="2.2" fill="#059669" />
-          <circle class="organ-fill" cx="102" cy="402" r="2.2" fill="#059669" />
-          <circle class="organ-fill" cx="182" cy="400" r="2.2" fill="#059669" />
+          <path d="M 88 356 Q 190 342 278 360 Q 292 422 252 474 Q 190 494 114 474 Q 68 424 88 356 Z"
+            fill="#10b981" fill-opacity="0.14" stroke="#0f8a62" stroke-width="1.15" stroke-dasharray="4 3" />
+          <path d="M 96 382 Q 82 396 92 412 M 266 388 Q 278 404 264 420 M 114 452 Q 126 468 142 462 M 230 456 Q 244 468 256 456"
+            fill="none" stroke="#0f8a62" stroke-width="1" stroke-linecap="round" opacity="0.72" />
+          <circle cx="94" cy="426" r="2" fill="#0f8a62" opacity="0.7" />
+          <circle cx="268" cy="432" r="2" fill="#0f8a62" opacity="0.7" />
+          <circle cx="136" cy="472" r="1.9" fill="#0f8a62" opacity="0.7" />
         </g>
 
-        <!-- 13. 主根 -->
-        <g class="atlas-organ" data-tissue="primary_root">
-          <path class="organ-fill organ-stroke" d="M 135 273 Q 136 326 138 388 L 143 388 Q 145 326 146 273 Z"
-            fill="#ca8a04" stroke="#854d0e" stroke-width="1.2" />
-        </g>
-
-        <!-- 14. 侧根 / 不定根 -->
+        <!-- 14. 侧根 / 不定根（参考图纤细有机分枝根网） -->
         <g class="atlas-organ" data-tissue="lateral_root">
-          <path class="organ-stroke" d="M 137 294 Q 112 300 84 318 M 114 302 Q 100 318 92 334" fill="none" stroke="#a16207" stroke-width="3.2" stroke-linecap="round" />
-          <path class="organ-stroke" d="M 144 298 Q 170 304 198 320 M 168 306 Q 184 322 192 340" fill="none" stroke="#a16207" stroke-width="3.2" stroke-linecap="round" />
-          <path class="organ-stroke" d="M 138 330 Q 112 342 82 364 M 112 345 Q 102 362 98 376" fill="none" stroke="#a16207" stroke-width="2.6" stroke-linecap="round" />
-          <path class="organ-stroke" d="M 143 336 Q 168 348 196 368 M 168 352 Q 176 368 180 382" fill="none" stroke="#a16207" stroke-width="2.6" stroke-linecap="round" />
-          <path class="organ-stroke" d="M 139 362 Q 124 374 114 388 M 142 364 Q 158 376 166 390" fill="none" stroke="#a16207" stroke-width="2.1" stroke-linecap="round" />
+          <g fill="none" stroke="#b39268" stroke-linecap="round">
+            <!-- 左侧根群 -->
+            <path d="M 186 356 C 162 362 138 380 112 414" stroke-width="2.1" />
+            <path d="M 154 374 C 142 390 132 412 124 434" stroke-width="1.35" />
+            <path d="M 186 368 C 154 384 122 406 86 436" stroke-width="1.8" />
+            <path d="M 136 400 C 118 416 106 432 94 452" stroke-width="1.1" />
+            <path d="M 187 386 C 158 408 134 432 104 466" stroke-width="1.65" />
+            <path d="M 158 412 C 150 434 146 452 142 474" stroke-width="1.1" />
+            <path d="M 187 408 C 166 428 152 450 132 480" stroke-width="1.4" />
+            <path d="M 188 432 C 174 448 164 466 156 486" stroke-width="1.15" />
+            <!-- 右侧根群 -->
+            <path d="M 192 356 C 216 364 240 384 264 416" stroke-width="2.1" />
+            <path d="M 222 374 C 234 392 242 412 248 434" stroke-width="1.35" />
+            <path d="M 192 370 C 224 386 254 410 282 440" stroke-width="1.75" />
+            <path d="M 244 404 C 258 422 266 438 274 456" stroke-width="1.05" />
+            <path d="M 191 390 C 218 412 240 436 266 470" stroke-width="1.55" />
+            <path d="M 218 418 C 226 438 232 456 238 478" stroke-width="1.1" />
+            <path d="M 191 414 C 210 434 224 454 240 482" stroke-width="1.35" />
+            <path d="M 190 436 C 202 452 212 468 220 486" stroke-width="1.1" />
+          </g>
+        </g>
+
+        <!-- 13. 主根（柔和弯曲渐细主根） -->
+        <g class="atlas-organ" data-tissue="primary_root">
+          <path d="M 185 344 C 185 376 186 418 187 464 L 191 464 C 192 418 193 376 193 344 Z"
+            fill="url(#rootGrad)" stroke="#92744e" stroke-width="0.9" />
         </g>
 
         <!-- 15. 根尖 / 伸长区 -->
         <g class="atlas-organ" data-tissue="root_tip">
-          <path class="organ-fill organ-stroke" d="M 137 385 Q 140 422 144 385 Z" fill="#14b8a6" stroke="#0f766e" stroke-width="1.3" />
-          <circle class="organ-fill organ-stroke" cx="140.5" cy="404" r="6.5" fill="#14b8a6" fill-opacity="0.35" stroke="#0f766e" stroke-width="1.2" />
-          <text x="150" y="416" font-size="9" fill="#0f766e" font-weight="600">根尖</text>
+          <path d="M 186.5 460 Q 189 494 191.5 460 Z" fill="#14b8a6" stroke="#0f766e" stroke-width="1.1" />
+          <circle cx="189" cy="476" r="7.5" fill="#14b8a6" fill-opacity="0.22" stroke="#0f766e" stroke-width="1" stroke-dasharray="2.5 2" />
+          <text x="200" y="484" font-size="8.5" fill="#0f766e" font-weight="600">根尖</text>
         </g>
 
-        <!-- 17. 根瘤（固氮器官） -->
+        <!-- 17. 根瘤（冠部密集 + 侧根散生，还原参考图大豆根瘤群） -->
         <g class="atlas-organ" data-tissue="nodule">
-          <circle class="organ-fill organ-stroke" cx="131" cy="296" r="6.5" fill="#f43f5e" stroke="#9f1239" stroke-width="1.2" />
-          <circle class="organ-fill organ-stroke" cx="151" cy="303" r="7.2" fill="#fb7185" stroke="#9f1239" stroke-width="1.2" />
-          <circle class="organ-fill organ-stroke" cx="114" cy="308" r="5.8" fill="#f43f5e" stroke="#9f1239" stroke-width="1.2" />
-          <circle class="organ-fill organ-stroke" cx="169" cy="312" r="6.2" fill="#f43f5e" stroke="#9f1239" stroke-width="1.2" />
-          <circle class="organ-fill organ-stroke" cx="132" cy="324" r="6.8" fill="#fb7185" stroke="#9f1239" stroke-width="1.2" />
-          <circle class="organ-fill organ-stroke" cx="150" cy="333" r="6" fill="#f43f5e" stroke="#9f1239" stroke-width="1.2" />
-          <circle class="organ-fill organ-stroke" cx="101" cy="322" r="5.2" fill="#fb7185" stroke="#9f1239" stroke-width="1.2" />
-          <circle class="organ-fill organ-stroke" cx="182" cy="326" r="5.5" fill="#f43f5e" stroke="#9f1239" stroke-width="1.2" />
-          <circle class="organ-fill organ-stroke" cx="122" cy="346" r="5.4" fill="#f43f5e" stroke="#9f1239" stroke-width="1.2" />
+          <circle cx="206" cy="414" r="30" fill="none" stroke="#856e57" stroke-width="0.95" stroke-dasharray="3 2.5" opacity="0.6" />
+          ${nodules}
         </g>
 
-        <!-- 7. 下胚轴 / 根颈 -->
+        <!-- 7. 下胚轴 / 根颈（茎基部绿色自然过渡至根颈浅褐色） -->
         <g class="atlas-organ" data-tissue="hypocotyl">
-          <path class="organ-fill organ-stroke" d="M 134 242 Q 133 258 134 274 L 147 274 Q 148 258 147 242 Z"
-            fill="#f59e0b" stroke="#b45309" stroke-width="1.3" />
-          <text x="152" y="261" font-size="9" fill="#92400e" font-weight="600">下胚轴</text>
+          <path d="M 184 304 C 184 318 184 332 184.5 346 L 193.5 346 C 194 332 194 318 194 304 Z"
+            fill="url(#hypoGrad)" stroke="#7c6c51" stroke-width="0.85" />
+          <text x="201" y="332" font-size="8.5" fill="#7c5d37" font-weight="600">下胚轴</text>
         </g>
 
-        <!-- 5. 主茎 / 节间与分枝 -->
-        <g class="atlas-organ" data-tissue="stem">
-          <path class="organ-fill organ-stroke" d="M 136 58 L 144 58 L 146 244 L 135 244 Z" fill="#22c55e" stroke="#166534" stroke-width="1.3" />
-          <!-- 侧分枝 -->
-          <path class="organ-stroke" d="M 142 184 Q 168 164 182 132" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />
-          <!-- 茎节 -->
-          <ellipse class="organ-fill organ-stroke" cx="140.5" cy="96" rx="6" ry="3" fill="#16a34a" stroke="#14532d" stroke-width="1" />
-          <ellipse class="organ-fill organ-stroke" cx="140.5" cy="160" rx="6.2" ry="3" fill="#16a34a" stroke="#14532d" stroke-width="1" />
-          <ellipse class="organ-fill organ-stroke" cx="140.5" cy="216" rx="6.2" ry="3" fill="#16a34a" stroke="#14532d" stroke-width="1" />
-        </g>
-
-        <!-- 6. 维管束（主茎中柱通道 + 左侧横切放大镜） -->
-        <g class="atlas-organ" data-tissue="vascular">
-          <rect class="organ-fill organ-stroke" x="138.2" y="138" width="4.6" height="96" rx="2" fill="#0ea5e9" stroke="#0369a1" stroke-width="0.9" />
-          <circle cx="44" cy="194" r="22" fill="#ffffff" stroke="#b8d5c5" stroke-width="1.3" />
-          <circle class="organ-fill organ-stroke" cx="44" cy="194" r="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2" />
-          <circle class="organ-fill organ-stroke" cx="44" cy="194" r="8" fill="#38bdf8" stroke="#0369a1" stroke-width="1.4" />
-          <circle class="organ-fill" cx="36" cy="186" r="2.1" fill="#0284c7" />
-          <circle class="organ-fill" cx="52" cy="186" r="2.1" fill="#0284c7" />
-          <circle class="organ-fill" cx="36" cy="202" r="2.1" fill="#0284c7" />
-          <circle class="organ-fill" cx="52" cy="202" r="2.1" fill="#0284c7" />
-          <text x="44" y="227" text-anchor="middle" font-size="9" fill="#0369a1" font-weight="600">维管束</text>
-        </g>
-
-        <!-- 4. 叶柄 / 叶枕 -->
+        <!-- 4. 叶柄 / 叶枕（7条自然拱弯细长叶柄，放射状支撑三出复叶） -->
         <g class="atlas-organ" data-tissue="petiole">
-          <path class="organ-stroke" d="M 136 96 Q 112 96 96 106" fill="none" stroke="#84cc16" stroke-width="4.5" stroke-linecap="round" />
-          <path class="organ-stroke" d="M 145 94 Q 168 82 184 74" fill="none" stroke="#84cc16" stroke-width="4.5" stroke-linecap="round" />
-          <path class="organ-stroke" d="M 136 160 Q 108 158 92 156" fill="none" stroke="#84cc16" stroke-width="4.5" stroke-linecap="round" />
-          <circle class="organ-fill organ-stroke" cx="132" cy="96" r="3.4" fill="#a3e635" stroke="#4d7c0f" stroke-width="1" />
-          <circle class="organ-fill organ-stroke" cx="149" cy="92" r="3.4" fill="#a3e635" stroke="#4d7c0f" stroke-width="1" />
-          <circle class="organ-fill organ-stroke" cx="132" cy="160" r="3.4" fill="#a3e635" stroke="#4d7c0f" stroke-width="1" />
-        </g>
-
-        <!-- 2. 三出复叶（叶片/叶肉） -->
-        <g class="atlas-organ" data-tissue="leaf">
-          <!-- 左上三出复叶 -->
-          <path class="organ-fill organ-stroke" d="M 96 106 C 84 88 54 90 48 108 C 56 124 84 124 96 106 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.3" />
-          <path class="organ-fill organ-stroke" d="M 98 104 C 90 84 102 68 116 74 C 122 86 112 102 98 104 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.3" />
-          <path class="organ-fill organ-stroke" d="M 96 108 C 82 114 78 134 92 138 C 106 136 108 118 96 108 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.3" />
-          <!-- 右上三出复叶 -->
-          <path class="organ-fill organ-stroke" d="M 184 74 C 196 52 224 54 228 72 C 218 90 194 88 184 74 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.3" />
-          <path class="organ-fill organ-stroke" d="M 182 72 C 172 54 182 38 198 44 C 204 56 194 70 182 72 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.3" />
-          <path class="organ-fill organ-stroke" d="M 185 76 C 194 86 212 96 204 108 C 190 108 180 92 185 76 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.3" />
-          <!-- 左中三出复叶 -->
-          <path class="organ-fill organ-stroke" d="M 92 156 C 78 138 48 140 42 158 C 52 174 78 174 92 156 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.3" />
-          <path class="organ-fill organ-stroke" d="M 94 154 C 86 136 100 122 112 130 C 116 142 106 154 94 154 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.3" />
-          <path class="organ-fill organ-stroke" d="M 92 158 C 78 166 76 184 90 188 C 102 184 104 168 92 158 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.3" />
-        </g>
-
-        <!-- 1. 茎尖 / 分生组织（顶芽 + 腋芽） -->
-        <g class="atlas-organ" data-tissue="sam">
-          <path class="organ-fill organ-stroke" d="M 140 24 C 130 38 130 52 136 58 L 144 58 C 150 52 150 38 140 24 Z" fill="#10b981" stroke="#047857" stroke-width="1.4" />
-          <path class="organ-fill organ-stroke" d="M 140 34 C 126 30 120 44 134 52 Z" fill="#34d399" stroke="#047857" stroke-width="1.2" />
-          <path class="organ-fill organ-stroke" d="M 140 34 C 154 30 160 44 146 52 Z" fill="#34d399" stroke="#047857" stroke-width="1.2" />
-          <!-- 腋芽 -->
-          <path class="organ-fill organ-stroke" d="M 144 156 C 152 146 158 150 152 160 Z" fill="#34d399" stroke="#047857" stroke-width="1.1" />
-          <text x="140" y="18" text-anchor="middle" font-size="9" fill="#047857" font-weight="600">茎尖/分生组织</text>
-        </g>
-
-        <!-- 3. 气孔 / 表皮茸毛（左上放大镜） -->
-        <g class="atlas-organ" data-tissue="stomata">
-          <circle cx="44" cy="64" r="24" fill="#ffffff" stroke="#b8d5c5" stroke-width="1.3" />
-          <circle class="organ-fill" cx="44" cy="64" r="20" fill="#cffafe" fill-opacity="0.7" />
-          <!-- 两个保卫细胞 + 气孔裂口 -->
-          <path class="organ-fill organ-stroke" d="M 44 50 C 31 50 31 78 44 78 C 39 71 39 57 44 50 Z" fill="#06b6d4" stroke="#0e7490" stroke-width="1.2" />
-          <path class="organ-fill organ-stroke" d="M 44 50 C 57 50 57 78 44 78 C 49 71 49 57 44 50 Z" fill="#06b6d4" stroke="#0e7490" stroke-width="1.2" />
-          <ellipse cx="44" cy="64" rx="2.6" ry="8" fill="#164e63" />
-          <path class="organ-stroke" d="M 27 48 L 21 41 M 61 48 L 67 42" stroke="#0e7490" stroke-width="1.3" stroke-linecap="round" />
-          <text x="44" y="99" text-anchor="middle" font-size="9" fill="#0e7490" font-weight="600">气孔/表皮</text>
-        </g>
-
-        <!-- 8. 花器官（蝶形花序） -->
-        <g class="atlas-organ" data-tissue="flower">
-          <g transform="translate(178, 128)">
-            <ellipse class="organ-fill organ-stroke" cx="0" cy="-5" rx="7.5" ry="6.5" fill="#d946ef" stroke="#86198f" stroke-width="1.2" />
-            <ellipse class="organ-fill organ-stroke" cx="-5" cy="2" rx="4.5" ry="4" fill="#f0abfc" stroke="#86198f" stroke-width="1" />
-            <ellipse class="organ-fill organ-stroke" cx="5" cy="2" rx="4.5" ry="4" fill="#f0abfc" stroke="#86198f" stroke-width="1" />
-            <circle cx="0" cy="0" r="2.2" fill="#fef08a" />
+          <g fill="none" stroke="#5b9154" stroke-width="3.2" stroke-linecap="round">
+            <path d="M 188 124 C 198 106 208 92 220 78" />
+            <path d="M 185 138 C 148 144 114 158 84 176" />
+            <path d="M 185 178 C 166 190 150 202 138 214" />
+            <path d="M 186 228 C 170 242 158 256 150 268" />
+            <path d="M 192 146 C 228 146 262 154 294 166" />
+            <path d="M 192 192 C 232 196 268 208 296 222" />
+            <path d="M 186 118 C 185 114 184 112 184 110" />
           </g>
-          <g transform="translate(197, 118) scale(0.88)">
-            <ellipse class="organ-fill organ-stroke" cx="0" cy="-5" rx="7.5" ry="6.5" fill="#c026d3" stroke="#86198f" stroke-width="1.2" />
-            <ellipse class="organ-fill organ-stroke" cx="-5" cy="2" rx="4.5" ry="4" fill="#e879f9" stroke="#86198f" stroke-width="1" />
-            <ellipse class="organ-fill organ-stroke" cx="5" cy="2" rx="4.5" ry="4" fill="#e879f9" stroke="#86198f" stroke-width="1" />
-            <circle cx="0" cy="0" r="2.2" fill="#fef08a" />
-          </g>
-          <g transform="translate(206, 136) scale(0.82)">
-            <ellipse class="organ-fill organ-stroke" cx="0" cy="-5" rx="7.5" ry="6.5" fill="#d946ef" stroke="#86198f" stroke-width="1.2" />
-            <ellipse class="organ-fill organ-stroke" cx="-5" cy="2" rx="4.5" ry="4" fill="#f0abfc" stroke="#86198f" stroke-width="1" />
-            <ellipse class="organ-fill organ-stroke" cx="5" cy="2" rx="4.5" ry="4" fill="#f0abfc" stroke="#86198f" stroke-width="1" />
-            <circle cx="0" cy="0" r="2.2" fill="#fef08a" />
-          </g>
-          <text x="196" y="152" text-anchor="middle" font-size="9" fill="#86198f" font-weight="600">花器官</text>
+          <circle cx="184" cy="138" r="2.8" fill="#78b068" stroke="#3c6a3e" stroke-width="0.8" />
+          <circle cx="193" cy="146" r="2.8" fill="#78b068" stroke="#3c6a3e" stroke-width="0.8" />
+          <circle cx="185" cy="178" r="2.8" fill="#78b068" stroke="#3c6a3e" stroke-width="0.8" />
+          <circle cx="193" cy="192" r="2.8" fill="#78b068" stroke="#3c6a3e" stroke-width="0.8" />
+          <circle cx="185" cy="228" r="2.8" fill="#78b068" stroke="#3c6a3e" stroke-width="0.8" />
         </g>
 
-        <!-- 9. 豆荚 / 荚皮 -->
+        <!-- 5. 主茎 / 节间与分枝（粗壮直立，密被褐色短硬毛） -->
+        <g class="atlas-organ" data-tissue="stem">
+          <path d="M 184 110 C 185 168 186 238 184 306 L 194 306 C 195 238 194 168 192 110 Z"
+            fill="url(#stemGrad)" stroke="#315d34" stroke-width="1" />
+          <!-- 茎节与细微硬毛 -->
+          <path d="M 183 148 L 179 145 M 184 188 L 180 186 M 184 236 L 180 234 M 183 272 L 179 270
+                   M 195 164 L 199 162 M 195 212 L 199 210 M 195 256 L 199 254 M 195 288 L 199 286"
+            stroke="#8a6d43" stroke-width="0.85" stroke-linecap="round" opacity="0.78" />
+        </g>
+
+        <!-- 6. 维管束（茎内导流中柱 + 左侧虚线环横切放大镜） -->
+        <g class="atlas-organ" data-tissue="vascular">
+          <rect x="187.4" y="232" width="3.2" height="72" rx="1.6" fill="#0ea5e9" stroke="#0369a1" stroke-width="0.7" opacity="0.9" />
+          <circle cx="48" cy="286" r="24" fill="#fffdf7" fill-opacity="0.92" stroke="#5d7761" stroke-width="1.15" stroke-dasharray="3 2.5" />
+          <circle cx="48" cy="286" r="15.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <circle cx="48" cy="286" r="8" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2" />
+          <circle cx="40" cy="278" r="2" fill="#0284c7" />
+          <circle cx="56" cy="278" r="2" fill="#0284c7" />
+          <circle cx="40" cy="294" r="2" fill="#0284c7" />
+          <circle cx="56" cy="294" r="2" fill="#0284c7" />
+          <text x="48" y="321" text-anchor="middle" font-size="8.5" fill="#0369a1" font-weight="600">维管束</text>
+        </g>
+
+        <!-- 9. 豆荚 / 荚皮开裂区（核心主茎密集簇生 11 枚肥大稍弯黄绿色下垂豆荚） -->
         <g class="atlas-organ" data-tissue="pod">
-          <!-- 上豆荚 -->
-          <path class="organ-fill organ-stroke" d="M 164 176 C 178 162 204 166 218 184 C 222 192 214 202 204 198 C 190 194 174 192 164 184 Z"
-            fill="#84cc16" stroke="#3f6212" stroke-width="1.4" />
-          <circle cx="179" cy="179" r="4.2" fill="#bef264" fill-opacity="0.7" />
-          <circle cx="193" cy="182" r="4.5" fill="#bef264" fill-opacity="0.7" />
-          <circle cx="207" cy="187" r="4.2" fill="#bef264" fill-opacity="0.7" />
-          <!-- 下豆荚 -->
-          <path class="organ-fill organ-stroke" d="M 160 194 C 174 198 192 212 198 232 C 196 240 184 240 178 230 C 170 218 162 208 158 198 Z"
-            fill="#65a30d" stroke="#3f6212" stroke-width="1.4" />
-          <circle cx="170" cy="208" r="3.8" fill="#bef264" fill-opacity="0.65" />
-          <circle cx="182" cy="222" r="4.1" fill="#bef264" fill-opacity="0.65" />
-          <text x="202" y="216" font-size="9" fill="#3f6212" font-weight="600">豆荚</text>
+          <!-- 后排豆荚 -->
+          ${pod(185, 132, 48, 0.92, 0.94, "podShade")}
+          ${pod(193, 134, -36, 0.92, 0.96, "podShade")}
+          ${pod(184, 162, 72, 0.98, 1.0, "podShade")}
+          ${pod(195, 174, -56, 0.96, 1.0, "podShade")}
+          ${pod(183, 224, 24, 0.92, 0.96, "podShade")}
+          <!-- 前排饱满主豆荚 -->
+          ${pod(189, 138, 14, 0.96, 1.0, "podGrad")}
+          ${pod(186, 168, 92, 1.02, 1.04, "podGrad")}
+          ${pod(194, 166, -82, 1.0, 1.02, "podGrad")}
+          ${pod(196, 186, -42, 0.98, 1.04, "podGrad")}
+          ${pod(195, 224, -20, 1.05, 1.08, "podGrad")}
+          ${pod(197, 218, -38, 0.96, 1.0, "podGrad")}
+          <!-- 装饰性植物图鉴虚线圈 -->
+          <circle cx="204" cy="250" r="32" fill="none" stroke="#5c7656" stroke-width="0.95" stroke-dasharray="3 2.5" opacity="0.58" />
         </g>
 
-        <!-- 右上放大视窗：籽粒纵切（种皮 / 子叶 / 胚） -->
-        <rect x="244" y="24" width="106" height="140" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#c8decb" stroke-width="1.2" />
-        <text x="297" y="40" text-anchor="middle" font-size="9.5" fill="#2c4a38" font-weight="700">籽粒纵切放大</text>
+        <!-- 8. 花器官（腋生总状蝶形小花，位于中上部节位） -->
+        <g class="atlas-organ" data-tissue="flower">
+          <g transform="translate(216, 138)">
+            <ellipse cx="0" cy="-4.5" rx="6.8" ry="5.6" fill="#d946ef" stroke="#7e22ce" stroke-width="1" />
+            <ellipse cx="-4.5" cy="1.8" rx="4" ry="3.4" fill="#f5d0fe" stroke="#7e22ce" stroke-width="0.9" />
+            <ellipse cx="4.5" cy="1.8" rx="4" ry="3.4" fill="#f5d0fe" stroke="#7e22ce" stroke-width="0.9" />
+            <circle cx="0" cy="0" r="1.9" fill="#fef08a" />
+          </g>
+          <g transform="translate(232, 129) scale(0.84)">
+            <ellipse cx="0" cy="-4.5" rx="6.8" ry="5.6" fill="#c026d3" stroke="#7e22ce" stroke-width="1" />
+            <ellipse cx="-4.5" cy="1.8" rx="4" ry="3.4" fill="#f0abfc" stroke="#7e22ce" stroke-width="0.9" />
+            <ellipse cx="4.5" cy="1.8" rx="4" ry="3.4" fill="#f0abfc" stroke="#7e22ce" stroke-width="0.9" />
+            <circle cx="0" cy="0" r="1.9" fill="#fef08a" />
+          </g>
+          <g transform="translate(234, 147) scale(0.78)">
+            <ellipse cx="0" cy="-4.5" rx="6.8" ry="5.6" fill="#d946ef" stroke="#7e22ce" stroke-width="1" />
+            <ellipse cx="-4.5" cy="1.8" rx="4" ry="3.4" fill="#f5d0fe" stroke="#7e22ce" stroke-width="0.9" />
+            <ellipse cx="4.5" cy="1.8" rx="4" ry="3.4" fill="#f5d0fe" stroke="#7e22ce" stroke-width="0.9" />
+            <circle cx="0" cy="0" r="1.9" fill="#fef08a" />
+          </g>
+        </g>
+
+        <!-- 2. 三出复叶（7组宽卵形渐尖三出复叶，精准还原大豆冠层形态） -->
+        <g class="atlas-organ" data-tissue="leaf">
+          <!-- 顶部右侧三出复叶 -->
+          ${trifoliate(220, 78, 22, 0.72, "leafLight", "leafDeep")}
+          <!-- 远左舒展三出复叶 -->
+          ${trifoliate(82, 176, -68, 0.78, "leafLight", "leafDeep")}
+          <!-- 右中舒展三出复叶 -->
+          ${trifoliate(294, 166, 36, 0.78, "leafLight", "leafDeep")}
+          <!-- 右下舒展三出复叶 -->
+          ${trifoliate(296, 222, 92, 0.72, "leafLight", "leafDeep")}
+          <!-- 冠层中上大三出复叶 -->
+          ${trifoliate(182, 114, -8, 0.88, "leafLight", "leafDeep")}
+          <!-- 左中覆垂三出复叶 -->
+          ${trifoliate(138, 214, -84, 0.82, "leafLight", "leafDeep")}
+          <!-- 左下三出复叶 -->
+          ${trifoliate(150, 268, -142, 0.76, "leafLight", "leafDeep")}
+        </g>
+
+        <!-- 1. 茎尖 / 顶芽分生组织（顶部挺立嫩梢与折叠幼叶） -->
+        <g class="atlas-organ" data-tissue="sam">
+          <path d="M 183 112 C 176 90 169 72 162 52" fill="none" stroke="#5b9552" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M 164 62 C 154 46 150 32 146 18 C 156 26 164 40 168 58 Z" fill="url(#leafYoung)" stroke="#316136" stroke-width="0.95" />
+          <path d="M 167 60 C 168 42 172 30 176 22 C 180 34 177 48 171 62 Z" fill="url(#leafYoung)" stroke="#316136" stroke-width="0.95" />
+          <circle cx="165" cy="54" r="3.4" fill="#34d399" stroke="#047857" stroke-width="0.9" />
+          <text x="160" y="14" text-anchor="middle" font-size="8.5" fill="#1e5e38" font-weight="700">茎尖/顶芽</text>
+        </g>
+
+        <!-- 3. 气孔 / 表皮茸毛（左上植物图鉴虚线放大镜） -->
+        <g class="atlas-organ" data-tissue="stomata">
+          <circle cx="48" cy="64" r="26" fill="#fffdf7" fill-opacity="0.92" stroke="#5d7761" stroke-width="1.15" stroke-dasharray="3 2.5" />
+          <circle cx="48" cy="64" r="21" fill="#ecfeff" fill-opacity="0.72" />
+          <path d="M 48 49 C 34 49 34 79 48 79 C 42 71 42 57 48 49 Z" fill="#06b6d4" stroke="#0e7490" stroke-width="1.15" />
+          <path d="M 48 49 C 62 49 62 79 48 79 C 54 71 54 57 48 49 Z" fill="#06b6d4" stroke="#0e7490" stroke-width="1.15" />
+          <ellipse cx="48" cy="64" rx="2.6" ry="8.5" fill="#164e63" />
+          <path d="M 30 48 L 24 41 M 66 48 L 72 42" stroke="#8a6d43" stroke-width="1.2" stroke-linecap="round" />
+          <text x="48" y="101" text-anchor="middle" font-size="8.5" fill="#0e7490" font-weight="600">气孔/表皮</text>
+        </g>
+
+        <!-- 右上虚线放大镜：籽粒纵切（种皮 / 子叶 / 胚） -->
+        <circle cx="326" cy="72" r="42" fill="#fffdf7" fill-opacity="0.92" stroke="#5d7761" stroke-width="1.15" stroke-dasharray="3 2.5" />
+        <text x="326" y="124" text-anchor="middle" font-size="8.5" fill="#4b5f4a" font-weight="700">籽粒纵切</text>
 
         <!-- 10. 种皮 / 种脐 -->
         <g class="atlas-organ" data-tissue="seed_coat">
-          <path class="organ-fill organ-stroke" d="M 299 52 C 325 52 339 74 337 102 C 335 129 318 145 296 145 C 276 145 262 131 262 104 C 262 77 274 52 299 52 Z"
-            fill="#d97706" stroke="#92400e" stroke-width="1.8" />
-          <!-- 种脐 -->
-          <ellipse class="organ-fill" cx="264" cy="102" rx="3.2" ry="9" fill="#78350f" />
-          <text x="331" y="61" text-anchor="end" font-size="8.5" fill="#92400e" font-weight="600">种皮</text>
+          <path d="M 328 40 C 348 40 358 55 356 75 C 354 94 341 105 324 105 C 308 105 298 94 298 75 C 298 56 308 40 328 40 Z"
+            fill="url(#seedCoatGrad)" stroke="#7c3e0d" stroke-width="1.4" />
+          <ellipse cx="300" cy="74" rx="2.6" ry="7.2" fill="#5c2b07" />
         </g>
 
-        <!-- 11. 子叶（贮藏组织） -->
+        <!-- 11. 子叶（蛋白/油脂贮藏组织） -->
         <g class="atlas-organ" data-tissue="cotyledon">
-          <path class="organ-fill organ-stroke" d="M 299 60 C 319 60 329 78 327 101 C 325 122 313 136 296 136 C 282 136 271 124 271 103 C 271 83 280 60 299 60 Z"
-            fill="#facc15" stroke="#ca8a04" stroke-width="1.3" />
-          <circle cx="305" cy="84" r="3.2" fill="#fef08a" />
-          <circle cx="314" cy="102" r="3.6" fill="#fef08a" />
-          <circle cx="303" cy="118" r="3" fill="#fef08a" />
-          <text x="307" y="103" text-anchor="middle" font-size="9" fill="#854d0e" font-weight="700">子叶</text>
+          <path d="M 328 47 C 343 47 350 59 349 75 C 347 90 338 98 325 98 C 314 98 306 89 306 75 C 306 60 314 47 328 47 Z"
+            fill="url(#cotyGrad)" stroke="#b88414" stroke-width="1.1" />
+          <circle cx="332" cy="64" r="2.6" fill="#fef9c3" />
+          <circle cx="339" cy="76" r="2.9" fill="#fef9c3" />
+          <circle cx="330" cy="87" r="2.4" fill="#fef9c3" />
+          <text x="333" y="77" text-anchor="middle" font-size="8" fill="#7c4a03" font-weight="700">子叶</text>
         </g>
 
         <!-- 12. 胚 / 胚轴萌发核心 -->
         <g class="atlas-organ" data-tissue="embryo">
-          <path class="organ-fill organ-stroke" d="M 275 78 C 268 92 268 112 277 125 C 282 128 286 122 282 114 C 277 104 277 92 284 82 C 282 76 277 75 275 78 Z"
-            fill="#f97316" stroke="#9a3412" stroke-width="1.3" />
-          <path class="organ-fill organ-stroke" d="M 282 81 C 287 74 294 75 290 84 Z" fill="#fb923c" stroke="#9a3412" stroke-width="1" />
-          <text x="279" y="157" text-anchor="middle" font-size="8.5" fill="#9a3412" font-weight="600">胚/胚根</text>
+          <path d="M 309 58 C 304 68 304 82 311 91 C 315 93 318 89 315 83 C 311 76 311 67 316 61 C 315 57 311 56 309 58 Z"
+            fill="#f97316" stroke="#9a3412" stroke-width="1.1" />
+          <path d="M 315 60 C 319 55 324 56 321 62 Z" fill="#fb923c" stroke="#9a3412" stroke-width="0.9" />
         </g>
 
-        <!-- 右下放大视窗：根毛放大 -->
-        <rect x="244" y="292" width="106" height="120" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#d8c6b2" stroke-width="1.2" />
-        <text x="297" y="308" text-anchor="middle" font-size="9.5" fill="#5a432c" font-weight="700">根毛放大</text>
-
-        <!-- 16. 根毛 -->
+        <!-- 16. 根毛（右下植物图鉴虚线放大镜） -->
         <g class="atlas-organ" data-tissue="root_hair">
-          <!-- 根表皮段 -->
-          <rect x="290" y="318" width="14" height="82" rx="6" fill="#d6b48c" stroke="#9a744d" stroke-width="1.2" />
-          <!-- 两侧纤细根毛 -->
-          <path class="organ-stroke" d="M 290 328 C 276 326 266 322 256 324 M 290 344 C 274 345 264 340 254 346 M 290 362 C 276 364 266 360 256 366 M 290 380 C 278 382 268 380 260 386"
-            fill="none" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round" />
-          <path class="organ-stroke" d="M 304 332 C 318 330 328 326 338 330 M 304 350 C 320 350 330 346 340 352 M 304 368 C 318 370 328 368 338 374 M 304 386 C 316 388 326 386 334 392"
-            fill="none" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round" />
-          <!-- 侵染线/卷曲微点 -->
-          <circle class="organ-fill" cx="256" cy="346" r="2.6" fill="#14b8a6" />
-          <circle class="organ-fill" cx="340" cy="352" r="2.6" fill="#14b8a6" />
-          <circle class="organ-fill" cx="256" cy="366" r="2.2" fill="#14b8a6" />
-          <text x="297" y="407" text-anchor="middle" font-size="8.5" fill="#0f766e" font-weight="600">点击筛根毛文献</text>
+          <circle cx="324" cy="408" r="32" fill="#fffdf7" fill-opacity="0.92" stroke="#856e57" stroke-width="1.15" stroke-dasharray="3 2.5" />
+          <rect x="319.5" y="384" width="9" height="48" rx="4.5" fill="url(#rootGrad)" stroke="#8c6d48" stroke-width="1" />
+          <path d="M 319.5 391 C 310 389 304 387 298 389 M 319.5 401 C 309 402 302 399 295 403 M 319.5 412 C 309 413 303 411 297 415 M 319.5 423 C 311 424 306 423 301 426"
+            fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" />
+          <path d="M 328.5 393 C 338 391 344 389 350 392 M 328.5 404 C 339 404 345 402 352 406 M 328.5 415 C 338 416 344 414 350 418 M 328.5 425 C 336 426 342 425 347 428"
+            fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" />
+          <circle cx="296" cy="403" r="2" fill="#14b8a6" />
+          <circle cx="351" cy="406" r="2" fill="#14b8a6" />
+          <text x="324" y="451" text-anchor="middle" font-size="8.5" fill="#0f766e" font-weight="600">根毛</text>
         </g>
       </svg>
     `;

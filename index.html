@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Soybean Research · 全球大豆全领域文献实时追踪</title>
-  <link rel="stylesheet" href="style.css?v=20261130b" />
+  <link rel="stylesheet" href="style.css?v=20261130c" />
 </head>
 <body>
   <header class="topbar">
@@ -30,14 +30,19 @@
   </header>
 
   <div class="container layout">
-    <!-- 左侧 5 大领域 / 14 板块导航 -->
-    <aside class="sidebar" id="sidebar" aria-label="研究板块导航">
-      <div class="sidebar-head">
-        <span class="sidebar-title">研究领域与板块</span>
-        <button class="sidebar-close" id="sidebarCloseBtn" type="button" aria-label="关闭导航">关闭</button>
-      </div>
-      <nav id="sidebarNav"></nav>
-    </aside>
+    <!-- 左侧栏：分类导航 + 左下角交互式大豆功能植株图谱 -->
+    <div class="left-rail">
+      <aside class="sidebar" id="sidebar" aria-label="研究板块导航">
+        <div class="sidebar-head">
+          <span class="sidebar-title">研究领域与板块</span>
+          <button class="sidebar-close" id="sidebarCloseBtn" type="button" aria-label="关闭导航">关闭</button>
+        </div>
+        <nav id="sidebarNav"></nav>
+      </aside>
+
+      <!-- 左下角分类栏下方：交互式大豆功能组织点亮图谱 -->
+      <div id="plantAtlasRoot"></div>
+    </div>
 
     <!-- 主内容区 -->
     <main class="main-col">
@@ -123,11 +128,8 @@
     </div>
   </footer>
 
-  <!-- 首页右下角：交互式大豆功能组织点亮图谱 -->
-  <div id="plantAtlasRoot"></div>
-
-  <script src="config.js?v=20261130b"></script>
-  <script src="data.js?v=20261130b"></script>
-  <script src="app.js?v=20261130b"></script>
+  <script src="config.js?v=20261130c"></script>
+  <script src="data.js?v=20261130c"></script>
+  <script src="app.js?v=20261130c"></script>
 </body>
 </html>
