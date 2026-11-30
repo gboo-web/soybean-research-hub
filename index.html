@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Soybean Research · 全球大豆全领域文献实时追踪</title>
-  <link rel="stylesheet" href="style.css?v=20261130a" />
+  <link rel="stylesheet" href="style.css?v=20261130b" />
 </head>
 <body>
   <header class="topbar">
@@ -100,7 +100,10 @@
       </section>
 
       <div class="result-bar">
-        <span id="resultCount">共 0 篇文献</span>
+        <div class="result-bar-left">
+          <span id="resultCount">共 0 篇文献</span>
+          <span class="active-tissue-pill hidden" id="activeTissuePill"></span>
+        </div>
         <span class="muted">数据源：Europe PMC（PubMed + bioRxiv + 国际植物/农学期刊）</span>
       </div>
 
@@ -120,8 +123,11 @@
     </div>
   </footer>
 
-  <script src="config.js?v=20261130a"></script>
-  <script src="data.js?v=20261130a"></script>
-  <script src="app.js?v=20261130a"></script>
+  <!-- 首页右下角：交互式大豆功能组织点亮图谱 -->
+  <div id="plantAtlasRoot"></div>
+
+  <script src="config.js?v=20261130b"></script>
+  <script src="data.js?v=20261130b"></script>
+  <script src="app.js?v=20261130b"></script>
 </body>
 </html>
